@@ -1,0 +1,505 @@
+
+/* ==========================================
+   TEMPLATE 02 - FLORAL LUXURY
+   Cinematic Wedding Invitation
+========================================== */
+
+:root {
+    --pink: #e9bfc5;
+    --pink-dark: #bd8290;
+    --rose: #a85f72;
+    --cream: #fffaf5;
+    --gold: #c7a36a;
+    --gold-light: #ead7ad;
+    --text: #60464b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.floral-luxury {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.petal-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    top: -40px;
+    color: var(--pink-dark);
+    opacity: .65;
+    animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+    to {
+        transform: translate3d(70px, 110vh, 0) rotate(720deg);
+    }
+}
+
+/* ==========================================
+   OPENING SCREEN
+========================================== */
+
+.opening-screen {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+    position: relative;
+
+    background:
+        radial-gradient(circle at 50% 45%,
+        #fff 0%,
+        #fae9e9 55%,
+        #efd1d3 100%);
+}
+
+.opening-screen::before {
+    content: "❀";
+    position: absolute;
+    top: 7%;
+    left: 8%;
+    font-size: 90px;
+    color: rgba(189,130,144,.16);
+}
+
+.opening-screen::after {
+    content: "❀";
+    position: absolute;
+    bottom: 7%;
+    right: 8%;
+    font-size: 110px;
+    color: rgba(189,130,144,.16);
+}
+
+.envelope-scene {
+    width: min(340px, 88vw);
+    height: 250px;
+    perspective: 1200px;
+    position: relative;
+    z-index: 2;
+}
+
+.envelope {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #d9aab1;
+    border-radius: 5px;
+    box-shadow: 0 25px 65px rgba(90,45,55,.18);
+}
+
+.invitation-letter {
+    position: absolute;
+    width: 88%;
+    height: 215px;
+    left: 6%;
+    bottom: 8px;
+    background: var(--cream);
+    border: 1px solid var(--gold);
+    text-align: center;
+    padding: 24px 10px;
+    z-index: 2;
+}
+
+.letter-small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.invitation-letter h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: var(--rose);
+    font-weight: 400;
+    margin: 14px 0;
+}
+
+.invitation-letter h1 span {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold);
+}
+
+.letter-date {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #eac4c8;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    backface-visibility: hidden;
+    z-index: 5;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #dcaeb5;
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+    z-index: 4;
+}
+
+.wax-seal {
+    position: absolute;
+    left: 50%;
+    top: 57%;
+    transform: translate(-50%, -50%);
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b56e7b, #813c50);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    box-shadow: 0 5px 15px rgba(100,40,55,.25);
+    z-index: 6;
+}
+
+.opening-caption {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    margin-top: 35px;
+    letter-spacing: 1px;
+    color: var(--rose);
+}
+
+.open-invitation {
+    margin-top: 24px;
+    padding: 15px 32px;
+    border: 1px solid var(--gold);
+    background: linear-gradient(135deg, #fff, #f4dddd);
+    color: var(--rose);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 10px;
+    cursor: pointer;
+    transition: .4s ease;
+    z-index: 7;
+}
+
+.open-invitation:hover {
+    background: var(--rose);
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(168,95,114,.2);
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.invitation-content {
+    display: none;
+}
+
+.invitation-content.is-visible {
+    display: block;
+}
+
+.floral-hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+    background:
+        radial-gradient(ellipse, #fff 0%, #f9e9e9 65%, #f0d5d7 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.floral-hero::before,
+.floral-hero::after {
+    content: "❀";
+    position: absolute;
+    font-size: clamp(100px, 18vw, 210px);
+    color: rgba(189,130,144,.12);
+    animation: flowerFloat 9s ease-in-out infinite;
+}
+
+.floral-hero::before {
+    left: -45px;
+    top: 12%;
+}
+
+.floral-hero::after {
+    right: -45px;
+    bottom: 10%;
+    animation-delay: 3s;
+}
+
+@keyframes flowerFloat {
+    50% {
+        transform: rotate(25deg) translateY(-20px);
+    }
+}
+
+.eyebrow {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 10px;
+    line-height: 2;
+}
+
+.hero-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 12vw, 115px);
+    color: var(--rose);
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 25px 0;
+    text-shadow: 0 5px 20px rgba(168,95,114,.12);
+}
+
+.hero-names span {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.hero-date {
+    color: var(--rose);
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.hero-message {
+    margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+}
+
+/* ==========================================
+   INNER SECTIONS
+========================================== */
+
+.story-section,
+.celebration-section,
+.venue-section,
+.rsvp-section {
+    padding: 110px 22px;
+    text-align: center;
+    max-width: 1100px;
+    margin: auto;
+    position: relative;
+}
+
+.story-section h2,
+.celebration-section h2,
+.venue-section h2,
+.rsvp-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--rose);
+    font-size: clamp(34px, 6vw, 54px);
+    font-weight: 400;
+    margin: 25px 0;
+}
+
+.story-section > p:last-child,
+.rsvp-section > p:not(.eyebrow) {
+    max-width: 600px;
+    margin: 25px auto;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 2;
+}
+
+.story-section::after,
+.celebration-section::after,
+.venue-section::after {
+    content: "✿  ✧  ❀";
+    display: block;
+    margin-top: 55px;
+    color: var(--gold);
+    letter-spacing: 10px;
+}
+
+/* ==========================================
+   FLORAL EVENT CARDS
+========================================== */
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 55px;
+}
+
+.floral-event {
+    min-height: 280px;
+    padding: 45px 20px;
+    background: linear-gradient(145deg, #fff, #faeeee);
+    border: 1px solid rgba(199,163,106,.6);
+    outline: 1px solid rgba(199,163,106,.2);
+    outline-offset: -9px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .5s ease, box-shadow .5s ease;
+}
+
+.floral-event::before {
+    content: "❀";
+    position: absolute;
+    font-size: 85px;
+    top: -20px;
+    right: -15px;
+    color: rgba(189,130,144,.09);
+}
+
+.floral-event:hover {
+    transform: translateY(-12px) rotateY(-4deg);
+    box-shadow: 0 25px 45px rgba(168,95,114,.13);
+}
+
+.floral-event span {
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.floral-event h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: var(--rose);
+    margin: 20px 0;
+}
+
+.floral-event p {
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* ==========================================
+   VENUE AND RSVP
+========================================== */
+
+.venue-section {
+    background: #faeeee;
+    max-width: none;
+}
+
+.venue-section h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: var(--rose);
+    margin: 20px 0;
+}
+
+.venue-section a,
+.rsvp-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 30px;
+    border: 1px solid var(--gold);
+    text-decoration: none;
+    color: var(--rose);
+    letter-spacing: 2px;
+    font-size: 11px;
+    transition: .4s ease;
+}
+
+.venue-section a:hover,
+.rsvp-button:hover {
+    background: var(--rose);
+    color: white;
+    transform: translateY(-5px);
+}
+
+footer {
+    padding: 65px 20px;
+    text-align: center;
+    background: #f7e4e5;
+}
+
+footer h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: var(--rose);
+    font-weight: 400;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media(max-width: 700px) {
+
+    .event-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 40px auto 0;
+    }
+
+    .story-section,
+    .celebration-section,
+    .venue-section,
+    .rsvp-section {
+        padding: 75px 20px;
+    }
+
+    .floral-event {
+        min-height: 240px;
+    }
+
+    .hero-names {
+        font-size: clamp(60px, 15vw, 85px);
+    }
+
+    .opening-screen {
+        padding: 25px 15px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

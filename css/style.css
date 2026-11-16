@@ -1,0 +1,758 @@
+
+/* =====================================================
+   ROYAL MUGHAL WEDDING INVITATION
+   Premium Theme: Emerald Green & Antique Gold
+   Responsive | Elegant | Mobile First
+===================================================== */
+
+/* 1. DESIGN VARIABLES */
+
+:root {
+    --emerald: #092d25;
+    --emerald-light: #124438;
+    --emerald-dark: #061e19;
+
+    --gold: #d6b36a;
+    --gold-light: #f1dfaa;
+    --gold-dark: #a77d35;
+
+    --cream: #f8f0df;
+    --white: #ffffff;
+
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-script: 'Great Vibes', cursive;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+/* 2. RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body.royal-mughal {
+    background: var(--emerald);
+    color: var(--cream);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+button,
+a {
+    font: inherit;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.invitation-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 3. BACKGROUND DECORATION */
+
+.background-decoration {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.10;
+    z-index: 0;
+
+    background-image:
+        radial-gradient(circle, var(--gold) 1px, transparent 2px),
+        radial-gradient(circle, var(--gold-light) 1px, transparent 2px);
+
+    background-size: 65px 65px, 95px 95px;
+    background-position: 0 0, 30px 40px;
+}
+
+/* 4. HERO SECTION */
+
+.hero-section {
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 35px 18px;
+
+    position: relative;
+    z-index: 1;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #174c3c 0%,
+            #0c382b 45%,
+            #092d25 100%
+        );
+}
+
+/* 5. INVITATION CARD CONTAINER */
+
+.invitation-card {
+    width: min(100%, 390px);
+    height: 570px;
+
+    position: relative;
+    perspective: 1500px;
+
+    margin: auto;
+}
+
+/* 6. CARD COVER */
+
+.card-cover {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 12px;
+
+    border: 1px solid var(--gold);
+
+    background:
+        radial-gradient(
+            circle at center,
+            #17513d,
+            #092d25 85%
+        );
+
+    color: var(--gold-light);
+    cursor: pointer;
+
+    font-family: var(--font-body);
+
+    transform-origin: left center;
+
+    transition:
+        transform 1.3s cubic-bezier(.65, 0, .35, 1);
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.cover-border {
+    width: 100%;
+    height: 100%;
+
+    border: 2px solid var(--gold);
+    outline: 1px solid rgba(214, 179, 106, .5);
+    outline-offset: -9px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    position: relative;
+
+    background-image:
+        radial-gradient(
+            rgba(214, 179, 106, .25) 1px,
+            transparent 1px
+        );
+
+    background-size: 18px 18px;
+    background-blend-mode: soft-light;
+}
+
+.cover-ornament {
+    font-size: 48px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.cover-top,
+.cover-bottom,
+.inside-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    line-height: 1.8;
+    color: var(--gold-light);
+    padding: 0 12px;
+}
+
+.cover-border h1 {
+    font-family: var(--font-script);
+    font-size: 65px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--gold-light);
+}
+
+.cover-and {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    color: var(--gold);
+    margin: 5px 0;
+}
+
+.cover-divider {
+    font-size: 28px;
+    color: var(--gold);
+    margin: 20px 0;
+}
+
+.cover-seal {
+    width: 65px;
+    height: 65px;
+
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 35px;
+    color: var(--gold-light);
+
+    margin-top: 15px;
+
+    background: var(--emerald-light);
+}
+
+.open-hint {
+    position: absolute;
+    bottom: 28px;
+
+    font-size: 9px;
+    letter-spacing: 3px;
+
+    color: var(--gold-light);
+}
+
+/* 7. INSIDE CARD */
+
+.card-inside {
+    position: absolute;
+    inset: 0;
+
+    padding: 35px 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fff8e9,
+            #e6d5b5
+        );
+
+    color: var(--emerald);
+
+    border: 2px solid var(--gold);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.card-inside .inside-label {
+    color: var(--gold-dark);
+}
+
+.card-inside h2 {
+    font-family: var(--font-script);
+    font-size: 48px;
+    font-weight: 400;
+    color: var(--emerald);
+}
+
+.card-inside h2 span {
+    color: var(--gold-dark);
+}
+
+.card-inside p {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    line-height: 1.7;
+    margin: 15px;
+}
+
+.card-inside .ornament {
+    color: var(--gold-dark);
+}
+
+.inside-date {
+    font-family: var(--font-body) !important;
+    font-size: 10px !important;
+    letter-spacing: 3px;
+    color: var(--gold-dark);
+}
+
+/* 8. BUTTONS */
+
+.discover-button,
+.rsvp-button {
+    display: inline-block;
+
+    text-decoration: none;
+
+    color: var(--emerald-dark);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--gold-light),
+            var(--gold)
+        );
+
+    padding: 15px 28px;
+
+    border: 1px solid var(--gold-dark);
+    border-radius: 2px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.discover-button:hover,
+.rsvp-button:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(167, 125, 53, .25);
+}
+
+/* 9. COMMON INVITATION SECTIONS */
+
+.invitation-section,
+.events-section,
+.venue-section,
+.rsvp-section {
+    padding: 100px 22px;
+
+    text-align: center;
+
+    max-width: 950px;
+    margin: auto;
+
+    position: relative;
+    z-index: 1;
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    line-height: 2;
+    text-transform: uppercase;
+}
+
+.invitation-section h2,
+.events-section h2,
+.venue-section h2,
+.rsvp-section h2 {
+    font-family: var(--font-heading);
+
+    font-size: clamp(36px, 6vw, 55px);
+
+    font-weight: 500;
+
+    color: var(--gold-light);
+
+    margin: 20px 0;
+}
+
+.ornament {
+    font-size: 30px;
+    color: var(--gold);
+    margin: 25px 0;
+}
+
+/* 10. INVITATION MESSAGE */
+
+.invitation-message {
+    max-width: 620px;
+
+    margin: 25px auto;
+
+    font-family: var(--font-heading);
+
+    font-size: 24px;
+    line-height: 1.9;
+
+    color: var(--cream);
+}
+
+/* 11. WEDDING EVENTS */
+
+.events-section {
+    max-width: 1150px;
+}
+
+.events-section .event-card {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    vertical-align: top;
+
+    width: min(100%, 290px);
+    min-height: 240px;
+
+    margin: 15px;
+    padding: 30px 20px;
+
+    border: 1px solid rgba(214, 179, 106, .55);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.05),
+            rgba(0,0,0,.08)
+        );
+
+    transition:
+        transform .4s ease,
+        border-color .4s ease,
+        background .4s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+
+    border-color: var(--gold);
+
+    background: rgba(214, 179, 106, .09);
+}
+
+.event-icon {
+    font-size: 30px;
+    color: var(--gold);
+}
+
+.event-card h3 {
+    font-family: var(--font-heading);
+
+    font-size: 27px;
+    font-weight: 500;
+
+    color: var(--gold-light);
+
+    margin: 15px 0;
+}
+
+.event-card p {
+    font-size: 12px;
+    line-height: 2.1;
+    color: var(--cream);
+}
+
+/* 12. WEDDING VENUE */
+
+.venue-section {
+    max-width: none;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.04),
+            rgba(0,0,0,.08)
+        );
+}
+
+.venue-section h3 {
+    font-family: var(--font-heading);
+
+    font-size: 34px;
+
+    font-weight: 500;
+
+    color: var(--gold-light);
+
+    margin: 20px 0;
+}
+
+.venue-section p {
+    font-size: 14px;
+    line-height: 2;
+
+    margin-bottom: 25px;
+}
+
+.venue-section a {
+    display: inline-block;
+
+    color: var(--gold-light);
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    padding-bottom: 5px;
+
+    border-bottom: 1px solid var(--gold);
+
+    text-decoration: none;
+
+    transition: color .3s ease;
+}
+
+.venue-section a:hover {
+    color: var(--white);
+}
+
+/* 13. RSVP SECTION */
+
+.rsvp-section p {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    line-height: 1.9;
+
+    margin: 15px auto 30px;
+
+    max-width: 550px;
+}
+
+/* 14. FOOTER */
+
+.footer-section {
+    text-align: center;
+
+    padding: 65px 20px;
+
+    border-top: 1px solid rgba(214, 179, 106, .3);
+
+    position: relative;
+    z-index: 1;
+}
+
+.footer-section h2 {
+    font-family: var(--font-script);
+
+    font-size: 45px;
+    font-weight: 400;
+
+    color: var(--gold-light);
+
+    margin: 20px 0;
+}
+
+.footer-section p {
+    color: var(--gold-light);
+
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.footer-date {
+    margin-top: 15px;
+}
+
+/* 15. TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .invitation-section,
+    .events-section,
+    .venue-section,
+    .rsvp-section {
+        padding: 80px 22px;
+    }
+
+    .events-section .event-card {
+        width: min(100%, 310px);
+    }
+}
+
+/* 16. MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .hero-section {
+        padding: 20px 12px;
+    }
+
+    .invitation-card {
+        width: 100%;
+        max-width: 360px;
+        height: min(570px, 78svh);
+        min-height: 440px;
+    }
+
+    .cover-border h1 {
+        font-size: clamp(48px, 15vw, 60px);
+    }
+
+    .cover-top,
+    .cover-bottom {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .cover-ornament {
+        font-size: 40px;
+    }
+
+    .cover-seal {
+        width: 55px;
+        height: 55px;
+        font-size: 29px;
+    }
+
+    .card-inside h2 {
+        font-size: 43px;
+    }
+
+    .card-inside p {
+        font-size: 18px;
+    }
+
+    .invitation-section,
+    .events-section,
+    .venue-section,
+    .rsvp-section {
+        padding: 70px 18px;
+    }
+
+    .invitation-message {
+        font-size: 21px;
+    }
+
+    .events-section .event-card {
+        display: flex;
+
+        width: 100%;
+        max-width: 340px;
+
+        min-height: 215px;
+
+        margin: 15px auto;
+    }
+
+    .venue-section h3 {
+        font-size: 29px;
+    }
+
+    .footer-section {
+        padding: 50px 15px;
+    }
+}
+
+/* 17. SMALL MOBILE DEVICES */
+
+@media (max-width: 360px) {
+
+    .invitation-card {
+        min-height: 420px;
+    }
+
+    .cover-border h1 {
+        font-size: 46px;
+    }
+
+    .cover-top,
+    .cover-bottom {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .card-inside h2 {
+        font-size: 38px;
+    }
+
+    .discover-button,
+    .rsvp-button {
+        padding: 13px 18px;
+        font-size: 9px;
+    }
+}
+
+/* 18. ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 5px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* 19. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* LUXURY PAGE SEPARATORS */
+
+.invitation-section::after,
+.events-section::after,
+.venue-section::after {
+    content: "✧     ❖     ✧";
+    display: block;
+    color: #d6b36a;
+    font-size: 22px;
+    letter-spacing: 12px;
+    margin: 55px auto 0;
+    opacity: .8;
+}
+
+/* Decorative corner borders */
+
+.invitation-section,
+.events-section,
+.venue-section,
+.rsvp-section {
+    isolation: isolate;
+}
+
+.events-section .event-card {
+    border-radius: 2px;
+    position: relative;
+}
+
+.events-section .event-card::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(214,179,106,.2);
+    pointer-events: none;
+}
+
+/* Elegant text spacing */
+
+.invitation-message {
+    letter-spacing: .4px;
+    word-spacing: 2px;
+}
+
+.venue-section h3 {
+    text-shadow: 0 3px 15px rgba(214,179,106,.2);
+}

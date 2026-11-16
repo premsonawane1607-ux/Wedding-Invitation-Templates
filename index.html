@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation Collection</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 50px 20px;
+            min-height: 100vh;
+            background: #171b22;
+            color: #f4e7cc;
+            font-family: Georgia, serif;
+            text-align: center;
+        }
+        h1 { font-size: clamp(30px, 6vw, 48px); }
+        .subtitle { color: #c4ad89; }
+        .templates {
+            max-width: 850px;
+            margin: 45px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            padding: 35px 20px;
+            border: 1px solid #a88b59;
+            background: #252a30;
+            transition: .3s;
+        }
+        .card:hover { transform: translateY(-7px); }
+        .card h2 { font-size: 23px; }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 22px;
+            background: #c6a66b;
+            color: #171b22;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        footer { color: #a99b86; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <p>THE WEDDING COLLECTION</p>
+    <h1>Wedding Invitation Designs</h1>
+    <p class="subtitle">Explore our four premium invitation experiences.</p>
+
+    <div class="templates">
+
+        <div class="card">
+            <h2>Cinematic Luxury</h2>
+            <p>01 · Cinematic experience</p>
+            <a href="templates/cinematic-luxury.html">VIEW INVITATION</a>
+        </div>
+
+        <div class="card">
+            <h2>Floral Romance</h2>
+            <p>02 · Floral elegance</p>
+            <a href="templates/floral-romance.html">VIEW INVITATION</a>
+        </div>
+
+        <div class="card">
+            <h2>Modern Elegance</h2>
+            <p>03 · Modern celebration</p>
+            <a href="templates/modern-elegance.html">VIEW INVITATION</a>
+        </div>
+
+        <div class="card">
+            <h2>Royal Mughal</h2>
+            <p>04 · Royal tradition</p>
+            <a href="templates/royal-mughal.html">VIEW INVITATION</a>
+        </div>
+
+    </div>
+
+    <footer>
+        Designed with love · Wedding Invitation Collection
+    </footer>
+
+</body>
+</html>
