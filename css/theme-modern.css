@@ -1,0 +1,59 @@
+/* ============================================================
+   THEME 03 — MODERN ELEGANCE
+   Plum dusk, rose-gold light, minimal geometry.
+   ============================================================ */
+
+body.theme-modern {
+  --bg: radial-gradient(circle at 50% -16%, #3d2a38 0%, #261a27 46%, #150e17 100%);
+  --glow: rgba(232, 185, 166, .15);
+
+  --ink: #f9ece6;
+  --muted: #c6a49c;
+  --gold: #e8b9a6;
+
+  --line: rgba(232, 185, 166, .38);
+  --line-soft: rgba(232, 185, 166, .16);
+
+  --panel: #2b1c2c;
+  --panel-hi: #432c42;
+  --panel-2: #1b1119;
+  --panel-soft: rgba(43, 28, 44, .62);
+
+  --cover-a: #34222f;
+  --cover-b: #150d15;
+  --cover-hi: rgba(232, 185, 166, .2);
+  --cover-tex:
+    linear-gradient(115deg, transparent 46%, rgba(232, 185, 166, .16) 50%, transparent 54%),
+    repeating-linear-gradient(90deg, rgba(232, 185, 166, .05) 0 1px, transparent 1px 34px);
+
+  --label-bg: rgba(26, 16, 25, .84);
+  --shade: rgba(10, 6, 10, .84);
+
+  --btn-a: #f3d0c3;
+  --btn-b: #d9a892;
+  --btn-ink: #2a1a24;
+
+  --radius: 2px;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", "Cormorant Garamond", cursive;
+  --font-body: "Montserrat", system-ui, sans-serif;
+}
+
+body.theme-modern .label-eyebrow,
+body.theme-modern .label-meta,
+body.theme-modern .invite-eyebrow,
+body.theme-modern .invite-kicker { letter-spacing: .4em; }
+
+body.theme-modern .detail-card {
+  background: linear-gradient(180deg, rgba(60, 39, 60, .55), rgba(26, 16, 25, .55));
+}
+
+body.theme-modern::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 46%, rgba(232, 185, 166, .1), transparent 58%);
+}

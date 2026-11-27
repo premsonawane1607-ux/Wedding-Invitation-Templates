@@ -1,278 +1,186 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#092d25">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#04160f">
+  <title>Ayesha &amp; Armaan &middot; The Emerald Court</title>
+  <meta name="description" content="A cinematic Mughal wedding invitation for Ayesha and Armaan — the emerald court at night, 20 December 2026.">
+  <link rel="icon" href="../assets/images/cinematic-luxury/favicon.svg" type="image/svg+xml">
 
-    <title>Royal Mughal | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Italiana&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/experience.css">
 
-    <meta name="description"
-        content="Join Ayesha and Armaan as they celebrate their beautiful wedding journey.">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/animations.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../js/vendor/three/three.module.js",
+        "three/addons/": "../js/vendor/three/addons/"
+      }
+    }
+  </script>
 </head>
-
-<body class="royal-mughal">
-
-    <div class="invitation-wrapper is-closed">
-
-        <!-- Decorative Background -->
-        <div class="background-decoration" aria-hidden="true"></div>
-
-        <!-- ==============================
-             HERO / ANIMATED INVITATION CARD
-        =============================== -->
-
-        <header class="hero-section" id="home">
-
-            <div class="invitation-card" id="invitationCard">
-
-                <!-- FRONT COVER -->
-                <button
-                    type="button"
-                    class="card-cover"
-                    id="openInvitation"
-                    aria-label="Open Ayesha and Armaan's wedding invitation"
-                    aria-expanded="false"
-                    aria-controls="invitationContent">
-
-                    <div class="cover-border">
-
-                        <span class="cover-ornament" aria-hidden="true">❖</span>
-
-                        <p class="cover-top">
-                            TOGETHER WITH THEIR FAMILIES
-                        </p>
-
-                        <p class="invitation-label">
-                            REQUEST THE PLEASURE OF YOUR COMPANY
-                        </p>
-
-                        <h1>Ayesha</h1>
-
-                        <span class="cover-and">&</span>
-
-                        <h1>Armaan</h1>
-
-                        <div class="cover-divider">✦</div>
-
-                        <p class="cover-bottom">
-                            20 DECEMBER 2026
-                        </p>
-
-                        <span class="cover-seal" aria-hidden="true">❖</span>
-
-                        <span class="open-hint">
-                            TAP TO OPEN INVITATION
-                        </span>
-
-                    </div>
-                </button>
-
-                <!-- INSIDE COVER -->
-                <div class="card-inside" aria-label="Invitation introduction">
-
-                    <p class="inside-label">
-                        YOU ARE CORDIALLY INVITED
-                    </p>
-
-                    <div class="ornament">❖</div>
-
-                    <h2>
-                        Ayesha <span>&</span> Armaan
-                    </h2>
-
-                    <p>
-                        Two hearts. One beautiful journey.
-                        A lifetime of love begins here.
-                    </p>
-
-                    <a href="#invitation" class="discover-button">
-                        DISCOVER OUR INVITATION
-                    </a>
-
-                    <div class="ornament">✦</div>
-
-                    <p class="inside-date">
-                        20 • DECEMBER • 2026
-                    </p>
-
-                </div>
-
-            </div>
-
-        </header>
-
-
-        <!-- ==============================
-             MAIN INVITATION CONTENT
-        =============================== -->
-
-        <main id="invitationContent">
-
-            <!-- INVITATION MESSAGE -->
-            <section class="invitation-section" id="invitation">
-
-                <p class="section-label">
-                    A CELEBRATION OF LOVE
-                </p>
-
-                <h2>With Love & Blessings</h2>
-
-                <div class="ornament">❖</div>
-
-                <p class="invitation-message">
-                    With the blessings of our families and
-                    the grace of the Almighty, we invite you
-                    to join us as we celebrate the beginning
-                    of our forever together.
-                </p>
-
-            </section>
-
-
-            <!-- WEDDING EVENTS -->
-            <section class="events-section" id="events">
-
-                <p class="section-label">
-                    SAVE THE DATE
-                </p>
-
-                <h2>Wedding Celebrations</h2>
-
-                <div class="ornament">✦</div>
-
-                <div class="event-card">
-
-                    <span class="event-icon">✦</span>
-
-                    <h3>Mehendi Ceremony</h3>
-
-                    <p>18 December 2026</p>
-
-                    <p>4:00 PM onwards</p>
-
-                </div>
-
-                <div class="event-card">
-
-                    <span class="event-icon">✧</span>
-
-                    <h3>Nikah Ceremony</h3>
-
-                    <p>19 December 2026</p>
-
-                    <p>7:00 PM onwards</p>
-
-                </div>
-
-                <div class="event-card">
-
-                    <span class="event-icon">❖</span>
-
-                    <h3>Wedding Reception</h3>
-
-                    <p>20 December 2026</p>
-
-                    <p>7:30 PM onwards</p>
-
-                </div>
-
-            </section>
-
-
-            <!-- VENUE -->
-            <section class="venue-section" id="venue">
-
-                <p class="section-label">
-                    THE CELEBRATION AWAITS
-                </p>
-
-                <h2>Wedding Venue</h2>
-
-                <div class="ornament">❖</div>
-
-                <h3>The Royal Palace</h3>
-
-                <p>Mumbai, Maharashtra, India</p>
-
-                <a
-                    href="https://maps.google.com/"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    VIEW LOCATION
-                </a>
-
-            </section>
-
-
-            <!-- RSVP -->
-            <section class="rsvp-section" id="rsvp">
-
-                <p class="section-label">
-                    WE WOULD LOVE TO SEE YOU
-                </p>
-
-                <h2>Kindly Join Us</h2>
-
-                <p>
-                    Your presence will make our celebration
-                    even more special.
-                </p>
-
-                <a
-                    href="https://wa.me/"
-                    class="rsvp-button"
-                    target="_blank"
-                    rel="noopener noreferrer">
-
-                    RSVP ON WHATSAPP
-
-                </a>
-
-            </section>
-
-        </main>
-
-
-        <!-- ==============================
-             FOOTER
-        =============================== -->
-
-        <footer class="footer-section">
-
-            <div class="ornament">❖</div>
-
-            <p>MADE WITH LOVE</p>
-
-            <h2>Ayesha & Armaan</h2>
-
-            <p class="footer-date">
-                20 DECEMBER 2026
-            </p>
-
-            <div class="ornament">✦</div>
-
-        </footer>
-
+<body data-experience="mughal">
+
+  <canvas id="film-canvas" aria-hidden="true"></canvas>
+  <div id="fallback" aria-hidden="true" style="background:#04160f url('../public/assets/images/palace_courtyard.jpg') center/cover no-repeat"></div>
+
+  <div class="grade grade--vignette" aria-hidden="true"></div>
+  <div class="grade grade--grain" aria-hidden="true"></div>
+
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <p class="loader-kicker">The Wedding of</p>
+      <p class="loader-names">Ayesha <span>&amp;</span> Armaan</p>
+      <div class="loader-bar"><i></i></div>
+      <p class="loader-status">Lighting the lanterns</p>
     </div>
+  </div>
 
+  <div id="cover">
+    <div class="cover-frame">
+      <div class="cover-crest">A&amp;A</div>
+      <p class="cover-kicker">By the grace of the almighty</p>
+      <h1 class="cover-names">
+        Ayesha
+        <em>and</em>
+        Armaan
+      </h1>
+      <div class="cover-rule"><span>20 . 12 . 2026</span></div>
+      <p class="cover-date">Sunday, the twentieth of December</p>
+      <p class="cover-venue">The Mughal Courtyard &middot; Jaipur</p>
+      <button class="enter-btn" id="enterBtn" type="button">
+        Enter the court
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
+      </button>
+      <p class="cover-note">Best experienced full screen &middot; about forty seconds</p>
+    </div>
+  </div>
 
-    <!-- JAVASCRIPT -->
-    <script src="../js/main.js"></script>
+  <header class="film-top">
+    <a class="back-link" href="../index.html">&larr; The collection</a>
+    <span class="film-mark">A &amp; A</span>
+    <button class="skip-btn" id="skipBtn" type="button">Skip film</button>
+  </header>
 
+  <div class="caption" data-caption="0">
+    <span class="line">Nightfall &middot; the court</span>
+    <p class="words">Lanterns wake one by one along the water.</p>
+  </div>
+
+  <div class="caption" data-caption="1">
+    <span class="line">Jali and marble</span>
+    <p class="words">The old court keeps its perfect symmetry.</p>
+  </div>
+
+  <div class="caption" data-caption="2">
+    <span class="line">The pavilion</span>
+    <p class="words">Ayesha &amp; Armaan &mdash; beneath the gold dome.</p>
+  </div>
+
+  <div class="caption" data-caption="3">
+    <span class="line">20 December 2026</span>
+    <p class="words">Nikah and Walima, with all our love.</p>
+  </div>
+
+  <div class="names-reveal" aria-live="polite">
+    <div>
+      <h2>Ayesha<span>and</span>Armaan</h2>
+      <p class="date">20 &middot; 12 &middot; 2026 &nbsp;&mdash;&nbsp; The Mughal Courtyard</p>
+    </div>
+  </div>
+
+  <div class="endcard" id="endcard">
+    <div>
+      <p>The lanterns are lit</p>
+      <h2>The royal celebrations</h2>
+      <p class="sub">Mehndi, baraat, nikah and walima</p>
+      <button class="enter-btn" id="toDetails" type="button">
+        View the ceremonies
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10 4v11M5.5 11l4.5 4.5 4.5-4.5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <main id="details">
+    <div class="details-inner">
+      <p class="eyebrow">The Ceremonies</p>
+      <h2 class="section-title">Four nights of <em>gold</em></h2>
+      <p class="lead">
+        Henna in the courtyard, the baraat at the gates, the nikah beneath the dome.
+        We ask for your prayers and your presence as two families become one.
+      </p>
+
+      <div class="ornament"><span>18 — 21 DECEMBER MMXXVI</span></div>
+
+      <section class="events" aria-label="Wedding ceremonies">
+        <article class="event">
+          <div class="event-day">18</div>
+          <span class="event-month">December 2026</span>
+          <h3>Mehndi</h3>
+          <p>5:00 in the evening<br>The Mughal Courtyard</p>
+        </article>
+        <article class="event">
+          <div class="event-day">19</div>
+          <span class="event-month">December 2026</span>
+          <h3>Baraat</h3>
+          <p>6:00 in the evening<br>The Palace Gates</p>
+        </article>
+        <article class="event">
+          <div class="event-day">20</div>
+          <span class="event-month">December 2026</span>
+          <h3>Nikah</h3>
+          <p>6:30 in the evening<br>The Rose Pavilion</p>
+        </article>
+        <article class="event">
+          <div class="event-day">21</div>
+          <span class="event-month">December 2026</span>
+          <h3>Walima</h3>
+          <p>8:00 in the evening<br>The Durbar Hall</p>
+        </article>
+      </section>
+
+      <section class="venue" aria-label="The venue">
+        <div class="venue-media">
+          <img src="../public/assets/images/palace_courtyard.jpg"
+               alt="The sandstone arches and courtyard of the palace in Jaipur" loading="lazy">
+        </div>
+        <div class="venue-copy">
+          <p class="eyebrow">The Venue</p>
+          <h3>The Mughal Courtyard</h3>
+          <p>
+            Sandstone arches, a channel of still water and a hall of brass lanterns.
+            Enter through the eastern gate; the courtyard is lit from sunset.
+          </p>
+          <p class="meta">Jaipur &middot; Rajasthan &middot; India</p>
+          <p class="meta">Traditional attire &middot; Valet at the east gate</p>
+        </div>
+      </section>
+
+      <section class="rsvp" aria-label="RSVP">
+        <p class="eyebrow">Kindly reply by 1 November 2026</p>
+        <h3>With all our love</h3>
+        <p>
+          Your presence is our blessing. Write to us with the names of those
+          joining, and we will arrange your seat beneath the dome.
+        </p>
+        <div class="rsvp-actions">
+          <a class="btn btn--solid" href="mailto:rsvp@ayeshaandarmaan.com?subject=RSVP%20%E2%80%94%20Nikah%20%26%20Walima">RSVP by email</a>
+          <a class="btn" href="tel:+919829011420">+91 98290 11420</a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p class="mono">A &amp; A</p>
+        <p>20 December 2026 &middot; Jaipur</p>
+        <p><button class="skip-btn" id="replayBtn" type="button">Replay the film</button></p>
+      </footer>
+    </div>
+  </main>
+
+  <script src="../js/vendor/gsap/gsap.min.js"></script>
+  <script type="module" src="../js/film-mughal.js"></script>
 </body>
 </html>

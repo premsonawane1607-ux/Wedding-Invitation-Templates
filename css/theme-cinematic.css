@@ -1,0 +1,63 @@
+/* ============================================================
+   THEME 01 — CINEMATIC LUXURY
+   Deep emerald-teal night, antique gold, film light.
+   ============================================================ */
+
+body.theme-cinematic {
+  --bg: radial-gradient(circle at 50% -18%, #10454f 0%, #07222b 42%, #020b10 100%);
+  --glow: rgba(220, 184, 127, .16);
+
+  --ink: #f4e8d0;
+  --muted: #b7a68a;
+  --gold: #dcb87f;
+
+  --line: rgba(220, 184, 127, .36);
+  --line-soft: rgba(220, 184, 127, .16);
+
+  --panel: #07232c;
+  --panel-hi: #0e3a46;
+  --panel-2: #04161c;
+  --panel-soft: rgba(7, 32, 41, .66);
+
+  --cover-a: #07323c;
+  --cover-b: #01141a;
+  --cover-hi: rgba(220, 184, 127, .17);
+  --cover-tex:
+    radial-gradient(circle at 50% 0%, rgba(220, 184, 127, .22), transparent 58%),
+    repeating-linear-gradient(45deg, rgba(220, 184, 127, .05) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(-45deg, rgba(220, 184, 127, .04) 0 1px, transparent 1px 9px);
+
+  --label-bg: rgba(4, 26, 32, .84);
+  --shade: rgba(1, 8, 11, .82);
+
+  --btn-a: #e6c697;
+  --btn-b: #c9a468;
+  --btn-ink: #10222a;
+
+  --radius: 4px;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Italiana", "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+body.theme-cinematic .card-label { box-shadow: 0 30px 70px -22px rgba(0, 0, 0, .9); }
+
+body.theme-cinematic .detail-card {
+  background: linear-gradient(180deg, rgba(11, 45, 55, .6), rgba(4, 20, 25, .55));
+}
+
+/* soft golden bloom behind the card */
+body.theme-cinematic::after {
+  content: "";
+  position: fixed;
+  left: 50%;
+  top: 44%;
+  width: 78vmin;
+  height: 78vmin;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(220, 184, 127, .1), transparent 62%);
+  filter: blur(14px);
+}

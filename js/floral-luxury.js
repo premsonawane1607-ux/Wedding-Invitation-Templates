@@ -1,270 +1,132 @@
+import * as THREE from "three";
 
-/* ==========================================
-   TEMPLATE 02 - FLORAL LUXURY
-   CINEMATIC ANIMATION ENGINE
-========================================== */
+// ---------- Basic setup ----------
+const canvas = document.getElementById("bg");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
 
-document.addEventListener("DOMContentLoaded", () => {
+const scene = new THREE.Scene();
 
-    const envelope = document.querySelector(".envelope");
-    const flap = document.querySelector(".envelope-flap");
-    const seal = document.querySelector(".wax-seal");
-    const letter = document.querySelector(".invitation-letter");
+const camera = new THREE.PerspectiveCamera(
+  50,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  100
+);
+camera.position.z = 8;
 
-    const openButton = document.getElementById("openInvitation");
-    const openingScreen = document.querySelector(".opening-screen");
-    const content = document.getElementById("invitationContent");
+// ---------- Lights ----------
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
 
-    const petalContainer = document.querySelector(".petal-container");
+const keyLight = new THREE.DirectionalLight(0xfff2d6, 1.2);
+keyLight.position.set(5, 5, 5);
+scene.add(keyLight);
 
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
+const warmLight = new THREE.PointLight(0xffd27a, 1.5, 30);
+warmLight.position.set(-4, 2, 4);
+scene.add(warmLight);
 
-    let isOpened = false;
+// ---------- Gold rings (3D object) ----------
+const goldMaterial = new THREE.MeshStandardMaterial({
+  color: 0xc9a227,
+  metalness: 1,
+  roughness: 0.25,
+});
 
-    /* =====================================
-       1. FLOATING ROSE PETALS
-    ===================================== */
+const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.12, 32, 120), goldMaterial);
+const ringB = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.12, 32, 120), goldMaterial);
+ringB.rotation.x = Math.PI / 2;
+ringB.position.x = 0.9;
 
-    const petals = ["✿", "❀", "❁", "✧"];
+const rings = new THREE.Group();
+rings.add(ringA, ringB);
+rings.position.y = 0.5;
+scene.add(rings);
 
-    function createPetals() {
+// ---------- Falling petals (particles) ----------
+const petalGeometry = new THREE.CircleGeometry(0.12, 12);
+const petalMaterial = new THREE.MeshStandardMaterial({
+  color: 0xf4b6c2,
+  side: THREE.DoubleSide,
+  roughness: 0.6,
+});
 
-        if (reducedMotion || !petalContainer) return;
+const petals = [];
+for (let i = 0; i < 80; i++) {
+  const petal = new THREE.Mesh(petalGeometry, petalMaterial);
+  resetPetal(petal, true);
+  scene.add(petal);
+  petals.push(petal);
+}
 
-        for (let i = 0; i < 22; i++) {
+function resetPetal(petal, randomY = false) {
+  petal.position.set(
+    (Math.random() - 0.5) * 16,
+    randomY ? Math.random() * 14 - 7 : 8,
+    (Math.random() - 0.5) * 4
+  );
+  petal.userData.speed = 0.01 + Math.random() * 0.02;
+  petal.userData.spin = (Math.random() - 0.5) * 0.04;
+  petal.userData.sway = Math.random() * Math.PI * 2;
+}
 
-            const petal = document.createElement("span");
+// ---------- Mouse parallax ----------
+const pointer = { x: 0, y: 0 };
+window.addEventListener("pointermove", (e) => {
+  pointer.x = (e.clientX / window.innerWidth - 0.5) * 2;
+  pointer.y = (e.clientY / window.innerHeight - 0.5) * 2;
+});
 
-            petal.className = "petal";
-            petal.textContent =
-                petals[Math.floor(Math.random() * petals.length)];
+// ---------- Open invitation button ----------
+let opened = false;
+const card = document.getElementById("card");
+const openBtn = document.getElementById("openBtn");
 
-            petal.style.left = Math.random() * 100 + "%";
-            petal.style.fontSize =
-                (12 + Math.random() * 18) + "px";
+openBtn.addEventListener("click", () => {
+  opened = true;
+  card.classList.add("opened");
+});
 
-            petal.style.animationDuration =
-                (8 + Math.random() * 12) + "s";
+// ---------- Animation loop ----------
+const clock = new THREE.Clock();
 
-            petal.style.animationDelay =
-                (-Math.random() * 15) + "s";
+function animate() {
+  const t = clock.getElapsedTime();
+  const spinSpeed = opened ? 0.012 : 0.004;
 
-            petalContainer.appendChild(petal);
-        }
+  // Rings rotate and float
+  rings.rotation.y += spinSpeed;
+  rings.rotation.x = Math.sin(t * 0.5) * 0.2 + pointer.y * 0.2;
+  rings.position.y = 0.5 + Math.sin(t) * 0.15;
+  rings.rotation.z = pointer.x * 0.2;
+
+  // Petals fall and sway
+  for (const petal of petals) {
+    petal.position.y -= petal.userData.speed;
+    petal.position.x += Math.sin(t + petal.userData.sway) * 0.004;
+    petal.rotation.z += petal.userData.spin;
+    petal.rotation.x += petal.userData.spin;
+
+    if (petal.position.y < -7) {
+      resetPetal(petal);
     }
+  }
 
-    createPetals();
+  // Gentle camera movement following the pointer
+  camera.position.x += (pointer.x * 0.5 - camera.position.x) * 0.05;
+  camera.position.y += (-pointer.y * 0.5 - camera.position.y) * 0.05;
+  camera.lookAt(0, 0, 0);
 
-    /* =====================================
-       2. ENVELOPE OPENING
-    ===================================== */
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
 
-    function openEnvelope() {
+animate();
 
-        if (isOpened) return;
-
-        isOpened = true;
-
-        openButton.disabled = true;
-        openButton.textContent = "Opening Your Invitation...";
-
-        if (reducedMotion || typeof gsap === "undefined") {
-
-            flap.style.transform = "rotateX(180deg)";
-            seal.style.opacity = "0";
-            letter.style.transform = "translateY(-130px)";
-
-            setTimeout(showInvitation, 900);
-
-            return;
-        }
-
-        const timeline = gsap.timeline({
-            defaults: {
-                ease: "power3.inOut"
-            }
-        });
-
-        /* Wax seal disappears */
-
-        timeline.to(seal, {
-            scale: 0,
-            rotation: 180,
-            opacity: 0,
-            duration: 0.5
-        });
-
-        /* Envelope flap opens */
-
-        timeline.to(flap, {
-            rotateX: 180,
-            duration: 1,
-            transformOrigin: "top center",
-            ease: "power2.inOut"
-        }, "-=0.1");
-
-        /* Letter slides upward */
-
-        timeline.to(letter, {
-            y: -130,
-            duration: 1.1,
-            ease: "power3.out"
-        }, "-=0.3");
-
-        /* Envelope exits */
-
-        timeline.to(envelope, {
-            scale: 0.85,
-            opacity: 0,
-            y: -80,
-            duration: 0.8
-        }, "+=0.3");
-
-        timeline.call(showInvitation);
-    }
-
-    /* =====================================
-       3. SHOW MAIN INVITATION
-    ===================================== */
-
-    function showInvitation() {
-
-        openingScreen.style.display = "none";
-
-        content.classList.add("is-visible");
-
-        window.scrollTo({
-            top: 0,
-            behavior: reducedMotion ? "instant" : "smooth"
-        });
-
-        if (!reducedMotion && typeof gsap !== "undefined") {
-
-            const hero = document.querySelector(".floral-hero");
-
-            const heroElements = [
-                hero.querySelector(".eyebrow"),
-                hero.querySelector(".hero-names"),
-                hero.querySelector(".hero-date"),
-                hero.querySelector(".hero-message")
-            ];
-
-            gsap.fromTo(
-                heroElements,
-                {
-                    opacity: 0,
-                    y: 45,
-                    filter: "blur(8px)"
-                },
-                {
-                    opacity: 1,
-                    y: 0,
-                    filter: "blur(0px)",
-                    duration: 1.3,
-                    stagger: 0.3,
-                    ease: "power3.out"
-                }
-            );
-        }
-
-        setupScrollAnimations();
-    }
-
-    openButton.addEventListener("click", openEnvelope);
-
-    /* =====================================
-       4. SCROLL REVEAL ANIMATIONS
-    ===================================== */
-
-    function setupScrollAnimations() {
-
-        const revealElements = document.querySelectorAll(
-            ".story-section, .celebration-section, " +
-            ".venue-section, .rsvp-section, footer"
-        );
-
-        if (reducedMotion) {
-            revealElements.forEach(el => {
-                el.style.opacity = "1";
-            });
-            return;
-        }
-
-        if (typeof gsap === "undefined" ||
-            typeof ScrollTrigger === "undefined") {
-
-            revealElements.forEach(el => {
-                el.style.opacity = "1";
-            });
-
-            return;
-        }
-
-        gsap.registerPlugin(ScrollTrigger);
-
-        revealElements.forEach(section => {
-
-            const heading = section.querySelector("h2");
-            const eyebrow = section.querySelector(".eyebrow");
-            const paragraph = section.querySelector("p");
-
-            const elements = [
-                eyebrow,
-                heading,
-                paragraph
-            ].filter(Boolean);
-
-            gsap.fromTo(
-                elements,
-                {
-                    opacity: 0,
-                    y: 55,
-                    filter: "blur(5px)"
-                },
-                {
-                    opacity: 1,
-                    y: 0,
-                    filter: "blur(0px)",
-                    duration: 1.2,
-                    stagger: 0.2,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: section,
-                        start: "top 80%",
-                        once: true
-                    }
-                }
-            );
-        });
-
-        /* Event cards appear one after another */
-
-        gsap.fromTo(
-            ".floral-event",
-            {
-                opacity: 0,
-                y: 100,
-                rotateX: -15,
-                scale: 0.9
-            },
-            {
-                opacity: 1,
-                y: 0,
-                rotateX: 0,
-                scale: 1,
-                duration: 1.1,
-                stagger: 0.25,
-                ease: "back.out(1.4)",
-                scrollTrigger: {
-                    trigger: ".event-grid",
-                    start: "top 80%",
-                    once: true
-                }
-            }
-        );
-
-    }
-
+// ---------- Handle window resize ----------
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
 });

@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-labelledby="portraitTitle portraitDesc">
+  <title id="portraitTitle">Illustrated sample portrait of Ayesha and Armaan</title>
+  <desc id="portraitDesc">An original illustrated royal Indian bride and groom in a teal and gold frame, created as a replaceable sample portrait.</desc>
+
+  <defs>
+    <linearGradient id="portraitBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e535b"/>
+      <stop offset=".55" stop-color="#08333d"/>
+      <stop offset="1" stop-color="#051b28"/>
+    </linearGradient>
+    <radialGradient id="portraitGlow" cx="50%" cy="35%" r="62%">
+      <stop offset="0" stop-color="#5ba99b" stop-opacity=".45"/>
+      <stop offset=".55" stop-color="#1a6c6b" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#051b28" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldPortrait" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff2c8"/>
+      <stop offset=".32" stop-color="#e7c87f"/>
+      <stop offset=".68" stop-color="#b8863b"/>
+      <stop offset="1" stop-color="#f6dfa2"/>
+    </linearGradient>
+    <linearGradient id="skinBride" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2ad89"/>
+      <stop offset=".55" stop-color="#c98a67"/>
+      <stop offset="1" stop-color="#a9684f"/>
+    </linearGradient>
+    <linearGradient id="skinGroom" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d4a07b"/>
+      <stop offset=".55" stop-color="#b97b5b"/>
+      <stop offset="1" stop-color="#956044"/>
+    </linearGradient>
+    <linearGradient id="hairPortrait" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#39232a"/>
+      <stop offset=".55" stop-color="#24151c"/>
+      <stop offset="1" stop-color="#110b0f"/>
+    </linearGradient>
+    <linearGradient id="brideRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c24a57"/>
+      <stop offset=".48" stop-color="#9b2036"/>
+      <stop offset="1" stop-color="#661225"/>
+    </linearGradient>
+    <linearGradient id="brideDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f1c32"/>
+      <stop offset="1" stop-color="#4b0d1d"/>
+    </linearGradient>
+    <linearGradient id="groomIvory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff5e4"/>
+      <stop offset=".55" stop-color="#ead9b7"/>
+      <stop offset="1" stop-color="#c9ad7c"/>
+    </linearGradient>
+    <linearGradient id="mintPortrait" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9f1e5"/>
+      <stop offset="1" stop-color="#8ac7b2"/>
+    </linearGradient>
+    <linearGradient id="leafPortrait" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#75a486"/>
+      <stop offset="1" stop-color="#2e5e50"/>
+    </linearGradient>
+    <linearGradient id="marigoldPortrait" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd26a"/>
+      <stop offset="1" stop-color="#db7b1e"/>
+    </linearGradient>
+    <radialGradient id="foregroundGlow" cx="50%" cy="55%" r="50%">
+      <stop offset="0" stop-color="#e7c87f" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#e7c87f" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="portraitSoftShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#001015" flood-opacity=".35"/>
+    </filter>
+    <filter id="portraitGlowFilter" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <clipPath id="portraitClip">
+      <rect width="800" height="1000" rx="0"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#portraitClip)">
+    <rect width="800" height="1000" fill="url(#portraitBg)"/>
+    <rect width="800" height="1000" fill="url(#portraitGlow)"/>
+
+    <!-- softly blurred floral shadows in the background -->
+    <g opacity=".16" fill="#bde5d1" filter="url(#portraitGlowFilter)">
+      <circle cx="92" cy="180" r="92"/>
+      <circle cx="710" cy="240" r="72"/>
+      <circle cx="690" cy="760" r="120"/>
+      <circle cx="72" cy="790" r="86"/>
+    </g>
+
+    <!-- ornamental arch -->
+    <g fill="none" stroke="url(#goldPortrait)" stroke-linecap="round">
+      <path d="M108 914V438C108 232 242 128 400 128s292 104 292 310v476" stroke-width="3.2" opacity=".88"/>
+      <path d="M128 914V442C128 250 254 154 400 154s272 96 272 288v472" stroke-width="1.15" opacity=".5"/>
+      <path d="M92 914h616" stroke-width="1.2" opacity=".55"/>
+      <path d="M400 92v34M386 108h28" stroke-width="1.5" opacity=".65"/>
+      <circle cx="400" cy="92" r="4.5" fill="url(#goldPortrait)" stroke="none"/>
+    </g>
+
+    <!-- corner florals -->
+    <g opacity=".9">
+      <g transform="translate(130 238) rotate(-24)">
+        <path d="M0 0c44-34 88-34 132 0-40 42-86 42-132 0Z" fill="url(#leafPortrait)" opacity=".78"/>
+        <path d="M24 6c22-40 52-58 92-54-4 44-30 70-92 54Z" fill="url(#leafPortrait)" opacity=".55"/>
+        <g transform="translate(92 -34)">
+          <circle r="19" fill="url(#marigoldPortrait)"/>
+          <g fill="#f6a52f">
+            <circle cx="0" cy="-25" r="7"/><circle cx="18" cy="-18" r="7"/><circle cx="25" cy="0" r="7"/>
+            <circle cx="18" cy="18" r="7"/><circle cx="0" cy="25" r="7"/><circle cx="-18" cy="18" r="7"/>
+            <circle cx="-25" cy="0" r="7"/><circle cx="-18" cy="-18" r="7"/>
+          </g>
+          <circle r="7" fill="#8a4a12"/>
+        </g>
+      </g>
+      <g transform="translate(670 238) scale(-1 1) rotate(-24)">
+        <path d="M0 0c44-34 88-34 132 0-40 42-86 42-132 0Z" fill="url(#leafPortrait)" opacity=".78"/>
+        <path d="M24 6c22-40 52-58 92-54-4 44-30 70-92 54Z" fill="url(#leafPortrait)" opacity=".55"/>
+        <g transform="translate(92 -34)">
+          <circle r="19" fill="url(#marigoldPortrait)"/>
+          <g fill="#f6a52f">
+            <circle cx="0" cy="-25" r="7"/><circle cx="18" cy="-18" r="7"/><circle cx="25" cy="0" r="7"/>
+            <circle cx="18" cy="18" r="7"/><circle cx="0" cy="25" r="7"/><circle cx="-18" cy="18" r="7"/>
+            <circle cx="-25" cy="0" r="7"/><circle cx="-18" cy="-18" r="7"/>
+          </g>
+          <circle r="7" fill="#8a4a12"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- soft light behind the couple -->
+    <ellipse cx="405" cy="520" rx="330" ry="330" fill="url(#foregroundGlow)"/>
+
+    <g filter="url(#portraitSoftShadow)">
+      <!-- BRIDE -->
+      <g>
+        <!-- long hair behind -->
+        <path d="M257 354c-58 30-82 132-70 258 10 108 34 182 32 270h198c-18-112 14-226 4-330-8-84-42-166-110-198Z" fill="url(#hairPortrait)"/>
+        <path d="M265 370c-36 52-46 148-34 244 8 68 22 132 20 196" fill="none" stroke="#4b2b34" stroke-width="5" opacity=".6"/>
+
+        <!-- shoulders and lehenga -->
+        <path d="M180 1000c10-238 52-394 154-456l100-4c92 78 132 232 138 460Z" fill="url(#brideRed)"/>
+        <path d="M292 568c30 20 64 30 104 30 42 0 78-12 108-34l26 44c-42 38-86 56-136 56-48 0-90-18-128-52Z" fill="url(#brideDeep)" opacity=".9"/>
+        <path d="M220 1000c26-184 61-306 133-382" fill="none" stroke="#e7c87f" stroke-width="2" opacity=".5"/>
+        <path d="M512 1000c-16-182-50-310-116-382" fill="none" stroke="#e7c87f" stroke-width="2" opacity=".5"/>
+        <path d="M300 648c-8 70-18 148-20 232M390 664c2 90 6 172 10 252M480 644c14 76 24 154 30 236" fill="none" stroke="#e7c87f" stroke-width="1.2" opacity=".3"/>
+        <g fill="none" stroke="#e7c87f" stroke-width="1.5" opacity=".65">
+          <path d="M314 746c22-22 46-22 68 0-22 22-46 22-68 0Z"/>
+          <path d="M330 746c8-18 20-18 28 0-8 18-20 18-28 0Z"/>
+          <circle cx="344" cy="746" r="3" fill="#e7c87f" stroke="none"/>
+          <path d="M420 836c20-20 42-20 62 0-20 20-42 20-62 0Z"/>
+          <circle cx="451" cy="836" r="3" fill="#e7c87f" stroke="none"/>
+        </g>
+
+        <!-- neck -->
+        <path d="M303 514c10 40 24 58 52 58 30 0 46-18 58-58l-48-18Z" fill="url(#skinBride)"/>
+        <path d="M312 528c20 18 58 20 92 2" fill="none" stroke="#9e5f4a" stroke-width="2" opacity=".45"/>
+
+        <!-- face -->
+        <path d="M268 368c-20 26-26 68-20 108 8 58 42 106 100 112 48 4 84-28 100-76 14-42 8-92-18-126-22-28-58-46-94-44-30 2-54 10-68 26Z" fill="url(#skinBride)"/>
+        <path d="M344 584c-42-4-74-32-90-72 24 24 52 36 88 36 38 0 70-14 94-42-12 44-46 74-92 78Z" fill="#a9644d" opacity=".35"/>
+
+        <!-- profile nose and lips -->
+        <path d="M430 402c18 12 27 28 18 42 10 3 16 10 15 17-6 8-23 10-36 4Z" fill="url(#skinBride)"/>
+        <path d="M438 448c10-3 17 0 18 6-4 6-14 8-22 4" fill="#8d3e43"/>
+        <path d="M424 458c8 5 18 5 26 0" fill="none" stroke="#7b3439" stroke-width="1.6" opacity=".8"/>
+        <path d="M438 424c-4 5-3 10 2 13" fill="none" stroke="#9d5a48" stroke-width="2" opacity=".65"/>
+
+        <!-- eye, brow and cheek -->
+        <path d="M381 390c10-8 24-8 35 0" fill="none" stroke="#3b2027" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M383 390c8 7 20 7 29 0" fill="none" stroke="#5a3334" stroke-width="1.4" opacity=".8"/>
+        <path d="M375 372c14-10 32-10 46-1" fill="none" stroke="#4b2932" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <path d="M390 429c12 4 24 3 34-3" fill="none" stroke="#d39a7b" stroke-width="2" opacity=".55"/>
+        <circle cx="408" cy="430" r="2.2" fill="#b9755c" opacity=".8"/>
+
+        <!-- ear and jewellery -->
+        <ellipse cx="268" cy="436" rx="19" ry="30" fill="url(#skinBride)"/>
+        <path d="M263 428c10 3 13 12 6 20-6 6-12 4-14-4" fill="none" stroke="#9d5a48" stroke-width="2" opacity=".6"/>
+        <g fill="url(#goldPortrait)">
+          <circle cx="264" cy="468" r="5"/>
+          <path d="M256 474h16l-3 19-5 8-5-8Z"/>
+          <circle cx="264" cy="502" r="3.5"/>
+          <circle cx="252" cy="484" r="2"/>
+          <circle cx="276" cy="484" r="2"/>
+        </g>
+
+        <!-- hairline and centre part -->
+        <path d="M250 370c8-74 56-122 122-118 52 4 92 40 104 96-30-28-64-44-102-46-50-2-90 22-124 68Z" fill="url(#hairPortrait)"/>
+        <path d="M344 258c-8 42-8 80-2 114" fill="none" stroke="#6b3f45" stroke-width="2" opacity=".55"/>
+        <path d="M356 262c4 34 2 68-4 102" fill="none" stroke="#6b3f45" stroke-width="1.4" opacity=".4"/>
+
+        <!-- maang tikka -->
+        <g fill="none" stroke="url(#goldPortrait)" stroke-width="2">
+          <path d="M328 270v48" opacity=".8"/>
+          <path d="M321 286h14" opacity=".7"/>
+        </g>
+        <g fill="url(#goldPortrait)">
+          <circle cx="328" cy="322" r="7"/>
+          <path d="M328 330c10 0 16 7 16 15-8 5-16 5-24 0 0-8 6-15 8-15Z"/>
+          <circle cx="328" cy="341" r="2.5" fill="#fff2c8"/>
+        </g>
+
+        <!-- dupatta over head and shoulder -->
+        <path d="M238 372c10-100 66-154 138-152 64 2 108 42 122 118-36-30-76-48-122-50-58-2-104 28-138 84Z" fill="url(#brideDeep)" opacity=".96"/>
+        <path d="M238 372c-34 26-52 72-52 130 0 96 24 188 38 306l58-8c-22-118-40-214-36-302 2-46 10-84 28-110Z" fill="url(#brideRed)" opacity=".9"/>
+        <path d="M238 372c18-62 54-102 104-118" fill="none" stroke="#e7c87f" stroke-width="2.2" opacity=".75"/>
+        <path d="M248 540c-4 64 4 128 18 194" fill="none" stroke="#e7c87f" stroke-width="1.6" opacity=".55"/>
+        <g fill="none" stroke="#e7c87f" stroke-width="1.3" opacity=".65">
+          <path d="M216 610c18-14 36-12 50 4-16 14-34 12-50-4Z"/>
+          <path d="M208 680c18-14 36-12 50 4-16 14-34 12-50-4Z"/>
+          <circle cx="242" cy="614" r="2.5" fill="#e7c87f" stroke="none"/>
+          <circle cx="234" cy="684" r="2.5" fill="#e7c87f" stroke="none"/>
+        </g>
+
+        <!-- necklace -->
+        <g fill="none" stroke="url(#goldPortrait)" stroke-linecap="round">
+          <path d="M300 558c26 26 62 38 104 36 30-2 56-12 76-28" stroke-width="3"/>
+          <path d="M310 570c24 22 56 32 94 30 28-2 50-10 68-24" stroke-width="1.4" opacity=".8"/>
+        </g>
+        <g fill="url(#goldPortrait)">
+          <circle cx="354" cy="592" r="5"/><circle cx="406" cy="594" r="5"/><circle cx="380" cy="600" r="7"/>
+          <path d="M380 608c9 0 14 7 14 14-8 6-20 6-28 0 0-7 5-14 14-14Z"/>
+        </g>
+
+        <!-- bangles and hennaed hand -->
+        <path d="M438 760c-24 14-52 30-72 50-16 16-18 38 0 52 22 18 50 10 74-10l34-28Z" fill="url(#skinBride)"/>
+        <path d="M438 772c-22 14-44 28-60 44" fill="none" stroke="#9e5f4a" stroke-width="1.8" opacity=".55"/>
+        <g fill="none" stroke="url(#goldPortrait)" stroke-width="4">
+          <path d="M370 800c14-8 26-10 38-4"/>
+          <path d="M362 812c14-8 26-10 38-4"/>
+          <path d="M354 824c14-8 26-10 38-4"/>
+        </g>
+        <g fill="none" stroke="#7e3b23" stroke-width="1.5" opacity=".85">
+          <path d="M390 842c8-8 18-10 28-6M394 852c8-7 17-9 26-5M400 862c7-6 15-8 23-4"/>
+          <circle cx="414" cy="846" r="2.5" fill="#7e3b23" stroke="none"/>
+          <path d="M398 874c6-12 16-18 28-18-2 14-10 24-28 18Z"/>
+        </g>
+      </g>
+
+      <!-- GROOM -->
+      <g>
+        <!-- shoulders and sherwani -->
+        <path d="M412 1000c4-230 44-392 134-456l112 4c88 66 122 220 126 452Z" fill="url(#groomIvory)"/>
+        <path d="M474 574c36 34 78 50 126 50 50 0 92-18 124-52l30 58c-46 44-96 66-154 66-56 0-108-22-154-64Z" fill="#d5b982" opacity=".55"/>
+        <path d="M514 602c-6 88-10 190-8 314M590 620c2 114 8 220 14 324M668 606c10 92 18 194 22 306" fill="none" stroke="#b48b4d" stroke-width="1.5" opacity=".5"/>
+        <path d="M470 1000c24-172 44-300 84-388M724 1000c-26-170-50-300-94-390" fill="none" stroke="#b48b4d" stroke-width="2" opacity=".4"/>
+        <g fill="none" stroke="#b48b4d" stroke-width="1.4" opacity=".7">
+          <path d="M500 700c22-18 44-16 64 2-18 18-42 18-64-2Z"/>
+          <path d="M650 760c22-18 44-16 64 2-18 18-42 18-64-2Z"/>
+          <circle cx="532" cy="702" r="3" fill="#b48b4d" stroke="none"/>
+          <circle cx="682" cy="762" r="3" fill="#b48b4d" stroke="none"/>
+        </g>
+
+        <!-- neck -->
+        <path d="M526 500c10 42 28 62 58 62 32 0 48-20 58-64l-52-16Z" fill="url(#skinGroom)"/>
+
+        <!-- face -->
+        <path d="M630 344c24 26 34 68 28 112-6 62-42 108-98 114-50 6-86-26-104-76-16-46-10-100 18-136 24-30 62-46 96-42 28 2 44 10 60 28Z" fill="url(#skinGroom)"/>
+        <path d="M570 570c-38-6-66-34-82-76 24 24 54 38 92 38 38 0 68-14 92-42-12 46-52 74-102 80Z" fill="#8f583f" opacity=".32"/>
+
+        <!-- profile nose and lips -->
+        <path d="M500 390c-20 12-28 30-18 44-10 3-16 10-14 18 6 8 24 10 38 2Z" fill="url(#skinGroom)"/>
+        <path d="M486 442c-10-3-17 0-18 6 4 7 14 9 23 4" fill="#7e3e43"/>
+        <path d="M502 454c-8 5-18 5-26 0" fill="none" stroke="#6f363b" stroke-width="1.6" opacity=".8"/>
+        <path d="M488 420c4 5 3 10-2 13" fill="none" stroke="#8f583f" stroke-width="2" opacity=".65"/>
+
+        <!-- eye, brow and cheek -->
+        <path d="M548 380c-10-8-24-8-35 0" fill="none" stroke="#352229" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M546 380c-8 7-20 7-29 0" fill="none" stroke="#563238" stroke-width="1.4" opacity=".8"/>
+        <path d="M552 362c-14-10-32-10-46-1" fill="none" stroke="#3f2930" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <path d="M538 420c-12 4-24 3-34-3" fill="none" stroke="#b97b5b" stroke-width="2" opacity=".55"/>
+        <circle cx="518" cy="422" r="2.2" fill="#a86b4d" opacity=".8"/>
+
+        <!-- ear -->
+        <ellipse cx="652" cy="428" rx="18" ry="29" fill="url(#skinGroom)"/>
+        <path d="M657 420c-10 3-13 12-6 20 6 6 12 4 14-4" fill="none" stroke="#8f583f" stroke-width="2" opacity=".6"/>
+
+        <!-- short beard and moustache -->
+        <path d="M500 462c8 44 30 78 64 88 38 10 68-8 88-44-2 52-34 82-84 84-52 2-82-38-84-94Z" fill="#2d1b20" opacity=".72"/>
+        <path d="M498 456c14 8 30 10 44 6M512 472c12 6 24 6 36 2" fill="none" stroke="#2d1b20" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+
+        <!-- hair and turban -->
+        <path d="M470 336c18-58 62-90 118-88 44 2 80 24 96 66-26-18-56-28-90-28-50 0-90 20-124 50Z" fill="url(#hairPortrait)"/>
+        <path d="M462 338c10-62 58-110 122-110 58 0 102 34 118 88-26-34-66-56-114-56-56 0-98 28-126 78Z" fill="#f0dfc0"/>
+        <path d="M468 324c30-44 72-68 118-68 48 0 86 22 110 62-40-20-78-30-116-30-42 0-78 12-112 36Z" fill="#fff3dc" opacity=".9"/>
+        <path d="M466 338c34-28 72-42 114-42 42 0 80 14 112 42" fill="none" stroke="url(#goldPortrait)" stroke-width="9" opacity=".9"/>
+        <path d="M478 332c32-22 66-32 102-32 38 0 70 10 100 30" fill="none" stroke="#b8863b" stroke-width="2" opacity=".75"/>
+        <g fill="url(#goldPortrait)">
+          <circle cx="574" cy="300" r="7"/>
+          <path d="M574 284c-6-18-4-32 0-44 6 12 8 26 0 44Z"/>
+          <path d="M574 284c14-14 24-18 36-18-8 12-20 20-36 18Z"/>
+          <path d="M574 284c-14-14-24-18-36-18 8 12 20 20 36 18Z"/>
+          <circle cx="574" cy="282" r="4" fill="#fff2c8"/>
+        </g>
+
+        <!-- sherwani collar and buttons -->
+        <path d="M520 526c22 18 46 26 72 24 24-2 44-10 60-24l24 40c-24 20-50 30-80 30-30 0-58-10-82-28Z" fill="#f8eed9"/>
+        <path d="M530 536c20 14 40 20 62 20 22 0 42-6 60-18" fill="none" stroke="#b48b4d" stroke-width="1.6" opacity=".65"/>
+        <g fill="url(#goldPortrait)">
+          <circle cx="562" cy="582" r="4"/><circle cx="562" cy="620" r="4"/><circle cx="562" cy="658" r="4"/><circle cx="562" cy="696" r="4"/>
+        </g>
+        <path d="M540 566c-30 54-46 118-48 190M626 566c28 56 42 122 44 196" fill="none" stroke="#b48b4d" stroke-width="1.4" opacity=".35"/>
+
+        <!-- groom's hand holding the bride's -->
+        <path d="M424 782c22-12 46-18 70-16 18 2 28 18 18 32-12 18-36 26-62 24l-34-6Z" fill="url(#skinGroom)"/>
+        <path d="M438 792c22-8 42-8 62-2M442 802c18-6 36-6 52 0" fill="none" stroke="#8f583f" stroke-width="1.8" opacity=".55"/>
+        <g fill="none" stroke="url(#goldPortrait)" stroke-width="2.4">
+          <path d="M472 788c8 0 14 5 14 10s-6 9-14 8"/>
+        </g>
+        <circle cx="486" cy="794" r="5" fill="url(#goldPortrait)"/>
+        <path d="M486 799v8" stroke="#b8863b" stroke-width="2"/>
+      </g>
+
+      <!-- foreground garland / florals -->
+      <g>
+        <g transform="translate(112 944)">
+          <path d="M0 40c46-52 100-64 160-34-36 56-92 68-160 34Z" fill="url(#leafPortrait)" opacity=".95"/>
+          <path d="M34 32C64 6 96 0 132 12 108 44 74 52 34 32Z" fill="#8db69b" opacity=".45"/>
+          <g fill="url(#marigoldPortrait)">
+            <circle cx="32" cy="20" r="13"/><circle cx="72" cy="8" r="10"/><circle cx="108" cy="18" r="12"/>
+          </g>
+          <g fill="#f3a52d" opacity=".85">
+            <circle cx="32" cy="8" r="4"/><circle cx="32" cy="32" r="4"/><circle cx="20" cy="20" r="4"/><circle cx="44" cy="20" r="4"/>
+            <circle cx="108" cy="6" r="4"/><circle cx="108" cy="30" r="4"/><circle cx="96" cy="18" r="4"/><circle cx="120" cy="18" r="4"/>
+          </g>
+        </g>
+        <g transform="translate(690 930) scale(-1 1)">
+          <path d="M0 40c46-52 100-64 160-34-36 56-92 68-160 34Z" fill="url(#leafPortrait)" opacity=".95"/>
+          <path d="M34 32C64 6 96 0 132 12 108 44 74 52 34 32Z" fill="#8db69b" opacity=".45"/>
+          <g fill="url(#marigoldPortrait)">
+            <circle cx="32" cy="20" r="13"/><circle cx="72" cy="8" r="10"/><circle cx="108" cy="18" r="12"/>
+          </g>
+          <g fill="#f3a52d" opacity=".85">
+            <circle cx="32" cy="8" r="4"/><circle cx="32" cy="32" r="4"/><circle cx="20" cy="20" r="4"/><circle cx="44" cy="20" r="4"/>
+            <circle cx="108" cy="6" r="4"/><circle cx="108" cy="30" r="4"/><circle cx="96" cy="18" r="4"/><circle cx="120" cy="18" r="4"/>
+          </g>
+        </g>
+        <g fill="url(#goldPortrait)" opacity=".8">
+          <circle cx="390" cy="902" r="3"/><circle cx="426" cy="916" r="2"/><circle cx="360" cy="932" r="2.5"/>
+          <circle cx="470" cy="936" r="2"/><circle cx="410" cy="952" r="3"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- vignette -->
+    <rect width="800" height="1000" fill="none" stroke="#e7c87f" stroke-width="2" opacity=".22"/>
+    <rect width="800" height="1000" fill="url(#portraitGlow)" opacity=".18"/>
+  </g>
+</svg>

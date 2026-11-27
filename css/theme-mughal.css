@@ -1,0 +1,71 @@
+/* ============================================================
+   THEME 04 — ROYAL MUGHAL
+   Emerald court, burnished gold, jali lattice.
+   ============================================================ */
+
+body.theme-mughal {
+  --bg: radial-gradient(circle at 50% -14%, #0d4a3b 0%, #052a22 44%, #010f0b 100%);
+  --glow: rgba(220, 178, 103, .17);
+
+  --ink: #f7ecd4;
+  --muted: #bda97f;
+  --gold: #dcb267;
+
+  --line: rgba(220, 178, 103, .4);
+  --line-soft: rgba(220, 178, 103, .18);
+
+  --panel: #062c24;
+  --panel-hi: #0d4638;
+  --panel-2: #031a14;
+  --panel-soft: rgba(6, 44, 36, .66);
+
+  --cover-a: #08382c;
+  --cover-b: #02150f;
+  --cover-hi: rgba(220, 178, 103, .2);
+  --cover-tex:
+    radial-gradient(circle at 50% 50%, rgba(220, 178, 103, .16), transparent 62%),
+    repeating-conic-gradient(from 45deg at 50% 50%, rgba(220, 178, 103, .07) 0 25%, transparent 0 50%);
+
+  --label-bg: rgba(3, 24, 19, .86);
+  --shade: rgba(1, 9, 6, .84);
+
+  --btn-a: #e8c88f;
+  --btn-b: #c9a059;
+  --btn-ink: #0c231b;
+
+  --radius: 4px;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", "Cormorant Garamond", cursive;
+  --font-body: "Montserrat", system-ui, sans-serif;
+}
+
+/* arch motif above the names, purely as a theme flourish */
+body.theme-mughal .invite-eyebrow::before {
+  content: "";
+  display: block;
+  width: 2.6rem;
+  height: 1.3rem;
+  margin: 0 auto .7rem;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+}
+
+body.theme-mughal .detail-card {
+  background: linear-gradient(180deg, rgba(12, 62, 50, .58), rgba(3, 24, 19, .56));
+}
+
+body.theme-mughal::after {
+  content: "";
+  position: fixed;
+  left: 50%;
+  top: 44%;
+  width: 82vmin;
+  height: 82vmin;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(220, 178, 103, .1), transparent 64%);
+  filter: blur(12px);
+}

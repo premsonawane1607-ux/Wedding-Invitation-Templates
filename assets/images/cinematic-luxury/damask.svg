@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <g fill="none" stroke="#ffffff" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+    <!-- Corner quarter medallions -->
+    <g>
+      <path d="M0 42c18-4 30-14 36-30"/>
+      <path d="M42 0c4 18 14 30 30 36"/>
+      <path d="M0 66c24-1 40-8 54-22"/>
+      <path d="M66 0c-1 24-8 40-22 54"/>
+      <path d="M0 0c18 6 24 18 24 36"/>
+      <circle cx="0" cy="0" r="9"/>
+      <circle cx="58" cy="58" r="4.5"/>
+    </g>
+    <g transform="translate(240 0) scale(-1 1)">
+      <path d="M0 42c18-4 30-14 36-30"/>
+      <path d="M42 0c4 18 14 30 30 36"/>
+      <path d="M0 66c24-1 40-8 54-22"/>
+      <path d="M66 0c-1 24-8 40-22 54"/>
+      <path d="M0 0c18 6 24 18 24 36"/>
+      <circle cx="0" cy="0" r="9"/>
+      <circle cx="58" cy="58" r="4.5"/>
+    </g>
+    <g transform="translate(0 240) scale(1 -1)">
+      <path d="M0 42c18-4 30-14 36-30"/>
+      <path d="M42 0c4 18 14 30 30 36"/>
+      <path d="M0 66c24-1 40-8 54-22"/>
+      <path d="M66 0c-1 24-8 40-22 54"/>
+      <path d="M0 0c18 6 24 18 24 36"/>
+      <circle cx="0" cy="0" r="9"/>
+      <circle cx="58" cy="58" r="4.5"/>
+    </g>
+    <g transform="translate(240 240) scale(-1 -1)">
+      <path d="M0 42c18-4 30-14 36-30"/>
+      <path d="M42 0c4 18 14 30 30 36"/>
+      <path d="M0 66c24-1 40-8 54-22"/>
+      <path d="M66 0c-1 24-8 40-22 54"/>
+      <path d="M0 0c18 6 24 18 24 36"/>
+      <circle cx="0" cy="0" r="9"/>
+      <circle cx="58" cy="58" r="4.5"/>
+    </g>
+
+    <!-- Central flower -->
+    <g>
+      <circle cx="120" cy="120" r="11"/>
+      <circle cx="120" cy="120" r="3.5" fill="#ffffff" stroke="none"/>
+      <path d="M120 109c-6-19-1-32 0-42 1 10 6 23 0 42Z"/>
+      <path d="M120 131c6 19 1 32 0 42-1-10-6-23 0-42Z"/>
+      <path d="M109 120c-19-6-32-1-42 0 10 1 23 6 42 0Z"/>
+      <path d="M131 120c19 6 32 1 42 0-10-1-23-6-42 0Z"/>
+      <path d="M112 112c-15-14-28-18-38-24 8 8 18 21 38 24Z"/>
+      <path d="M128 112c15-14 28-18 38-24-8 8-18 21-38 24Z"/>
+      <path d="M112 128c-15 14-28 18-38 24 8-8 18-21 38-24Z"/>
+      <path d="M128 128c15 14 28 18 38 24-8-8-18-21-38-24Z"/>
+      <path d="M120 76c8 12 8 25 0 33-8-8-8-21 0-33Z"/>
+      <path d="M120 164c8-12 8-25 0-33-8 8-8 21 0 33Z"/>
+      <path d="M76 120c12-8 25-8 33 0-8 8-21 8-33 0Z"/>
+      <path d="M164 120c-12-8-25-8-33 0 8 8 21 8 33 0Z"/>
+    </g>
+
+    <!-- Midpoint diamonds -->
+    <g>
+      <path d="M120 12 128 24 120 36 112 24Z"/>
+      <path d="M120 204 128 216 120 228 112 216Z"/>
+      <path d="M12 120 24 112 36 120 24 128Z"/>
+      <path d="M204 120 216 112 228 120 216 128Z"/>
+      <circle cx="120" cy="24" r="2.5" fill="#ffffff" stroke="none"/>
+      <circle cx="120" cy="216" r="2.5" fill="#ffffff" stroke="none"/>
+      <circle cx="24" cy="120" r="2.5" fill="#ffffff" stroke="none"/>
+      <circle cx="216" cy="120" r="2.5" fill="#ffffff" stroke="none"/>
+    </g>
+
+    <!-- Connecting vines -->
+    <g opacity=".7">
+      <path d="M24 24c20 8 34 22 44 44"/>
+      <path d="M216 24c-20 8-34 22-44 44"/>
+      <path d="M24 216c20-8 34-22 44-44"/>
+      <path d="M216 216c-20-8-34-22-44-44"/>
+    </g>
+  </g>
+</svg>

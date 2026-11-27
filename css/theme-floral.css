@@ -1,0 +1,66 @@
+/* ============================================================
+   THEME 02 — FLORAL ROMANCE
+   Ivory paper, sage leaves, soft gold.
+   ============================================================ */
+
+body.theme-floral {
+  --bg: radial-gradient(circle at 50% -5%, #fffaf1 0%, #f7ecdb 44%, #ead8bf 100%);
+  --glow: rgba(201, 162, 39, .18);
+
+  --ink: #473c33;
+  --muted: #8c7a66;
+  --gold: #a9853a;
+
+  --line: rgba(169, 133, 58, .42);
+  --line-soft: rgba(169, 133, 58, .2);
+
+  --panel: #fdf8ef;
+  --panel-hi: #fffdf8;
+  --panel-2: #f4e9d7;
+  --panel-soft: rgba(255, 251, 244, .74);
+
+  --cover-a: #fdf6e9;
+  --cover-b: #eddcbf;
+  --cover-hi: rgba(255, 255, 255, .9);
+  --cover-tex:
+    radial-gradient(circle at 24% 16%, rgba(169, 133, 58, .12), transparent 46%),
+    radial-gradient(circle at 78% 82%, rgba(125, 140, 110, .16), transparent 48%),
+    radial-gradient(circle at 60% 40%, rgba(201, 162, 39, .1), transparent 60%);
+
+  --label-bg: rgba(255, 252, 246, .88);
+  --shade: rgba(120, 96, 64, .3);
+
+  --btn-a: #cbab68;
+  --btn-b: #b18f4a;
+  --btn-ink: #2b2418;
+
+  --radius: 9px;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-script: "Great Vibes", "Playfair Display", cursive;
+  --font-body: "Lato", system-ui, sans-serif;
+}
+
+/* lighter, warmer shadows on paper */
+body.theme-floral .card-inside {
+  box-shadow: 0 34px 70px -30px rgba(96, 74, 48, .45), inset 0 0 0 1px rgba(255, 255, 255, .8);
+}
+body.theme-floral .card-label {
+  box-shadow: 0 24px 46px -20px rgba(96, 74, 48, .5), inset 0 0 0 1px rgba(255, 255, 255, .8);
+}
+body.theme-floral .door-face--front {
+  box-shadow: inset 0 0 60px rgba(140, 112, 72, .18), inset 0 0 0 1px rgba(255, 255, 255, .7);
+}
+body.theme-floral .door-face--back {
+  box-shadow: inset 0 0 40px rgba(140, 112, 72, .22);
+}
+body.theme-floral .card-inner::after {
+  background: linear-gradient(180deg, transparent, rgba(150, 120, 78, .45), transparent);
+}
+body.theme-floral .detail-card {
+  box-shadow: 0 22px 44px -30px rgba(96, 74, 48, .5);
+}
+body.theme-floral .label-eyebrow,
+body.theme-floral .label-meta,
+body.theme-floral .invite-eyebrow,
+body.theme-floral .invite-kicker { color: #8c7a66; }

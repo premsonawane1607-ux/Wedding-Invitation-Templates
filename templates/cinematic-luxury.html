@@ -1,383 +1,208 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#171416">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#04150f">
+  <title>Ayesha &amp; Armaan &middot; 20 December 2026 &middot; Jaipur</title>
+  <meta name="description" content="A cinematic 3D wedding invitation — Ayesha and Armaan, 20 December 2026, the palace courtyard, Jaipur.">
+  <link rel="icon" href="../assets/images/cinematic-luxury/favicon.svg" type="image/svg+xml">
 
-    <title>NOIR ÉTERNEL | Immersive Wedding Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
-    <meta name="description"
-        content="An immersive celebration of love, elegance and forever.">
+  <link rel="stylesheet" href="../css/cinematic-film.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="../css/cinematic-story.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../js/vendor/three/three.module.js",
+        "three/addons/": "../js/vendor/three/addons/"
+      }
+    }
+  </script>
 </head>
+<body>
 
-<body class="noir-experience">
+  <canvas id="film-canvas" aria-hidden="true"></canvas>
+  <div id="fallback" aria-hidden="true"></div>
 
-    <!-- CUSTOM CURSOR DECORATION -->
-    <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="grade grade--vignette" aria-hidden="true"></div>
+  <div class="grade grade--warmth" aria-hidden="true"></div>
+  <div class="grade grade--grain" aria-hidden="true"></div>
 
-    <!-- INTRO SCREEN -->
-    <div class="intro-screen" id="introScreen">
+  <!-- ------------------------------------------------------------ loader -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <p class="loader-kicker">The Wedding of</p>
+      <p class="loader-names">Ayesha <span>&amp;</span> Armaan</p>
+      <div class="loader-bar"><i></i></div>
+      <p class="loader-status">Gathering the sky, the stone and the roses</p>
+    </div>
+  </div>
 
-        <div class="intro-orbit" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
+  <!-- ------------------------------------------------------------- cover -->
+  <div id="cover">
+    <div class="cover-frame">
+      <div class="cover-crest">A&amp;A</div>
+      <p class="cover-kicker">Together with their families</p>
+      <h1 class="cover-names">
+        Ayesha
+        <em>and</em>
+        Armaan
+      </h1>
+      <div class="cover-rule"><span>20 . 12 . 2026</span></div>
+      <p class="cover-date">Sunday, twentieth of December</p>
+      <p class="cover-venue">The Palace Courtyard &middot; Jaipur &middot; Rajasthan</p>
+      <button class="enter-btn" id="enterBtn" type="button">
+        Enter the invitation
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/>
+        </svg>
+      </button>
+      <p class="cover-note">Best experienced full screen &middot; about forty seconds</p>
+    </div>
+  </div>
+
+  <!-- --------------------------------------------------------- film chrome -->
+  <header class="film-top">
+    <a class="back-link" href="../index.html">&larr; The collection</a>
+    <span class="film-mark">A &amp; A</span>
+    <button class="skip-btn" id="skipBtn" type="button">Skip film</button>
+  </header>
+
+  <div class="caption" data-caption="0">
+    <span class="line">Jaipur &middot; first light</span>
+    <p class="words">The city wakes in gold, and the palace waits.</p>
+  </div>
+
+  <div class="caption" data-caption="1">
+    <span class="line">The palace gates</span>
+    <p class="words">Carved in sandstone, warmed by the winter sun.</p>
+  </div>
+
+  <div class="caption" data-caption="2">
+    <span class="line">The threshold</span>
+    <p class="words">Two families, two hearts, one celebration.</p>
+  </div>
+
+  <div class="caption" data-caption="3">
+    <span class="line">The mandap</span>
+    <p class="words">Doors open onto a garden of roses.</p>
+  </div>
+
+  <div class="caption" data-caption="4">
+    <span class="line">20 December 2026</span>
+    <p class="words">Ayesha &amp; Armaan request the pleasure of your company.</p>
+  </div>
+
+  <div class="names-reveal" aria-live="polite">
+    <div>
+      <h2>
+        Ayesha
+        <span>and</span>
+        Armaan
+      </h2>
+      <p class="date">20 &middot; 12 &middot; 2026 &nbsp;&mdash;&nbsp; Jaipur</p>
+    </div>
+  </div>
+
+  <div class="endcard" id="endcard">
+    <div>
+      <p>The celebration begins</p>
+      <h2>Join us in Jaipur</h2>
+      <p class="sub">Mehndi, sangeet, the wedding and the reception</p>
+      <button class="enter-btn" id="toDetails" type="button">
+        View the celebration
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M10 4v11M5.5 11l4.5 4.5 4.5-4.5"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ----------------------------------------------------------- details -->
+  <main id="details">
+    <div class="details-inner">
+
+      <p class="eyebrow">The Wedding Celebration</p>
+      <h2 class="section-title">Four days of <em>golden</em> light</h2>
+      <p class="lead">
+        We would be honoured to have you beside us in Jaipur &mdash; for the henna,
+        the music, the vows beneath the roses, and the last dance under the stars.
+      </p>
+
+      <div class="ornament"><span>ANNO DOMINI MMXXVI</span></div>
+
+      <section class="events" aria-label="Wedding events">
+        <article class="event">
+          <div class="event-day">18</div>
+          <span class="event-month">December 2026</span>
+          <h3>Mehndi</h3>
+          <p>4:00 in the afternoon<br>The Garden Court</p>
+        </article>
+        <article class="event">
+          <div class="event-day">19</div>
+          <span class="event-month">December 2026</span>
+          <h3>Sangeet</h3>
+          <p>7:00 in the evening<br>The Durbar Hall</p>
+        </article>
+        <article class="event">
+          <div class="event-day">20</div>
+          <span class="event-month">December 2026</span>
+          <h3>The Wedding</h3>
+          <p>6:30 in the evening<br>The Rose Mandap</p>
+        </article>
+        <article class="event">
+          <div class="event-day">21</div>
+          <span class="event-month">December 2026</span>
+          <h3>Reception</h3>
+          <p>8:00 in the evening<br>The Palace Terrace</p>
+        </article>
+      </section>
+
+      <section class="venue" aria-label="The venue">
+        <div class="venue-media">
+          <img src="../public/assets/images/palace_plate.jpg"
+               alt="The sandstone courtyard and carved arches of the palace in Jaipur" loading="lazy">
         </div>
+        <div class="venue-copy">
+          <p class="eyebrow">The Venue</p>
+          <h3>The Palace Courtyard</h3>
+          <p>
+            Behind the carved doors and the marble terrace, the old courtyard opens
+            onto gardens, rose arches and the mandap. Doors at six, ceremony at
+            half past six.
+          </p>
+          <p class="meta">Jaipur &middot; Rajasthan &middot; India</p>
+          <p class="meta">Valet parking &middot; Shuttle from the city palace gate</p>
+        </div>
+      </section>
 
-        <p class="intro-overline">AN INVITATION TO FOREVER</p>
+      <section class="rsvp" aria-label="RSVP">
+        <p class="eyebrow">Kindly reply by 20 November 2026</p>
+        <h3>Will you join us?</h3>
+        <p>
+          Your presence would mean the world to us. If you are travelling from
+          out of town, write to us and we will arrange your stay.
+        </p>
+        <div class="rsvp-actions">
+          <a class="btn btn--solid" href="mailto:rsvp@ayeshaandarmaan.com?subject=RSVP%20%E2%80%94%20Ayesha%20%26%20Armaan">RSVP by email</a>
+          <a class="btn" href="tel:+919829011420">+91 98290 11420</a>
+        </div>
+      </section>
 
-        <h1 class="intro-title">
-            NOIR <span>ÉTERNEL</span>
-        </h1>
-
-        <div class="intro-line"></div>
-
-        <p class="intro-caption">A STORY WRITTEN IN TIME</p>
-
-        <button class="enter-button" id="enterExperience">
-            <span>ENTER EXPERIENCE</span>
-            <span aria-hidden="true">↗</span>
-        </button>
+      <footer class="footer">
+        <p class="mono">A &amp; A</p>
+        <p>20 December 2026 &middot; Jaipur</p>
+        <p><button class="skip-btn" id="replayBtn" type="button">Replay the film</button></p>
+      </footer>
 
     </div>
+  </main>
 
-
-    <!-- MAIN EXPERIENCE -->
-    <main id="mainExperience" class="main-experience">
-
-        <!-- NAVIGATION -->
-        <nav class="experience-nav">
-            <a href="#home" class="brand-mark">N<span>É</span></a>
-
-            <div class="nav-links">
-                <a href="#story">OUR STORY</a>
-                <a href="#celebration">CELEBRATION</a>
-                <a href="#gallery">GALLERY</a>
-                <a href="#venue">VENUE</a>
-            </div>
-
-            <a href="#rsvp" class="nav-rsvp">RSVP ↗</a>
-        </nav>
-
-
-        <!-- HERO -->
-        <section class="noir-hero" id="home">
-
-            <div class="hero-background" aria-hidden="true">
-                <div class="hero-light"></div>
-                <div class="hero-ring"></div>
-            </div>
-
-            <div class="hero-topline">
-                <span>THE WEDDING CELEBRATION</span>
-                <span>20 — 12 — 2026</span>
-            </div>
-
-            <div class="hero-content">
-
-                <p class="hero-kicker">TWO SOULS. ONE DESTINY.</p>
-
-                <h1 class="couple-title">
-                    <span class="name-bride">AYESHA</span>
-                    <span class="name-amp">&</span>
-                    <span class="name-groom">ARMAAN</span>
-                </h1>
-
-                <div class="hero-divider">
-                    <span></span>
-                    <i>✦</i>
-                    <span></span>
-                </div>
-
-                <p class="hero-description">
-                    An extraordinary beginning to forever.
-                </p>
-
-                <a href="#story" class="discover-link">
-                    DISCOVER OUR STORY
-                    <span>↓</span>
-                </a>
-
-            </div>
-
-            <div class="hero-bottomline">
-                <span>EST. 2026</span>
-                <span>MADE OF MOMENTS</span>
-                <span>MUMBAI, INDIA</span>
-            </div>
-
-            <div class="hero-side-label">A CELEBRATION OF LOVE</div>
-
-        </section>
-
-
-        <!-- INTRODUCTION -->
-        <section class="story-section" id="story">
-
-            <div class="section-number">01 / THE BEGINNING</div>
-
-            <div class="story-layout">
-
-                <div class="story-heading">
-                    <p class="section-eyebrow">A MOMENT BECOMES FOREVER</p>
-
-                    <h2>
-                        Some stories<br>
-                        are written<br>
-                        <em>in the stars.</em>
-                    </h2>
-                </div>
-
-                <div class="story-copy">
-                    <div class="story-symbol">✳</div>
-
-                    <p>
-                        With the blessings of our families
-                        and the grace of the Almighty,
-                        we invite you to witness the beginning
-                        of our beautiful journey together.
-                    </p>
-
-                    <span class="story-signature">
-                        Ayesha & Armaan
-                    </span>
-                </div>
-
-            </div>
-
-            <div class="story-bottom">
-                <span>CHAPTER ONE</span>
-                <span>THE ART OF FOREVER</span>
-            </div>
-
-        </section>
-
-
-        <!-- IMMERSIVE FEATURE PANEL -->
-        <section class="feature-section">
-
-            <div class="feature-panel">
-
-                <div class="feature-overlay"></div>
-
-                <div class="feature-content">
-                    <p class="section-eyebrow">A NEW CHAPTER BEGINS</p>
-
-                    <h2>
-                        Together<br>
-                        is a beautiful<br>
-                        <em>place to be.</em>
-                    </h2>
-
-                    <p>
-                        A celebration of love, family
-                        and unforgettable memories.
-                    </p>
-                </div>
-
-                <div class="feature-index">02 — FOREVER</div>
-
-            </div>
-
-        </section>
-
-
-        <!-- WEDDING EVENTS -->
-        <section class="celebration-section" id="celebration">
-
-            <div class="section-number">03 / THE CELEBRATION</div>
-
-            <div class="celebration-heading">
-                <p class="section-eyebrow">SAVE THE DATE</p>
-                <h2>Moments to <em>remember.</em></h2>
-                <p>Three beautiful occasions. One unforgettable celebration.</p>
-            </div>
-
-            <div class="event-stack">
-
-                <article class="event-panel" tabindex="0">
-                    <div class="event-number">01</div>
-
-                    <div class="event-information">
-                        <span>18 DECEMBER 2026</span>
-                        <h3>Mehendi</h3>
-                        <p>Love, laughter and beautiful traditions.</p>
-                    </div>
-
-                    <div class="event-time">
-                        <span>04:00 PM</span>
-                        <span>↗</span>
-                    </div>
-                </article>
-
-                <article class="event-panel" tabindex="0">
-                    <div class="event-number">02</div>
-
-                    <div class="event-information">
-                        <span>19 DECEMBER 2026</span>
-                        <h3>Nikah</h3>
-                        <p>A sacred promise. A lifetime together.</p>
-                    </div>
-
-                    <div class="event-time">
-                        <span>07:00 PM</span>
-                        <span>↗</span>
-                    </div>
-                </article>
-
-                <article class="event-panel" tabindex="0">
-                    <div class="event-number">03</div>
-
-                    <div class="event-information">
-                        <span>20 DECEMBER 2026</span>
-                        <h3>Reception</h3>
-                        <p>An evening of elegance and celebration.</p>
-                    </div>
-
-                    <div class="event-time">
-                        <span>07:30 PM</span>
-                        <span>↗</span>
-                    </div>
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- GALLERY -->
-        <section class="gallery-section" id="gallery">
-
-            <div class="section-number">04 / THE MOMENTS</div>
-
-            <div class="gallery-heading">
-                <p class="section-eyebrow">A COLLECTION OF MEMORIES</p>
-                <h2>Frames of <em>forever.</em></h2>
-            </div>
-
-            <div class="gallery-grid">
-
-                <div class="gallery-item gallery-large">
-                    <div class="gallery-art art-one">
-                        <span>01</span>
-                    </div>
-                    <p>THE BEGINNING</p>
-                </div>
-
-                <div class="gallery-item gallery-small">
-                    <div class="gallery-art art-two">
-                        <span>02</span>
-                    </div>
-                    <p>THE DETAILS</p>
-                </div>
-
-                <div class="gallery-item gallery-small">
-                    <div class="gallery-art art-three">
-                        <span>03</span>
-                    </div>
-                    <p>THE PROMISE</p>
-                </div>
-
-            </div>
-
-            <p class="gallery-note">
-                Replace these artwork placeholders with the couple's
-                actual photographs during final customization.
-            </p>
-
-        </section>
-
-
-        <!-- VENUE -->
-        <section class="venue-section" id="venue">
-
-            <div class="venue-card">
-
-                <div class="venue-decoration">NÉ</div>
-
-                <p class="section-eyebrow">THE DESTINATION</p>
-
-                <h2>Where forever<br><em>begins.</em></h2>
-
-                <h3>The Royal Palace</h3>
-
-                <p>Mumbai, Maharashtra, India</p>
-
-                <a href="https://maps.google.com/?q=Mumbai"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    EXPLORE LOCATION ↗
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- RSVP -->
-        <section class="rsvp-section" id="rsvp">
-
-            <div class="rsvp-orbit" aria-hidden="true"></div>
-
-            <p class="section-eyebrow">THE FINAL CHAPTER</p>
-
-            <h2>
-                Your presence<br>
-                is our <em>greatest gift.</em>
-            </h2>
-
-            <p>
-                Join us as we celebrate the beginning
-                of our forever.
-            </p>
-
-            <a href="https://wa.me/"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="rsvp-button">
-                CONFIRM YOUR PRESENCE ↗
-            </a>
-
-        </section>
-
-
-        <!-- FOOTER -->
-        <footer class="noir-footer">
-
-            <div class="footer-monogram">A <span>&</span> A</div>
-
-            <h2>Forever starts here.</h2>
-
-            <p>20 DECEMBER 2026 · MUMBAI</p>
-
-            <div class="footer-bottom">
-                <span>NOIR ÉTERNEL</span>
-                <span>CRAFTED WITH LOVE</span>
-                <span>2026</span>
-            </div>
-
-        </footer>
-
-    </main>
-
-
-    <!-- GSAP LIBRARIES -->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
-
-    <!-- PROJECT JAVASCRIPT -->
-    <script src="../js/cinematic-story.js"></script>
-
+  <script src="../js/vendor/gsap/gsap.min.js"></script>
+  <script type="module" src="../js/wedding-film.js"></script>
 </body>
 </html>

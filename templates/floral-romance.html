@@ -1,171 +1,186 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f8e9e9">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbf4e8">
+  <title>Ahmed &amp; Sara &middot; 14 March 2027 &middot; The Garden</title>
+  <meta name="description" content="A cinematic garden wedding invitation for Ahmed and Sara — 14 March 2027, The Garden Pavilion.">
+  <link rel="icon" href="../assets/images/cinematic-luxury/favicon.svg" type="image/svg+xml">
 
-    <title>Floral Luxury | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/experience.css">
 
-    <meta name="description"
-        content="A romantic floral wedding invitation.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="../css/floral-luxury.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../js/vendor/three/three.module.js",
+        "three/addons/": "../js/vendor/three/addons/"
+      }
+    }
+  </script>
 </head>
+<body data-experience="floral">
 
-<body class="floral-luxury">
+  <canvas id="film-canvas" aria-hidden="true"></canvas>
+  <div id="fallback" aria-hidden="true" style="background:#f4e8d6 url('../public/assets/images/floral_plate.jpg') center/cover no-repeat"></div>
 
-    <!-- Floating Petals -->
-    <div class="petal-container" aria-hidden="true"></div>
+  <div class="grade grade--vignette" aria-hidden="true"></div>
+  <div class="grade grade--grain" aria-hidden="true"></div>
 
-    <!-- Opening Envelope -->
-    <main class="opening-screen">
-
-        <div class="envelope-scene" id="envelopeScene">
-
-            <div class="envelope">
-
-                <div class="envelope-back"></div>
-
-                <div class="invitation-letter">
-                    <p class="letter-small">Together with their families</p>
-
-                    <h1>
-                        Ayesha
-                        <span>&</span>
-                        Armaan
-                    </h1>
-
-                    <p class="letter-date">
-                        20 December 2026
-                    </p>
-                </div>
-
-                <div class="envelope-flap"></div>
-
-                <div class="envelope-front">
-                    <div class="wax-seal">A ♥ A</div>
-                </div>
-
-            </div>
-
-        </div>
-
-        <p class="opening-caption">A beautiful celebration awaits</p>
-
-        <button class="open-invitation" id="openInvitation">
-            Open Your Invitation
-        </button>
-
-    </main>
-
-    <!-- Main Invitation -->
-    <div class="invitation-content" id="invitationContent">
-
-        <section class="floral-hero">
-            <p class="eyebrow">A Celebration of Forever</p>
-
-            <h2 class="hero-names">
-                Ayesha
-                <span>&</span>
-                Armaan
-            </h2>
-
-            <p class="hero-date">20 December 2026</p>
-
-            <p class="hero-message">
-                Two souls, one beautiful journey.
-            </p>
-        </section>
-
-        <section class="story-section">
-            <p class="eyebrow">With Love & Blessings</p>
-
-            <h2>Our Forever Begins</h2>
-
-            <p>
-                With the blessings of our families,
-                we invite you to celebrate the beginning
-                of our forever together.
-            </p>
-        </section>
-
-        <section class="celebration-section">
-            <p class="eyebrow">Save The Date</p>
-
-            <h2>Wedding Celebrations</h2>
-
-            <div class="event-grid">
-
-                <article class="floral-event">
-                    <span>✿</span>
-                    <h3>Mehendi</h3>
-                    <p>18 December 2026</p>
-                    <p>4:00 PM onwards</p>
-                </article>
-
-                <article class="floral-event">
-                    <span>❀</span>
-                    <h3>Nikah</h3>
-                    <p>19 December 2026</p>
-                    <p>7:00 PM onwards</p>
-                </article>
-
-                <article class="floral-event">
-                    <span>✿</span>
-                    <h3>Reception</h3>
-                    <p>20 December 2026</p>
-                    <p>7:30 PM onwards</p>
-                </article>
-
-            </div>
-        </section>
-
-        <section class="venue-section">
-            <p class="eyebrow">Join Our Celebration</p>
-            <h2>The Wedding Venue</h2>
-            <h3>The Royal Palace</h3>
-            <p>Mumbai, Maharashtra, India</p>
-
-            <a href="https://maps.google.com/"
-               target="_blank"
-               rel="noopener noreferrer">
-                Explore Location
-            </a>
-        </section>
-
-        <section class="rsvp-section">
-            <p class="eyebrow">We Await Your Presence</p>
-            <h2>Be Our Guest</h2>
-
-            <p>
-                Your presence will make our celebration
-                truly unforgettable.
-            </p>
-
-            <a href="https://wa.me/"
-               class="rsvp-button">
-                Confirm Attendance
-            </a>
-        </section>
-
-        <footer>
-            <h2>Ayesha & Armaan</h2>
-            <p>Made with Love</p>
-        </footer>
-
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <p class="loader-kicker">The Wedding of</p>
+      <p class="loader-names">Ahmed <span>&amp;</span> Sara</p>
+      <div class="loader-bar"><i></i></div>
+      <p class="loader-status">Growing the garden</p>
     </div>
+  </div>
 
-    <!-- GSAP Animation Library -->
-   <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <div id="cover">
+    <div class="cover-frame">
+      <div class="cover-crest">A&amp;S</div>
+      <p class="cover-kicker">Together with their families</p>
+      <h1 class="cover-names">
+        Ahmed
+        <em>and</em>
+        Sara
+      </h1>
+      <div class="cover-rule"><span>14 . 03 . 2027</span></div>
+      <p class="cover-date">Sunday, the fourteenth of March</p>
+      <p class="cover-venue">The Garden Pavilion &middot; Jaipur</p>
+      <button class="enter-btn" id="enterBtn" type="button">
+        Enter the garden
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
+      </button>
+      <p class="cover-note">Best experienced full screen &middot; about forty seconds</p>
+    </div>
+  </div>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
+  <header class="film-top">
+    <a class="back-link" href="../index.html">&larr; The collection</a>
+    <span class="film-mark">A &amp; S</span>
+    <button class="skip-btn" id="skipBtn" type="button">Skip film</button>
+  </header>
 
-<script src="../js/floral-luxury.js"></script>
+  <div class="caption" data-caption="0">
+    <span class="line">The garden &middot; first light</span>
+    <p class="words">The lawn wakes, and the roses are already waiting.</p>
+  </div>
+
+  <div class="caption" data-caption="1">
+    <span class="line">The arch of roses</span>
+    <p class="words">Now the linen curtains part on the garden.</p>
+  </div>
+
+  <div class="caption" data-caption="2">
+    <span class="line">An afternoon in bloom</span>
+    <p class="words">Ahmed &amp; Sara &mdash; a garden wedding.</p>
+  </div>
+
+  <div class="caption" data-caption="3">
+    <span class="line">14 March 2027</span>
+    <p class="words">We would love you beside us.</p>
+  </div>
+
+  <div class="names-reveal" aria-live="polite">
+    <div>
+      <h2>Ahmed<span>and</span>Sara</h2>
+      <p class="date">14 &middot; 03 &middot; 2027 &nbsp;&mdash;&nbsp; The Garden Pavilion</p>
+    </div>
+  </div>
+
+  <div class="endcard" id="endcard">
+    <div>
+      <p>The garden gate is open</p>
+      <h2>An afternoon in bloom</h2>
+      <p class="sub">Ceremony, golden hour, dinner and dancing</p>
+      <button class="enter-btn" id="toDetails" type="button">
+        View the celebration
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10 4v11M5.5 11l4.5 4.5 4.5-4.5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <main id="details">
+    <div class="details-inner">
+      <p class="eyebrow">The Celebration</p>
+      <h2 class="section-title">An afternoon in <em>the garden</em></h2>
+      <p class="lead">
+        Roses over the arch, linen down the aisle, and the last of the light on the lawn.
+        Join us beneath the flowers as we begin our life together.
+      </p>
+
+      <div class="ornament"><span>FOURTEEN MARCH MMXXVII</span></div>
+
+      <section class="events" aria-label="Wedding events">
+        <article class="event">
+          <div class="event-day">14</div>
+          <span class="event-month">March 2027</span>
+          <h3>Ceremony</h3>
+          <p>5:00 in the evening<br>The Garden Pavilion</p>
+        </article>
+        <article class="event">
+          <div class="event-day">14</div>
+          <span class="event-month">March 2027</span>
+          <h3>Golden Hour</h3>
+          <p>6:15 in the evening<br>The Rose Terrace</p>
+        </article>
+        <article class="event">
+          <div class="event-day">14</div>
+          <span class="event-month">March 2027</span>
+          <h3>Dinner</h3>
+          <p>7:00 in the evening<br>Under the Pergola</p>
+        </article>
+        <article class="event">
+          <div class="event-day">14</div>
+          <span class="event-month">March 2027</span>
+          <h3>Dancing</h3>
+          <p>9:00 in the evening<br>The Lawn</p>
+        </article>
+      </section>
+
+      <section class="venue" aria-label="The venue">
+        <div class="venue-media">
+          <img src="../public/assets/images/floral_plate.jpg"
+               alt="A flower-covered aisle and ivory floral arch inside the garden pavilion" loading="lazy">
+        </div>
+        <div class="venue-copy">
+          <p class="eyebrow">The Venue</p>
+          <h3>The Garden Pavilion</h3>
+          <p>
+            A walled garden of old trees and clipped hedges, with an aisle of ivory linen
+            and an arch of cream and blush roses. Please be seated by four forty-five.
+          </p>
+          <p class="meta">Jaipur &middot; Rajasthan &middot; India</p>
+          <p class="meta">Garden attire &middot; Flat shoes recommended</p>
+        </div>
+      </section>
+
+      <section class="rsvp" aria-label="RSVP">
+        <p class="eyebrow">Kindly reply by 14 February 2027</p>
+        <h3>Will you join us?</h3>
+        <p>
+          We would be so happy to have you in the garden. Write to us and we will
+          send the directions and a room for the night.
+        </p>
+        <div class="rsvp-actions">
+          <a class="btn btn--solid" href="mailto:rsvp@ahmedandsara.com?subject=RSVP%20%E2%80%94%20Ahmed%20%26%20Sara">RSVP by email</a>
+          <a class="btn" href="tel:+919829011421">+91 98290 11421</a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p class="mono">A &amp; S</p>
+        <p>14 March 2027 &middot; Jaipur</p>
+        <p><button class="skip-btn" id="replayBtn" type="button">Replay the film</button></p>
+      </footer>
+    </div>
+  </main>
+
+  <script src="../js/vendor/gsap/gsap.min.js"></script>
+  <script type="module" src="../js/film-floral.js"></script>
+</body>
+</html>
