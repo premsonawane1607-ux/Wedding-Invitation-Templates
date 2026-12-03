@@ -36,6 +36,15 @@ body {
 
 body.is-filming { overflow: hidden; height: 100vh; }
 
+/* scroll-driven film: the canvas stays pinned while the page scrolls past a
+   tall spacer, and the scroll position is the timeline's playhead */
+#film-scroll { height: 520vh; pointer-events: none; }
+body.is-scroll #details { margin-top: 0; }
+
+@media (max-width: 820px) {
+  #film-scroll { height: 460vh; }
+}
+
 img { max-width: 100%; display: block; }
 button { font: inherit; color: inherit; }
 

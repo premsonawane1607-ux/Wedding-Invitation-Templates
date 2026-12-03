@@ -132,6 +132,7 @@ export function buildPetalField(geo, mat, count, bounds) {
   mesh.userData.e = new THREE.Euler();
   mesh.userData.v = new THREE.Vector3();
   mesh.userData.s = new THREE.Vector3();
+  mesh.userData.sizeScale = 1;
   return mesh;
 }
 
@@ -154,7 +155,7 @@ export function animatePetalField(mesh, dt, t, bounds) {
     );
     e.set(p.tilt + t * p.spin * 0.35, t * p.spin + p.phase, Math.sin(t + p.phase) * 0.9, "XYZ");
     q.setFromEuler(e);
-    s.setScalar(p.size);
+    s.setScalar(p.size * mesh.userData.sizeScale);
     m.compose(v, q, s);
     mesh.setMatrixAt(i, m);
   }
@@ -218,7 +219,13 @@ export function boot(cfg) {
   const captionEls = [...document.querySelectorAll(".caption")];
   const gsap = window.gsap;
 
-  document.body.classList.add("is-filming");
+  /* ---- scroll-driven stage: the film is pinned while the page scrolls ---- */
+  const spacer = document.createElement("div");
+  spacer.id = "film-scroll";
+  spacer.setAttribute("aria-hidden", "true");
+  details.parentNode.insertBefore(spacer, details);
+  document.body.classList.add("is-scroll");
+  const scrub = { target: 0, shown: 0, started: false, ready: false };
 
   let renderer;
   try {
@@ -226,12 +233,12 @@ export function boot(cfg) {
   } catch (e) { renderer = null; }
 
   if (!renderer) {
+    spacer.remove();
     document.getElementById("fallback")?.classList.add("is-on");
     loaderEl.classList.add("is-done");
     canvas.style.display = "none";
     enterBtn.addEventListener("click", () => {
       cover.classList.add("is-hidden");
-      document.body.classList.remove("is-filming");
       endcard.classList.remove("is-on");
       details.scrollIntoView({ behavior: "auto" });
     });
@@ -326,8 +333,9 @@ export function boot(cfg) {
       captionsOff() { captionEls.forEach((el) => el.classList.remove("is-on")); },
       names(show) { namesReveal.classList.toggle("is-on", Boolean(show)); },
       end: () => endFilm(),
-      addPetals(geo, mat, count, bounds, resetY) {
+      addPetals(geo, mat, count, bounds, resetY, sizeScale = 1) {
         petalField = { mesh: buildPetalField(geo, mat, count, bounds), bounds: { ...bounds, resetY } };
+        petalField.mesh.userData.sizeScale = sizeScale;
         scene.add(petalField.mesh);
         return petalField.mesh;
       },
@@ -359,70 +367,82 @@ export function boot(cfg) {
     ended = true;
     ctx.api.captionsOff();
     filmTop.classList.remove("is-on");
-    document.body.classList.remove("is-filming");
-    endcard.classList.add("is-on");
+    endcard.classList.remove("is-on");
   }
 
-  function playFilm() {
-    if (started) return;
-    started = true;
-
+  /* the timeline is built paused; scroll position is its playhead */
+  function buildFilm() {
     if (reduceMotion || !gsap) {
       if (cfg.finalState) cfg.finalState(ctx);
       if (ctx.actors.finalState) ctx.actors.finalState();
-      applyCamera(elapsed);
-      endFilm();
+      scrub.ready = true;
       return;
     }
-
-    timeline = gsap.timeline({ defaults: { ease: "sine.inOut" }, onComplete: endFilm });
+    timeline = gsap.timeline({ paused: true, defaults: { ease: "sine.inOut" } });
     cfg.timeline(ctx, timeline);
     if (!isFinite(timeline.duration()) || timeline.duration() < 0.2) {
       timeline.to({}, { duration: 0.3 });
     }
+    timeline.progress(0);
+    scrub.ready = true;
   }
 
   function begin() {
+    if (scrub.started) return;
+    scrub.started = true;
     cover.classList.add("is-hidden");
     filmTop.classList.add("is-on");
-    document.body.classList.add("is-filming");
-    setTimeout(playFilm, 240);
   }
 
-  enterBtn.addEventListener("click", begin);
+  function filmDistance() {
+    return Math.max(1, spacer.offsetHeight - window.innerHeight);
+  }
+  function readScroll() {
+    scrub.target = Math.min(1, Math.max(0, window.scrollY / filmDistance()));
+    if (window.scrollY > 10) begin();
+  }
+  window.addEventListener("scroll", readScroll, { passive: true });
+  window.addEventListener("resize", readScroll);
+
+  enterBtn.addEventListener("click", () => {
+    begin();
+    window.scrollTo({ top: Math.round(filmDistance() * 0.05), behavior: reduceMotion ? "auto" : "smooth" });
+  });
   cover.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") begin();
+    if (e.key === "Enter" || e.key === " ") {
+      begin();
+      window.scrollTo({ top: Math.round(filmDistance() * 0.05), behavior: reduceMotion ? "auto" : "smooth" });
+    }
   });
 
   skipBtn.addEventListener("click", () => {
-    if (timeline) { timeline.progress(1); return; }
-    if (cfg.finalState) cfg.finalState(ctx);
-    if (ctx.actors.finalState) ctx.actors.finalState();
-    ended = false;
-    endFilm();
+    begin();
+    window.scrollTo({ top: filmDistance(), behavior: reduceMotion ? "auto" : "smooth" });
   });
 
   document.getElementById("toDetails").addEventListener("click", () => {
     endcard.classList.remove("is-on");
-    document.body.classList.remove("is-filming");
-    details.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    window.scrollTo({ top: spacer.offsetHeight, behavior: reduceMotion ? "auto" : "smooth" });
   });
 
   document.getElementById("replayBtn").addEventListener("click", () => {
-    if (!gsap) return;
-    if (timeline) { timeline.kill(); timeline = null; }
     if (cfg.reset) cfg.reset(ctx);
     if (ctx.actors.reset) ctx.actors.reset();
     ended = false;
-    started = false;
     ctx.api.names(false);
     ctx.api.captionsOff();
     endcard.classList.remove("is-on");
-    document.body.classList.add("is-filming");
-    window.scrollTo({ top: 0, behavior: "auto" });
+    cover.classList.add("is-hidden");
     filmTop.classList.add("is-on");
-    playFilm();
+    scrub.started = true;
+    scrub.target = 0;
+    scrub.shown = 0;
+    if (timeline) timeline.progress(0);
+    window.scrollTo({ top: 0, behavior: "auto" });
   });
+
+  readScroll();
+  scrub.shown = scrub.target;
 
   const clock = new THREE.Clock();
   document.addEventListener("visibilitychange", () => {
@@ -434,6 +454,17 @@ export function boot(cfg) {
     if (!visible) return;
     const dt = Math.min(clock.getDelta(), 0.05);
     elapsed += dt;
+
+    if (scrub.ready && timeline && scrub.started) {
+      scrub.shown += (scrub.target - scrub.shown) * Math.min(1, dt * 9);
+      if (Math.abs(scrub.shown - timeline.progress()) > 0.0004) timeline.progress(scrub.shown);
+      if (scrub.shown > 0.997) endFilm();
+      else if (ended && scrub.target < 0.96) {
+        ended = false;
+        filmTop.classList.add("is-on");
+      }
+    }
+
     applyCamera(elapsed);
 
     if (petalField) animatePetalField(petalField.mesh, dt, elapsed, petalField.bounds);
@@ -492,6 +523,8 @@ export function boot(cfg) {
     ));
     composer.addPass(new OutputPass());
 
+    buildFilm();
+
     if (loaderBar) loaderBar.style.width = "100%";
     if (loaderStatus) loaderStatus.textContent = cfg.readyText || "Ready";
 
@@ -547,6 +580,15 @@ export function boot(cfg) {
     return window.__filmDebug();
   };
   window.__filmScene = scene;
+  window.__filmScroll = () => ({
+    y: window.scrollY,
+    dist: filmDistance(),
+    target: +scrub.target.toFixed(3),
+    shown: +scrub.shown.toFixed(3),
+    p: timeline ? +timeline.progress().toFixed(3) : null,
+    started: scrub.started,
+    ready: scrub.ready,
+  });
   window.__filmDebug = () => ({
     ready: Boolean(composer),
     camera: camera.position.toArray().map((v) => +v.toFixed(2)),

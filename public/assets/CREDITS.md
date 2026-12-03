@@ -58,6 +58,10 @@ Used by `templates/floral-romance.html`, `templates/modern-elegance.html` and
 `images/floral_plate.jpg` and `images/city_plate.jpg` are colour-graded crops of
 the two photographs above, made for this project.
 
+The four collection thumbnails in `images/cards/` are 16:10 crops of the
+photographs in this file (`palace_facade.jpg`, `garden_ceremony.jpg`,
+`city_dusk.jpg`, `palace_courtyard.jpg`), resized to 1200x750 for the gallery.
+
 ## Code libraries (vendored locally)
 
 | File | Version | Licence |

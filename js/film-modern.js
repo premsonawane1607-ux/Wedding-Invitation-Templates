@@ -13,7 +13,7 @@ import {
 boot({
   hdri: "dusk_sky_1k.hdr",
   skyTint: 0xb9b0c8,
-  exposure: 0.95,
+  exposure: 0.86,
   fog: { color: 0x0a0d14, density: 0.009 },
   bloom: { strength: 0.3, radius: 0.55, threshold: 1.0 },
   shadows: !LOW,
@@ -106,10 +106,10 @@ boot({
     /* two monoliths that part */
     const monolithMat = new THREE.MeshStandardMaterial({
       map: TX.stone || null,
-      color: 0x6f7176,
-      roughness: 0.5,
-      metalness: 0.25,
-      envMapIntensity: 0.9,
+      color: 0x53555a,
+      roughness: 0.58,
+      metalness: 0.2,
+      envMapIntensity: 0.42,
     });
     const slabs = [];
     [-1, 1].forEach((side) => {
@@ -209,7 +209,8 @@ boot({
     ctx.api.addPetals(
       petalGeo, petalMat, LOW ? 60 : 130,
       { x0: -12, x1: 12, y0: 0.4, y1: 11, z0: -30, z1: 10 },
-      0.05
+      0.05,
+      0.42
     );
 
     scene.add(buildDust(LOW ? 60 : 130, { x0: -14, x1: 14, y0: 0.5, y1: 10, z0: -40, z1: 14 }, 0.1, 0.35, 0xcfe0ff));

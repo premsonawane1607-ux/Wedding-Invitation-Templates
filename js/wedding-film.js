@@ -31,7 +31,13 @@ const small = window.matchMedia("(max-width: 820px)").matches;
 const LOW = small || coarse;
 const gsap = window.gsap;
 
-document.body.classList.add("is-filming");
+/* ---- scroll-driven stage: the film is pinned while the page scrolls ---- */
+const spacer = document.createElement("div");
+spacer.id = "film-scroll";
+spacer.setAttribute("aria-hidden", "true");
+details.parentNode.insertBefore(spacer, details);
+document.body.classList.add("is-scroll");
+const scrub = { target: 0, shown: 0, started: false, ready: false };
 
 /* --------------------------------------------------------------- helpers */
 
@@ -62,12 +68,12 @@ try {
 }
 
 if (!renderer) {
+  spacer.remove();
   document.getElementById("fallback").classList.add("is-on");
   loaderEl.classList.add("is-done");
   canvas.style.display = "none";
   enterBtn.addEventListener("click", () => {
     cover.classList.add("is-hidden");
-    document.body.classList.remove("is-filming");
     endcard.classList.remove("is-on");
     details.scrollIntoView({ behavior: "smooth" });
   });
@@ -176,6 +182,7 @@ function start() {
     setTimeout(() => {
       loaderEl.classList.add("is-done");
       attract();
+      buildFilm();
       renderer.setAnimationLoop(render);
     }, 420);
   });
@@ -950,6 +957,16 @@ function start() {
     const dt = Math.min(clock.getDelta(), 0.05);
     elapsed += dt;
 
+    if (scrub.ready && timeline && scrub.started) {
+      scrub.shown += (scrub.target - scrub.shown) * Math.min(1, dt * 9);
+      if (Math.abs(scrub.shown - timeline.progress()) > 0.0004) timeline.progress(scrub.shown);
+      if (scrub.shown > 0.997) endFilm();
+      else if (ended && scrub.target < 0.96) {
+        ended = false;
+        filmTop.classList.add("is-on");
+      }
+    }
+
     if (set && set.sky && !reduceMotion) {
       set.sky.rotation.y += dt * 0.0045;
     }
@@ -983,37 +1000,29 @@ function start() {
     ended = true;
     clearCaptions();
     filmTop.classList.remove("is-on");
-    document.body.classList.remove("is-filming");
-    endcard.classList.add("is-on");
-    if (!started) return;
+    endcard.classList.remove("is-on");
   }
 
-  function playFilm() {
-    if (!set || started) return;
-    started = true;
+  /* the timeline is built paused; scroll position is its playhead */
+  function buildFilm() {
+    if (!set) return;
     if (reduceMotion) {
       rig.px = 0; rig.py = 5.6; rig.pz = -20; rig.tx = 0; rig.ty = 5.4; rig.tz = -46;
       rig.fov = 44;
       set.leftDoor.rotation.y = 2.1;
       set.rightDoor.rotation.y = -2.1;
-      endFilm();
+      scrub.ready = true;
       return;
     }
 
-    if (!gsap) {
-      endFilm();
-      return;
-    }
+    if (!gsap) { scrub.ready = true; return; }
 
     /* opening position: high above the terrace, looking into the sky */
     rig.px = 0; rig.py = 16; rig.pz = 48;
     rig.tx = 0; rig.ty = 18; rig.tz = 0;
     rig.fov = 46;
 
-    const tl = gsap.timeline({
-      defaults: { ease: "sine.inOut" },
-      onComplete: endFilm,
-    });
+    const tl = gsap.timeline({ paused: true, defaults: { ease: "sine.inOut" } });
     timeline = tl;
 
     tl.call(() => caption(0), null, 0.6);
@@ -1044,57 +1053,71 @@ function start() {
     tl.call(() => namesReveal.classList.remove("is-on"), null, 28.4);
     tl.call(() => caption(4), null, 28.6);
     tl.to({}, { duration: 3 }, 28.6);
+
+    tl.progress(0);
+    scrub.ready = true;
   }
 
   /* --------------------------------------------------------- controls */
 
-  function begin() {
-    cover.classList.add("is-hidden");
-    filmTop.classList.add("is-on");
-    document.body.classList.add("is-filming");
-    setTimeout(() => {
-      if (!started) playFilm();
-    }, 260);
+  function filmDistance() {
+    return Math.max(1, spacer.offsetHeight - window.innerHeight);
   }
 
-  enterBtn.addEventListener("click", begin);
+  function begin() {
+    if (scrub.started) return;
+    scrub.started = true;
+    cover.classList.add("is-hidden");
+    filmTop.classList.add("is-on");
+  }
+
+  function readScroll() {
+    scrub.target = Math.min(1, Math.max(0, window.scrollY / filmDistance()));
+    if (window.scrollY > 10) begin();
+  }
+  window.addEventListener("scroll", readScroll, { passive: true });
+  window.addEventListener("resize", readScroll);
+
+  enterBtn.addEventListener("click", () => {
+    begin();
+    window.scrollTo({ top: Math.round(filmDistance() * 0.05), behavior: reduceMotion ? "auto" : "smooth" });
+  });
   cover.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") begin();
+    if (e.key === "Enter" || e.key === " ") {
+      begin();
+      window.scrollTo({ top: Math.round(filmDistance() * 0.05), behavior: reduceMotion ? "auto" : "smooth" });
+    }
   });
 
   skipBtn.addEventListener("click", () => {
-    if (timeline) {
-      timeline.progress(1);
-    } else if (!started) {
-      started = true;
-      endFilm();
-    } else {
-      endFilm();
-    }
+    begin();
+    window.scrollTo({ top: filmDistance(), behavior: reduceMotion ? "auto" : "smooth" });
   });
 
   document.getElementById("toDetails").addEventListener("click", () => {
     endcard.classList.remove("is-on");
-    document.body.classList.remove("is-filming");
-    details.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    window.scrollTo({ top: spacer.offsetHeight, behavior: reduceMotion ? "auto" : "smooth" });
   });
 
   document.getElementById("replayBtn").addEventListener("click", () => {
-    if (!set || !gsap) return;
-    if (timeline) timeline.kill();
+    if (!set) return;
     ended = false;
-    started = false;
     namesReveal.classList.remove("is-on");
     endcard.classList.remove("is-on");
     clearCaptions();
     set.leftDoor.rotation.y = 0;
     set.rightDoor.rotation.y = 0;
     fog.density = 0.0115;
-    document.body.classList.add("is-filming");
+    scrub.started = true;
+    scrub.target = 0;
+    scrub.shown = 0;
+    if (timeline) timeline.progress(0);
     window.scrollTo({ top: 0, behavior: "auto" });
     filmTop.classList.add("is-on");
-    playFilm();
   });
+
+  readScroll();
+  scrub.shown = scrub.target;
 
   /* -------------------------------------------------------- responsive */
 
@@ -1159,6 +1182,16 @@ function start() {
     const top = Object.entries(bucket).sort((a, b) => b[1] - a[1]).slice(0, 5);
     return { mean: +(sum / n).toFixed(1), min, max, spread: max - min, top };
   };
+
+  window.__filmScroll = () => ({
+    y: window.scrollY,
+    dist: filmDistance(),
+    target: +scrub.target.toFixed(3),
+    shown: +scrub.shown.toFixed(3),
+    p: timeline ? +timeline.progress().toFixed(3) : null,
+    started: scrub.started,
+    ready: scrub.ready,
+  });
 
   window.__filmSeek = (p) => {
     if (timeline) timeline.progress(p);

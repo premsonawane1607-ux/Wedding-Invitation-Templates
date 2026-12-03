@@ -103,8 +103,8 @@
 
         .tile {
             position: relative;
-            display: block;
-            padding: 2.1rem 1.5rem 1.7rem;
+            display: flex;
+            flex-direction: column;
             text-decoration: none;
             color: inherit;
             border: 1px solid var(--line);
@@ -112,8 +112,16 @@
             background: linear-gradient(165deg, rgba(38, 48, 58, .72), rgba(15, 20, 27, .86));
             box-shadow: 0 30px 60px -38px rgba(0, 0, 0, .9);
             transform-style: preserve-3d;
-            transform: perspective(1000px) rotateX(6deg);
-            transition: transform .6s cubic-bezier(.2, .7, .2, 1), border-color .4s ease, box-shadow .5s ease;
+            /* driven by scroll: --p runs 0 -> 1 as the card climbs the screen */
+            --p: 0;
+            transform:
+                perspective(1000px)
+                rotateX(calc((1 - var(--p)) * 9deg))
+                translateY(calc((1 - var(--p)) * 46px))
+                scale(calc(.97 + var(--p) * .03));
+            opacity: calc(.32 + var(--p) * .68);
+            will-change: transform, opacity;
+            transition: border-color .4s ease, box-shadow .5s ease;
             overflow: hidden;
         }
 
@@ -124,6 +132,7 @@
             border: 1px solid rgba(207, 174, 116, .14);
             border-radius: 2px;
             pointer-events: none;
+            z-index: 3;
             transition: border-color .4s;
         }
 
@@ -133,14 +142,14 @@
             inset: -40% -20% auto;
             height: 70%;
             background: radial-gradient(circle at 50% 0%, var(--tile-glow, rgba(207, 174, 116, .22)), transparent 68%);
-            opacity: .8;
+            opacity: .55;
             transition: opacity .5s ease;
             pointer-events: none;
+            z-index: 2;
         }
 
         .tile:hover,
         .tile:focus-visible {
-            transform: perspective(1000px) rotateX(0deg) translateY(-8px) scale(1.015);
             border-color: rgba(207, 174, 116, .6);
             box-shadow: 0 44px 80px -40px rgba(0, 0, 0, .95);
             outline: none;
@@ -153,6 +162,72 @@
         .tile--floral { --tile-glow: rgba(255, 236, 200, .3); }
         .tile--modern { --tile-glow: rgba(232, 185, 166, .3); }
         .tile--mughal { --tile-glow: rgba(120, 210, 165, .2); }
+
+        /* ------------------------------------------------ photographic still */
+
+        .tile-media {
+            position: relative;
+            display: block;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: #10151c;
+        }
+
+        /* the photograph drifts against the scroll — each card at its own depth */
+        .tile-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transform-origin: 50% 55%;
+            transform:
+                translate3d(0, calc(var(--p) * var(--d, 1) * -18px), 0)
+                scale(calc(1.18 - var(--p) * .05));
+            will-change: transform;
+        }
+
+        .tile--floral { --d: 1.5; }
+        .tile--modern { --d: .7; }
+        .tile--mughal { --d: 1.9; }
+
+        /* colour grade + fade into the card */
+        .tile-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(13, 16, 22, 0) 42%, rgba(16, 21, 28, .86) 88%, #131821 100%),
+                radial-gradient(ellipse at 50% 40%, rgba(0, 0, 0, 0) 45%, rgba(8, 11, 16, .55) 100%);
+            pointer-events: none;
+        }
+
+        /* light sweep across the still on hover */
+        .tile-media::before {
+            content: "";
+            position: absolute;
+            inset: -30% -60%;
+            background: linear-gradient(105deg, transparent 38%, rgba(255, 248, 232, .22) 50%, transparent 62%);
+            transform: translateX(-70%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .5s ease;
+            z-index: 2;
+        }
+        .tile:hover .tile-media::before {
+            opacity: 1;
+            animation: sweep 1.5s cubic-bezier(.3, .6, .2, 1);
+        }
+        @keyframes sweep {
+            from { transform: translateX(-70%); }
+            to   { transform: translateX(70%); }
+        }
+
+        .tile-body {
+            position: relative;
+            display: block;
+            padding: 1.5rem 1.5rem 1.7rem;
+            z-index: 2;
+        }
 
         .tile .num {
             display: block;
@@ -201,6 +276,12 @@
 
         .tile:hover .cta svg { transform: translateX(5px); }
         .tile:hover .cta { color: var(--gold); }
+        .tile--cinematic .tile-media img {
+            filter: saturate(.9) sepia(.2) contrast(1.03);
+        }
+        .tile:hover .tile-media img { filter: brightness(1.08) saturate(1.05); }
+        .tile--cinematic:hover .tile-media img { filter: sepia(.3) saturate(.8) brightness(1.07); }
+        .tile-media img { transition: filter .6s ease; }
 
         footer {
             margin-top: clamp(2.5rem, 6vw, 4rem);
@@ -213,6 +294,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             * { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+            .tile-media img { animation: none; transform: none; }
         }
     </style>
 </head>
@@ -233,42 +315,70 @@
         <main class="grid" aria-label="Invitation designs">
 
             <a class="tile tile--cinematic" href="templates/cinematic-luxury.html">
-                <span class="num">01 &middot; The Film</span>
-                <h2>Cinematic Palace</h2>
-                <p class="tag">Golden hour &middot; Photographic 3D</p>
-                <span class="cta">
-                    View Invitation
-                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg>
+                <span class="tile-media">
+                    <img src="public/assets/images/cards/cinematic-palace.jpg"
+                         alt="The domed sandstone palace above the courtyard trees"
+                         decoding="async">
+                </span>
+                <span class="tile-body">
+                    <span class="num">01 &middot; The Film</span>
+                    <h2>Cinematic Palace</h2>
+                    <p class="tag">Golden hour &middot; Photographic 3D</p>
+                    <span class="cta">
+                        View Invitation
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg>
+                    </span>
                 </span>
             </a>
 
             <a class="tile tile--floral" href="templates/floral-romance.html">
-                <span class="num">02</span>
-                <h2>Floral Romance</h2>
-                <p class="tag">Garden at first light &middot; Pastel</p>
-                <span class="cta">
-                    View Invitation
-                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg>
+                <span class="tile-media">
+                    <img src="public/assets/images/cards/floral-romance.jpg"
+                         alt="A garden wedding ceremony set with rows of white chairs"
+                         decoding="async">
+                </span>
+                <span class="tile-body">
+                    <span class="num">02</span>
+                    <h2>Floral Romance</h2>
+                    <p class="tag">Garden at first light &middot; Pastel</p>
+                    <span class="cta">
+                        View Invitation
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg>
+                    </span>
                 </span>
             </a>
 
             <a class="tile tile--modern" href="templates/modern-elegance.html">
-                <span class="num">03</span>
-                <h2>Modern Elegance</h2>
-                <p class="tag">Reflections at dusk &middot; Architectural</p>
-                <span class="cta">
-                    View Invitation
-                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg>
+                <span class="tile-media">
+                    <img src="public/assets/images/cards/modern-elegance.jpg"
+                         alt="A city skyline at dusk seen from a rooftop terrace"
+                         decoding="async">
+                </span>
+                <span class="tile-body">
+                    <span class="num">03</span>
+                    <h2>Modern Elegance</h2>
+                    <p class="tag">Reflections at dusk &middot; Architectural</p>
+                    <span class="cta">
+                        View Invitation
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg>
+                    </span>
                 </span>
             </a>
 
             <a class="tile tile--mughal" href="templates/royal-mughal.html">
-                <span class="num">04</span>
-                <h2>Royal Mughal</h2>
-                <p class="tag">Emerald court at night &middot; Lanterns</p>
-                <span class="cta">
-                    View Invitation
-                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg>
+                <span class="tile-media">
+                    <img src="public/assets/images/cards/royal-mughal.jpg"
+                         alt="Sandstone arches around a palace courtyard in Jaipur"
+                         decoding="async">
+                </span>
+                <span class="tile-body">
+                    <span class="num">04</span>
+                    <h2>Royal Mughal</h2>
+                    <p class="tag">Emerald court at night &middot; Lanterns</p>
+                    <span class="cta">
+                        View Invitation
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 10h14M12 5l5 5-5 5"/></svg>
+                    </span>
                 </span>
             </a>
 
@@ -277,6 +387,63 @@
         <footer>Designed with love &middot; Wedding Invitation Collection</footer>
 
     </div>
+
+    <script>
+      /* scroll is the timeline for every card: tilt, rise and photo drift */
+      (function () {
+        var cards = [].slice.call(document.querySelectorAll(".tile"));
+        if (!cards.length) return;
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          cards.forEach(function (c) { c.style.setProperty("--p", "1"); });
+          return;
+        }
+
+        var header = document.querySelector("header");
+        if (header) header.style.willChange = "transform, opacity";
+
+        var tops = [];
+        function docTop(el) {
+          var y = 0;
+          while (el) { y += el.offsetTop; el = el.offsetParent; }
+          return y;
+        }
+        function measure() { tops = cards.map(docTop); }
+
+        function frame() {
+          var vh = window.innerHeight;
+          var y = window.pageYOffset;
+          var maxY = Math.max(0, document.documentElement.scrollHeight - vh);
+          var travel = vh * 0.62;
+
+          /* the heading drifts back as the cards come up */
+          if (header) {
+            header.style.transform = "translate3d(0," + (-y * 0.12).toFixed(1) + "px,0)";
+            header.style.opacity = String(Math.max(0, 1 - y / (vh * 0.75)).toFixed(3));
+          }
+          for (var i = 0; i < cards.length; i++) {
+            var p = (vh - (tops[i] - y)) / travel;
+            /* the last card may never climb that far before the page ends,
+               so normalise it to finish at the bottom of the scroll */
+            var atEnd = (vh - (tops[i] - maxY)) / travel;
+            if (atEnd > 0.05 && atEnd < 1) p = p / atEnd;
+            /* a small stagger so a row of cards arrives one after another */
+            var lag = i * 0.06;
+            p = (p - lag) / (1 - lag);
+            p = p < 0 ? 0 : p > 1 ? 1 : p;
+            cards[i].style.setProperty("--p", p.toFixed(3));
+          }
+        }
+        measure();
+        frame();
+        window.addEventListener("scroll", frame, { passive: true });
+        window.addEventListener("resize", function () { measure(); frame(); });
+        window.addEventListener("load", function () { measure(); frame(); });
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { measure(); frame(); });
+        }
+      })();
+    </script>
 
 </body>
 </html>

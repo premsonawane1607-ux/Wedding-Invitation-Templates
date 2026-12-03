@@ -11,9 +11,9 @@ import {
 
 boot({
   hdri: "dawn_sky_1k.hdr",
-  skyTint: 0xf0d7b6,
-  exposure: 0.8,
-  fog: { color: 0xf2e4cd, density: 0.0085 },
+  skyTint: 0xdfc6a4,
+  exposure: 0.62,
+  fog: { color: 0xe8d6bb, density: 0.0095 },
   bloom: { strength: 0.24, radius: 0.75, threshold: 0.9 },
   shadows: true,
   sway: 0.1,
@@ -32,8 +32,8 @@ boot({
   build(ctx) {
     const { scene, TX } = ctx;
 
-    scene.add(new THREE.HemisphereLight(0xfff3e2, 0x6f7f55, 0.78));
-    const sun = new THREE.DirectionalLight(0xffd0a0, 2.6);
+    scene.add(new THREE.HemisphereLight(0xfff3e2, 0x6f7f55, 0.6));
+    const sun = new THREE.DirectionalLight(0xffd0a0, 1.95);
     sun.position.set(24, 22, 26);
     sun.castShadow = !LOW;
     if (!LOW) {
@@ -64,7 +64,7 @@ boot({
     /* ivory aisle runner */
     const runnerMat = new THREE.MeshStandardMaterial({
       map: TX.linen || null,
-      color: 0xf6ecdd,
+      color: 0xe6d8c2,
       roughness: 0.82,
       metalness: 0,
     });
@@ -124,7 +124,7 @@ boot({
       map: TX.linen || null,
       color: 0xfffaf0,
       transparent: true,
-      opacity: 0.62,
+      opacity: 0.44,
       roughness: 0.9,
       side: THREE.DoubleSide,
       depthWrite: false,
@@ -229,7 +229,7 @@ boot({
     if (TX.plate) {
       const plate = new THREE.Mesh(
         new THREE.PlaneGeometry(38, 21),
-        new THREE.MeshBasicMaterial({ map: TX.plate, fog: true })
+        new THREE.MeshBasicMaterial({ map: TX.plate, color: 0xbdb09a, fog: true })
       );
       plate.position.set(0, 6.4, -46);
       scene.add(plate);
