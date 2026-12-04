@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#04150f">
   <title>Ayesha &amp; Armaan &middot; 20 December 2026 &middot; Jaipur</title>
   <meta name="description" content="A cinematic 3D wedding invitation — Ayesha and Armaan, 20 December 2026, the palace courtyard, Jaipur.">
-  <link rel="icon" href="../assets/images/cinematic-luxury/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,14 +17,19 @@
     {
       "imports": {
         "three": "../js/vendor/three/three.module.js",
-        "three/addons/": "../js/vendor/three/addons/"
+        "three/addons/": "../js/vendor/three/addons/",
+        "gsap": "../js/vendor/gsap/gsap.min.js"
       }
     }
   </script>
 </head>
 <body>
 
-  <canvas id="film-canvas" aria-hidden="true"></canvas>
+  <!-- Physical Invitation Canvas (Opening Sequence) -->
+  <canvas id="invitation-canvas" aria-hidden="true"></canvas>
+
+  <!-- Film Canvas (Cinematic Palace Film) -->
+  <canvas id="film-canvas" aria-hidden="true" style="display: none;"></canvas>
   <div id="fallback" aria-hidden="true"></div>
 
   <div class="grade grade--vignette" aria-hidden="true"></div>
@@ -38,30 +42,7 @@
       <p class="loader-kicker">The Wedding of</p>
       <p class="loader-names">Ayesha <span>&amp;</span> Armaan</p>
       <div class="loader-bar"><i></i></div>
-      <p class="loader-status">Gathering the sky, the stone and the roses</p>
-    </div>
-  </div>
-
-  <!-- ------------------------------------------------------------- cover -->
-  <div id="cover">
-    <div class="cover-frame">
-      <div class="cover-crest">A&amp;A</div>
-      <p class="cover-kicker">Together with their families</p>
-      <h1 class="cover-names">
-        Ayesha
-        <em>and</em>
-        Armaan
-      </h1>
-      <div class="cover-rule"><span>20 . 12 . 2026</span></div>
-      <p class="cover-date">Sunday, twentieth of December</p>
-      <p class="cover-venue">The Palace Courtyard &middot; Jaipur &middot; Rajasthan</p>
-      <button class="enter-btn" id="enterBtn" type="button">
-        Enter the invitation
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-          <path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/>
-        </svg>
-      </button>
-      <p class="cover-note">Scroll to unfold &middot; best full screen</p>
+      <p class="loader-status">Preparing the invitation...</p>
     </div>
   </div>
 
@@ -203,6 +184,198 @@
   </main>
 
   <script src="../js/vendor/gsap/gsap.min.js"></script>
-  <script type="module" src="../js/wedding-film.js?v=scroll"></script>
+  
+  <script type="module">
+    import { PhysicalInvitation } from '../js/physical-invitation/PhysicalInvitation.js';
+    import * as THREE from 'three';
+    
+    // Global reference for debugging
+    window.physicalInvitation = null;
+    
+    async function init() {
+      const loaderEl = document.getElementById('loader');
+      const loaderBar = document.querySelector('.loader-bar i');
+      const loaderStatus = document.querySelector('.loader-status');
+      const cover = document.getElementById('cover');
+      const enterBtn = document.getElementById('enterBtn');
+      const skipBtn = document.getElementById('skipBtn');
+      const filmTop = document.querySelector('.film-top');
+      const endcard = document.getElementById('endcard');
+      const toDetailsBtn = document.getElementById('toDetails');
+      const replayBtn = document.getElementById('replayBtn');
+      const invitationCanvas = document.getElementById('invitation-canvas');
+      const filmCanvas = document.getElementById('film-canvas');
+      const fallback = document.getElementById('fallback');
+      
+      // Loading manager
+      const loadingManager = new THREE.LoadingManager();
+      loadingManager.onProgress = (_url, loaded, total) => {
+        if (loaderBar) loaderBar.style.width = Math.round((loaded / total) * 100) + '%';
+      };
+      loadingManager.onError = () => {
+        if (loaderStatus) loaderStatus.textContent = 'Some assets could not be loaded';
+      };
+      
+      // Initialize Physical Invitation
+      try {
+        const invitation = await PhysicalInvitation.create({
+          container: document.body,
+          canvas: invitationCanvas,
+          theme: 'cinematic',
+          width: 15.0,
+          height: 21.0,
+          closedThickness: 0.35,
+          pageCount: 4,
+          pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+          shadowQuality: 'high',
+          enablePostProcessing: true,
+          enableEnvironmentProbe: true,
+          enableDetailMaps: true,
+          autoPlay: false, // We'll control playback manually
+          reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+          onInit: (inv) => {
+            window.physicalInvitation = inv;
+            if (loaderStatus) loaderStatus.textContent = 'Invitation ready';
+          },
+          onOpenComplete: () => {
+            // Physical invitation fully opened - start film
+            startFilm();
+          },
+          onCloseComplete: () => {
+            // Physical invitation closed
+            showCover();
+          },
+          onError: (err) => {
+            console.error('PhysicalInvitation error:', err);
+            fallbackToFilm();
+          }
+        });
+        
+        window.physicalInvitation = invitation;
+        
+        // Hide loader when ready
+        setTimeout(() => {
+          if (loaderBar) loaderBar.style.width = '100%';
+          if (loaderStatus) loaderStatus.textContent = 'The palace awaits';
+          setTimeout(() => {
+            loaderEl?.classList.add('is-done');
+            showCover();
+          }, 400);
+        }, 500);
+        
+      } catch (err) {
+        console.error('Failed to initialize PhysicalInvitation:', err);
+        fallbackToFilm();
+        return;
+      }
+      
+      function showCover() {
+        cover.classList.remove('is-hidden');
+      }
+      
+      function hideCover() {
+        cover.classList.add('is-hidden');
+      }
+      
+      async function startFilm() {
+        // Hide invitation canvas, show film canvas
+        invitationCanvas.style.display = 'none';
+        filmCanvas.style.display = 'block';
+        filmCanvas.style.position = 'fixed';
+        filmCanvas.style.inset = '0';
+        filmCanvas.style.width = '100%';
+        filmCanvas.style.height = '100%';
+        filmCanvas.style.zIndex = '0';
+        
+        // Hide cover, show film chrome
+        hideCover();
+        filmTop.classList.add('is-on');
+        
+        // Load the existing wedding film as a module
+        await loadWeddingFilm();
+      }
+      
+      function fallbackToFilm() {
+        // Fallback: just show the film directly
+        invitationCanvas.style.display = 'none';
+        filmCanvas.style.display = 'block';
+        filmCanvas.style.position = 'fixed';
+        filmCanvas.style.inset = '0';
+        filmCanvas.style.width = '100%';
+        filmCanvas.style.height = '100%';
+        filmCanvas.style.zIndex = '0';
+        
+        document.getElementById('loader')?.classList.add('is-done');
+        cover?.classList.add('is-hidden');
+        filmTop?.classList.add('is-on');
+        
+        loadWeddingFilm();
+      }
+      
+      // Enter button - play opening sequence
+      enterBtn?.addEventListener('click', () => {
+        hideCover();
+        filmTop.classList.add('is-on');
+        window.physicalInvitation?.playOpening();
+      });
+      
+      // Keyboard on cover
+      cover?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          hideCover();
+          filmTop.classList.add('is-on');
+          window.physicalInvitation?.playOpening();
+        }
+      });
+      
+      // Skip button - jump to film
+      skipBtn?.addEventListener('click', () => {
+        hideCover();
+        filmTop.classList.add('is-on');
+        window.physicalInvitation?.stop();
+        startFilm();
+      });
+      
+      // To details button
+      toDetailsBtn?.addEventListener('click', () => {
+        endcard.classList.remove('is-on');
+        const spacer = document.getElementById('film-scroll');
+        if (spacer) {
+          window.scrollTo({ top: spacer.offsetHeight, behavior: 'smooth' });
+        }
+      });
+      
+      // Replay button
+      replayBtn?.addEventListener('click', () => {
+        endcard.classList.remove('is-on');
+        filmTop.classList.add('is-on');
+        window.physicalInvitation?.seek(0);
+        window.physicalInvitation?.playOpening();
+      });
+      
+      // Load wedding film as ES module
+      async function loadWeddingFilm() {
+        // Import the wedding film module
+        await import('../js/wedding-film.js?v=scroll');
+        
+        // The wedding-film.js will initialize itself and create the scroll spacer
+      }
+      
+      // Handle window resize
+      window.addEventListener('resize', () => {
+        if (window.physicalInvitation) {
+          // PhysicalInvitation handles its own resize
+        }
+      });
+      
+      // Reduced motion handling
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.style.setProperty('--transition-duration', '0.001ms');
+      }
+    }
+    
+    init();
+  </script>
 </body>
 </html>

@@ -7,45 +7,106 @@
 
 import {
   boot, THREE, LOW, rand, makePetalGeometry, buildRoseMeshes, buildDust,
+  studioEnvironment, groundContact, glowSprite, lightShaft,
 } from "./film-core.js";
 
 function jaliTexture() {
   const c = document.createElement("canvas");
-  c.width = c.height = 256;
+  c.width = c.height = 512;
   const g = c.getContext("2d");
-  g.clearRect(0, 0, 256, 256);
+  g.clearRect(0, 0, 512, 512);
   g.strokeStyle = "rgba(214,178,104,0.95)";
-  g.lineWidth = 7;
-  // interlocking arches and diamonds
+  g.lineWidth = 10;
+  /* interlocking arches and diamonds, drawn at twice the resolution so the
+     gold work stays crisp when the camera moves close */
   for (let y = 0; y < 2; y++) {
     for (let x = 0; x < 2; x++) {
-      const cx = 64 + x * 128, cy = 64 + y * 128;
+      const cx = 128 + x * 256, cy = 128 + y * 256;
       g.beginPath();
-      g.arc(cx, cy, 42, 0, Math.PI * 2);
+      g.arc(cx, cy, 84, 0, Math.PI * 2);
       g.stroke();
       g.beginPath();
-      g.moveTo(cx, cy - 56);
-      g.lineTo(cx + 56, cy);
-      g.lineTo(cx, cy + 56);
-      g.lineTo(cx - 56, cy);
+      g.arc(cx, cy, 58, 0, Math.PI * 2);
+      g.stroke();
+      g.beginPath();
+      g.moveTo(cx, cy - 112);
+      g.lineTo(cx + 112, cy);
+      g.lineTo(cx, cy + 112);
+      g.lineTo(cx - 112, cy);
       g.closePath();
       g.stroke();
+      /* small cusps in the corners */
+      for (let k = 0; k < 4; k++) {
+        const a = (k / 4) * Math.PI * 2 + Math.PI / 4;
+        g.beginPath();
+        g.arc(cx + Math.cos(a) * 128, cy + Math.sin(a) * 128, 22, 0, Math.PI * 2);
+        g.stroke();
+      }
     }
   }
-  g.strokeRect(0, 0, 256, 256);
+  g.strokeRect(0, 0, 512, 512);
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(3, 2);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
   return tex;
+}
+
+/* A true multifoil (cusped) Mughal arch. Drawing it as a real silhouette —
+   rather than a rectangle with a rounded top — is the single thing that
+   makes the pavilion read as Mughal instead of generic. */
+function cuspedShape(w, h, cusps = 7, lift = 0.42) {
+  const s = new THREE.Shape();
+  const half = w / 2;
+  s.moveTo(-half, 0);
+  s.lineTo(-half, h * (1 - lift));
+  for (let i = 1; i <= 64; i++) {
+    const t = i / 64;
+    const x = -half + w * t;
+    const dome = Math.pow(Math.sin(Math.PI * t), 0.4);
+    const scallop = 0.055 * w * (0.5 + 0.5 * Math.cos(t * Math.PI * 2 * cusps)) * dome;
+    s.lineTo(x, h * (1 - lift) + h * lift * dome - scallop);
+  }
+  s.lineTo(half, 0);
+  s.closePath();
+  return s;
+}
+
+/* Wall panel with the arch cut out of it — the recess behind shows through,
+   so the arcade is a real opening and catches lantern light. */
+function archPanelGeometry(w, h, thickness, cusps = 7) {
+  const pad = 0.5;
+  const outer = new THREE.Shape();
+  outer.moveTo(-w / 2 - pad, 0);
+  outer.lineTo(w / 2 + pad, 0);
+  outer.lineTo(w / 2 + pad, h + 0.42);
+  outer.lineTo(-w / 2 - pad, h + 0.42);
+  outer.closePath();
+
+  const inner = cuspedShape(w, h, cusps);
+  const pts = inner.getPoints(48);
+  const hole = new THREE.Path();
+  hole.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) hole.lineTo(pts[i].x, pts[i].y);
+  hole.closePath();
+  outer.holes.push(hole);
+
+  const geo = new THREE.ExtrudeGeometry(outer, {
+    depth: thickness,
+    bevelEnabled: false,
+    curveSegments: 12,
+  });
+  geo.translate(0, 0, -thickness / 2);
+  return geo;
 }
 
 boot({
   hdri: "night_sky_1k.hdr",
   skyTint: 0x33403c,
-  exposure: 0.98,
-  fog: { color: 0x03130d, density: 0.018 },
-  bloom: { strength: 0.55, radius: 0.8, threshold: 0.68 },
+  exposure: 1.0,
+  fog: { color: 0x03130d, density: 0.016 },
+  bloom: { strength: 0.5, radius: 0.78, threshold: 0.7 },
   shadows: !LOW,
   sway: 0.08,
   skySpin: 0.0025,
@@ -55,66 +116,127 @@ boot({
   textures: [
     { key: "marble", file: "marble_diff.jpg", repeat: 16 },
     { key: "marbleNor", file: "marble_nor.jpg", srgb: false, repeat: 16 },
+    { key: "marbleRough", file: "marble_rough.jpg", srgb: false, repeat: 16 },
+    { key: "emerald", file: "emerald_diff.jpg", repeat: 4 },
+    { key: "emeraldRough", file: "emerald_rough.jpg", srgb: false, repeat: 4 },
     { key: "stone", file: "palace_stone_diff.jpg", repeat: 3 },
-    { key: "petalIvory", file: "petal_sprite_ivory.webp" },
-    { key: "petalRose", file: "petal_sprite.webp" },
+    { key: "stoneNor", file: "palace_stone_nor.jpg", srgb: false, repeat: 3 },
+    { key: "stoneRough", file: "palace_stone_rough.jpg", srgb: false, repeat: 3 },
+    { key: "waterNor", file: "water_nor.jpg", srgb: false, repeat: 2 },
+    { key: "petalIvory", file: "petal_ivory.png" },
+    { key: "petalBlush", file: "petal_blush.png" },
   ],
 
   build(ctx) {
-    const { scene, TX } = ctx;
+    const { scene, TX, renderer } = ctx;
 
-    scene.add(new THREE.HemisphereLight(0x8fa9c4, 0x03120c, 0.3));
-    const moon = new THREE.DirectionalLight(0xc4d8ea, 0.6);
+    /* warm lantern-and-candle studio so the gold, brass and marble have
+       something to mirror — under a night sky alone they rendered black */
+    scene.environment = studioEnvironment(renderer, {
+      key: 0xffc886,
+      fill: 0x38a07a,
+      bounce: 0x0d2a20,
+      horizon: 0xffb877,
+      sky: 0x08120f,
+      keyPower: 2.8,
+      fillPower: 1.0,
+    });
+
+    scene.add(new THREE.HemisphereLight(0x9bc0b2, 0x03120c, 0.34));
+    const moon = new THREE.DirectionalLight(0xc4d8ea, 0.72);
     moon.position.set(-22, 34, 12);
     moon.castShadow = !LOW;
     if (!LOW) {
-      moon.shadow.mapSize.set(1024, 1024);
+      moon.shadow.mapSize.set(2048, 2048);
       moon.shadow.camera.left = -26;
       moon.shadow.camera.right = 26;
       moon.shadow.camera.top = 30;
       moon.shadow.camera.bottom = -12;
       moon.shadow.camera.far = 140;
       moon.shadow.bias = -0.0006;
+      moon.shadow.radius = 2.0;
     }
     scene.add(moon);
 
     const marbleMat = new THREE.MeshStandardMaterial({
       map: TX.marble || null,
       normalMap: TX.marbleNor || null,
-      color: 0xf2ece0,
+      roughnessMap: TX.marbleRough || null,
+      normalScale: new THREE.Vector2(0.35, 0.35),
+      color: TX.marble ? 0xffffff : 0xd8cfbd,
       roughness: 0.34,
-      metalness: 0.05,
-      envMapIntensity: 0.9,
+      metalness: 0.06,
+      envMapIntensity: 1.1,
     });
-    if (!TX.marble) marbleMat.color.set(0xd8cfbd);
 
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(140, 170), marbleMat);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
 
+    /* emerald marble inlay — pietra dura borders along the channel */
+    const emeraldMat = new THREE.MeshStandardMaterial({
+      map: TX.emerald || null,
+      roughnessMap: TX.emeraldRough || null,
+      color: TX.emerald ? 0xffffff : 0x11402f,
+      roughness: 0.24,
+      metalness: 0.12,
+      envMapIntensity: 1.5,
+    });
+    [-1, 1].forEach((side) => {
+      const strip = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 58), emeraldMat);
+      strip.rotation.x = -Math.PI / 2;
+      strip.position.set(side * 3.5, 0.015, -14);
+      strip.receiveShadow = true;
+      scene.add(strip);
+    });
+
+    /* a pietra dura border ringing the pavilion platform */
+    const platform = new THREE.Mesh(new THREE.BoxGeometry(17, 0.8, 13), marbleMat);
+    platform.position.set(0, 0.4, -38);
+    platform.receiveShadow = true;
+    scene.add(platform);
+
+    const border = (w, d, x, z) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), emeraldMat);
+      m.rotation.x = -Math.PI / 2;
+      m.position.set(x, 0.805, z);
+      scene.add(m);
+    };
+    border(16.6, 0.55, 0, -31.65);
+    border(16.6, 0.55, 0, -44.35);
+    border(0.55, 13, -8.05, -38);
+    border(0.55, 13, 8.05, -38);
+
     /* the water channel down the axis */
-    const water = new THREE.Mesh(
-      new THREE.PlaneGeometry(4.4, 58),
-      new THREE.MeshStandardMaterial({
-        color: 0x061a14,
-        metalness: 0.75,
-        roughness: 0.08,
-        envMapIntensity: 2.0,
-      })
-    );
+    const waterMat = new THREE.MeshStandardMaterial({
+      color: 0x04140e,
+      metalness: 0.82,
+      roughness: 0.06,
+      normalMap: TX.waterNor || null,
+      normalScale: new THREE.Vector2(0.28, 0.28),
+      envMapIntensity: 2.2,
+    });
+    if (TX.waterNor) {
+      TX.waterNor.wrapS = TX.waterNor.wrapT = THREE.RepeatWrapping;
+      TX.waterNor.repeat.set(2, 10);
+    }
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 58), waterMat);
     water.rotation.x = -Math.PI / 2;
     water.position.set(0, 0.02, -14);
     scene.add(water);
 
     const goldMat = new THREE.MeshStandardMaterial({
-      color: 0xd0aa60, metalness: 1, roughness: 0.28, envMapIntensity: 1.7,
+      color: 0xd0aa60, metalness: 1, roughness: 0.3, envMapIntensity: 1.5,
     });
     const stoneMat = new THREE.MeshStandardMaterial({
       map: TX.stone || null,
-      color: 0xcbbfa8,
-      roughness: 0.8,
-      metalness: 0.02,
+      normalMap: TX.stoneNor || null,
+      roughnessMap: TX.stoneRough || null,
+      color: TX.stone ? 0xd9cfbb : 0xcbbfa8,
+      roughness: 0.82,
+      metalness: 0.03,
+      envMapIntensity: 1.0,
     });
 
     [-1, 1].forEach((side) => {
@@ -129,10 +251,10 @@ boot({
     /* jali colonnade */
     const jali = jaliTexture();
     const glowMat = new THREE.MeshBasicMaterial({
-      color: 0xffb877, transparent: true, opacity: 0.55, fog: true,
+      color: 0xffb877, transparent: true, opacity: 0.5, fog: true,
     });
     const jaliMat = new THREE.MeshBasicMaterial({
-      map: jali, transparent: true, opacity: 0.85, side: THREE.DoubleSide, fog: true,
+      map: jali, transparent: true, opacity: 0.9, side: THREE.DoubleSide, fog: true,
     });
 
     const bays = 9;
@@ -164,7 +286,19 @@ boot({
     frames.instanceMatrix.needsUpdate = true;
     glows.instanceMatrix.needsUpdate = true;
     screens.instanceMatrix.needsUpdate = true;
+    frames.castShadow = !LOW;
+    frames.receiveShadow = !LOW;
     scene.add(frames, glows, screens);
+
+    /* gold cornice and base course along both colonnades */
+    [-1, 1].forEach((side) => {
+      const cornice = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.22, 50.4), goldMat);
+      cornice.position.set(side * 10.3, 8.32, -13.2);
+      scene.add(cornice);
+      const skirting = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.5, 50.4), marbleMat);
+      skirting.position.set(side * 10.3, 0.25, -13.2);
+      scene.add(skirting);
+    });
 
     /* columns */
     for (let i = 0; i < 4; i++) {
@@ -173,6 +307,7 @@ boot({
         const col = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.54, 9, 20), marbleMat);
         col.position.set(side * 7.4, 4.5, z);
         col.castShadow = !LOW;
+        col.receiveShadow = !LOW;
         scene.add(col);
 
         const cap = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.42, 1.5), goldMat);
@@ -182,59 +317,192 @@ boot({
         const base = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 0.4, 20), goldMat);
         base.position.set(side * 7.4, 0.2, z);
         scene.add(base);
+
+        const contact = groundContact(3.2, 3.2, { opacity: 0.5 });
+        contact.position.set(side * 7.4, 0.035, z);
+        scene.add(contact);
       });
     }
 
-    /* the pavilion and its gold dome */
-    const platform = new THREE.Mesh(new THREE.BoxGeometry(17, 0.8, 13), marbleMat);
-    platform.position.set(0, 0.4, -38);
-    platform.receiveShadow = true;
-    scene.add(platform);
+    /* jharokhas — projecting balcony windows above the arcade */
+    const jharokhaBody = new THREE.MeshStandardMaterial({
+      map: TX.stone || null,
+      normalMap: TX.stoneNor || null,
+      color: 0xe0d4bd,
+      roughness: 0.8,
+      metalness: 0.05,
+      envMapIntensity: 1.0,
+    });
+    [-1, 1].forEach((side) => {
+      [12, 1.6, -8.8].forEach((z) => {
+        const g = new THREE.Group();
+        g.position.set(side * 9.85, 8.9, z);
+        g.rotation.y = -side * Math.PI / 2;
+
+        const body = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.5, 1.0), jharokhaBody);
+        g.add(body);
+
+        const glow = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.05, 1.05),
+          new THREE.MeshBasicMaterial({ color: 0xffb877, fog: true })
+        );
+        glow.position.set(0, 0, 0.52);
+        g.add(glow);
+
+        const screen = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.0, 1.0),
+          new THREE.MeshBasicMaterial({ map: jali, transparent: true, opacity: 0.95, fog: true })
+        );
+        screen.position.set(0, 0, 0.56);
+        g.add(screen);
+
+        const sill = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.12, 1.2), goldMat);
+        sill.position.set(0, -0.78, 0.04);
+        g.add(sill);
+
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.14, 1.3), goldMat);
+        roof.position.set(0, 0.8, 0.04);
+        g.add(roof);
+
+        const dome = new THREE.Mesh(
+          new THREE.SphereGeometry(0.42, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+          goldMat
+        );
+        dome.scale.set(1, 0.85, 1);
+        dome.position.set(0, 0.88, 0.04);
+        g.add(dome);
+
+        const finial = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.34, 8), goldMat);
+        finial.position.set(0, 1.4, 0.04);
+        g.add(finial);
+
+        scene.add(g);
+      });
+    });
+
+    /* ------------------------------------------------------- the pavilion */
+
+    /* arcade of cusped arches across the front and sides */
+    const archMat = new THREE.MeshStandardMaterial({
+      map: TX.marble || null,
+      normalMap: TX.marbleNor || null,
+      roughnessMap: TX.marbleRough || null,
+      color: 0xf6efe2,
+      roughness: 0.45,
+      metalness: 0.05,
+      envMapIntensity: 1.2,
+    });
+    const recessMat = new THREE.MeshBasicMaterial({ color: 0x120c06, fog: true });
+    const archGeo = archPanelGeometry(4.4, 6.6, 0.42);
+
+    const archSpecs = [
+      { x: -3, z: -31.4, ry: 0 },
+      { x: 3, z: -31.4, ry: 0 },
+      { x: -8.7, z: -38, ry: Math.PI / 2 },
+      { x: 8.7, z: -38, ry: -Math.PI / 2 },
+    ];
+    archSpecs.forEach((spec) => {
+      const panel = new THREE.Mesh(archGeo, archMat);
+      panel.position.set(spec.x, 0.8, spec.z);
+      panel.rotation.y = spec.ry;
+      panel.castShadow = !LOW;
+      panel.receiveShadow = !LOW;
+      scene.add(panel);
+
+      /* warm recess behind the opening, so the arcade has depth */
+      const recess = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 7.0), recessMat);
+      recess.position.set(
+        spec.x + Math.sin(spec.ry) * -0.7,
+        4.2,
+        spec.z + Math.cos(spec.ry) * -0.7
+      );
+      recess.rotation.y = spec.ry;
+      scene.add(recess);
+
+      /* gold outline tracing the arch */
+      const outline = new THREE.Mesh(
+        new THREE.TorusGeometry(2.3, 0.045, 6, 40, Math.PI),
+        goldMat
+      );
+      outline.position.set(
+        spec.x + Math.sin(spec.ry) * 0.26,
+        5.0,
+        spec.z + Math.cos(spec.ry) * 0.26
+      );
+      outline.rotation.y = spec.ry;
+      scene.add(outline);
+    });
 
     for (let i = 0; i < 4; i++) {
       const x = i < 2 ? -6 : 6;
       const z = i % 2 ? -34 : -42;
       const col = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.6, 8.6, 20), marbleMat);
       col.position.set(x, 5.1, z);
+      col.castShadow = !LOW;
       scene.add(col);
 
       const cap = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.46, 1.7), goldMat);
       cap.position.set(x, 9.4, z);
       scene.add(cap);
+
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.9, 0.34, 20), goldMat);
+      base.position.set(x, 0.97, z);
+      scene.add(base);
     }
 
+    /* the dome and its finial */
     const dome = new THREE.Mesh(
-      new THREE.SphereGeometry(3.1, 32, 20, 0, Math.PI * 2, 0, Math.PI / 2),
+      new THREE.SphereGeometry(3.1, 40, 24, 0, Math.PI * 2, 0, Math.PI / 2),
       goldMat
     );
     dome.position.set(0, 9.6, -38);
     dome.scale.set(1, 1.3, 1);
+    dome.castShadow = !LOW;
     scene.add(dome);
 
-    const drum = new THREE.Mesh(new THREE.CylinderGeometry(3.15, 3.3, 1.1, 28), marbleMat);
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(3.15, 3.3, 1.1, 32), marbleMat);
     drum.position.set(0, 9.1, -38);
     scene.add(drum);
+
+    /* ribs on the dome — gold leaves, so it catches the lantern light */
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      const rib = new THREE.Mesh(new THREE.TorusGeometry(3.12, 0.05, 5, 30, Math.PI / 2), goldMat);
+      rib.position.set(0, 9.6, -38);
+      rib.rotation.set(0, a, Math.PI / 2);
+      rib.scale.set(1, 1.3, 1);
+      scene.add(rib);
+    }
 
     const finial = new THREE.Mesh(new THREE.ConeGeometry(0.28, 2.2, 12), goldMat);
     finial.position.set(0, 14.2, -38);
     scene.add(finial);
+
+    const platformShadow = groundContact(20, 16, { opacity: 0.55 });
+    platformShadow.position.set(0, 0.82, -38);
+    scene.add(platformShadow);
 
     /* lanterns that ignite */
     const brass = goldMat;
     const cores = [];
     const lights = [];
     const lanterns = [];
+    const lanternGlows = [];
     for (let i = 0; i < 6; i++) {
       const z = 10 - i * 6.6;
       [-1, 1].forEach((side) => {
         const g = new THREE.Group();
         g.position.set(side * 2.95, 6.4 - i * 0.12, z);
 
-        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.52, 8), brass);
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.52, 10), brass);
         g.add(body);
-        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.3, 8), brass);
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.3, 10), brass);
         cap.position.y = 0.4;
         g.add(cap);
+        const foot = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.16, 10), brass);
+        foot.position.y = -0.32;
+        foot.rotation.x = Math.PI;
+        g.add(foot);
 
         const coreMat = new THREE.MeshStandardMaterial({
           color: 0xfff0cf,
@@ -242,9 +510,15 @@ boot({
           emissiveIntensity: 0,
           roughness: 0.4,
         });
-        const core = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), coreMat);
+        const core = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), coreMat);
         g.add(core);
         cores.push(coreMat);
+
+        const glow = glowSprite(2.6, 0xffb066, 0);
+        glow.position.set(0, 0, 0);
+        g.add(glow);
+        lanternGlows.push(glow);
+
         scene.add(g);
         lanterns.push(g);
 
@@ -262,6 +536,24 @@ boot({
       });
     }
 
+    /* soft vertical light under each lantern pair — the lanterns read as
+       light in the air rather than a glowing ball with no atmosphere */
+    const lanternShafts = [];
+    for (let i = 0; i < 3; i++) {
+      [-1, 1].forEach((side) => {
+        const shaft = lightShaft(1.5, 6.4, { color: 0xffb877, opacity: 0 });
+        shaft.position.set(side * 2.95, 3.4, 10 - i * 6.6);
+        scene.add(shaft);
+        lanternShafts.push(shaft);
+      });
+    }
+
+    /* a low ember inside the pavilion from the start: the arcade and the
+       underside of the dome should read even before the lanterns ignite */
+    const pavGlow = new THREE.PointLight(0xffb877, 14, 30, 2);
+    pavGlow.position.set(0, 4.6, -34);
+    scene.add(pavGlow);
+
     const pavLight = new THREE.PointLight(0xffc27a, 0, 46, 2);
     pavLight.position.set(0, 7.5, -36);
     scene.add(pavLight);
@@ -272,6 +564,10 @@ boot({
       const diya = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), diyaMat);
       diya.position.set(rand(-1.2, 1.2), 0.12, 6 - i * 4.2);
       scene.add(diya);
+      const glow = glowSprite(0.5, 0xffa24a, 0.55);
+      glow.position.copy(diya.position);
+      glow.position.y += 0.05;
+      scene.add(glow);
     }
     const diyaLight = new THREE.PointLight(0xff9c4a, 14, 24, 2);
     diyaLight.position.set(0, 0.8, -6);
@@ -282,7 +578,7 @@ boot({
     for (let i = 0; i < 6; i++) {
       const x = i % 2 ? 5.2 : -5.2;
       const z = -31 - Math.floor(i / 2) * 4.4;
-      const urn = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.3, 0.9, 14), goldMat);
+      const urn = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.3, 0.9, 16), goldMat);
       urn.position.set(x, 0.85, z);
       scene.add(urn);
       urns.push({ x, z });
@@ -327,28 +623,31 @@ boot({
       roughness: 0.7,
       side: THREE.DoubleSide,
       transparent: true,
-      alphaTest: 0.32,
+      alphaTest: 0.42,
       emissive: 0x2a1a0c,
       emissiveIntensity: 0.6,
+      envMapIntensity: 0.8,
     });
     const matRose = new THREE.MeshStandardMaterial({
-      map: TX.petalRose || null,
-      color: 0xffd9c9,
+      map: TX.petalBlush || null,
+      color: 0xffcfc2,
       roughness: 0.7,
       side: THREE.DoubleSide,
       transparent: true,
-      alphaTest: 0.32,
+      alphaTest: 0.42,
       emissive: 0x2a100c,
       emissiveIntensity: 0.5,
+      envMapIntensity: 0.8,
     });
 
     const flowerList = LOW ? roses.filter((_, i) => i % 2 === 0) : roses;
     buildRoseMeshes(flowerList, petalGeo, matIvory, matRose).forEach((g) => scene.add(g));
 
     ctx.api.addPetals(
-      petalGeo, matIvory, LOW ? 100 : 210,
+      petalGeo, matIvory, LOW ? 70 : 130,
       { x0: -9, x1: 9, y0: 1, y1: 14, z0: -40, z1: 12 },
-      0.1
+      0.1,
+      0.18
     );
 
     /* stars */
@@ -372,22 +671,20 @@ boot({
 
     scene.add(buildDust(LOW ? 80 : 170, { x0: -10, x1: 10, y0: 1, y1: 10, z0: -44, z1: 14 }, 0.1, 0.4, 0xffd7a0));
 
-    /* the moonlit HDR is bright — keep it out of the stone so the lanterns carry the light */
-    scene.traverse((o) => {
-      const m = o.material;
-      if (m && m.isMeshStandardMaterial) m.envMapIntensity = 0.3;
-    });
-
     return {
       lanterns, cores, lights, pavLight,
       finalState() {
         cores.forEach((c) => { c.emissiveIntensity = 2.6; });
         lights.forEach((l) => { l.intensity = 22; });
+        lanternGlows.forEach((g) => { g.material.opacity = 0.55; });
+        lanternShafts.forEach((s) => { s.material.opacity = 0.07; });
         pavLight.intensity = 70;
       },
       reset() {
         cores.forEach((c) => { c.emissiveIntensity = 0; });
         lights.forEach((l) => { l.intensity = 0; });
+        lanternGlows.forEach((g) => { g.material.opacity = 0; });
+        lanternShafts.forEach((s) => { s.material.opacity = 0; });
         pavLight.intensity = 0;
       },
       update(dt, t) {
@@ -396,6 +693,13 @@ boot({
             c.emissiveIntensity = 2.6 + Math.sin(t * 6 + i * 1.3) * 0.07;
           }
         });
+        lanternGlows.forEach((g, i) => {
+          g.material.opacity = Math.max(0, g.material.opacity + (Math.sin(t * 2.2 + i) * 0.002));
+        });
+        if (TX.waterNor) {
+          TX.waterNor.offset.y += dt * 0.018;
+          TX.waterNor.offset.x += dt * 0.004;
+        }
         diyaLight.intensity = 12 + Math.sin(t * 2.4) * 3;
         stars.rotation.y = t * 0.004;
       },

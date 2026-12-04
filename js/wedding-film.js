@@ -11,6 +11,8 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
+import { studioEnvironment, groundContact, glowSprite, lightShaft, softPlate } from "./scene-fx.js";
+
 const A = "../public/assets/";
 const canvas = document.getElementById("film-canvas");
 const loaderEl = document.getElementById("loader");
@@ -132,13 +134,15 @@ function start() {
   const textureJobs = [
     loadTex("marble", "marble_diff.jpg", { repeat: 16 }),
     loadTex("marbleNor", "marble_nor.jpg", { srgb: false, repeat: 16 }),
+    loadTex("marbleRough", "marble_rough.jpg", { srgb: false, repeat: 16 }),
+    loadTex("stoneRough", "palace_stone_rough.jpg", { srgb: false, repeat: 3 }),
     loadTex("sandstone", "palace_stone_diff.jpg", { repeat: 3 }),
     loadTex("sandstoneNor", "palace_stone_nor.jpg", { srgb: false, repeat: 3 }),
     loadTex("wood", "wood_diff.jpg", { repeat: 1 }),
     loadTex("woodNor", "wood_nor.jpg", { srgb: false, repeat: 1 }),
     loadTex("teak", "teak_diff.jpg", { repeat: 1 }),
-    loadTex("petalIvory", "petal_sprite_ivory.webp", {}),
-    loadTex("petalRose", "petal_sprite.webp", {}),
+    loadTex("petalIvory", "petal_ivory.png", {}),
+    loadTex("petalRose", "petal_blush.png", {}),
     loadTex("cloud1", "cloud_1.webp", {}),
     loadTex("cloud2", "cloud_2.webp", {}),
     loadTex("cloud4", "cloud_4.webp", {}),
@@ -191,6 +195,18 @@ function start() {
 
   function build() {
     if (TX.env) scene.environment = TX.env;
+
+    /* the golden HDRI gives the sky its colour, but a sky alone leaves gold
+       and polished marble with nothing to mirror — this adds a warm studio */
+    scene.environment = studioEnvironment(renderer, {
+      key: 0xffd9a4,
+      fill: 0xf0d8c0,
+      bounce: 0x2a1d12,
+      horizon: 0xffcf94,
+      sky: 0x4a3a28,
+      keyPower: 2.8,
+      fillPower: 1.2,
+    });
 
     /* sky dome from the CC0 HDRI photograph */
     if (TX.sky) {
@@ -254,9 +270,11 @@ function start() {
       color: 0xffffff,
       map: TX.marble || null,
       normalMap: TX.marbleNor || null,
-      roughness: 0.38,
-      metalness: 0.05,
-      envMapIntensity: 0.8,
+      roughnessMap: TX.marbleRough || null,
+      normalScale: new THREE.Vector2(0.4, 0.4),
+      roughness: 0.36,
+      metalness: 0.06,
+      envMapIntensity: 1.15,
     });
     if (!TX.marble) marbleMat.color.set(0xd9cfbb);
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 240), marbleMat);
@@ -299,9 +317,11 @@ function start() {
       color: 0xffffff,
       map: TX.sandstone || null,
       normalMap: TX.sandstoneNor || null,
-      roughness: 0.82,
+      roughnessMap: TX.stoneRough || null,
+      normalScale: new THREE.Vector2(0.8, 0.8),
+      roughness: 0.8,
       metalness: 0.02,
-      envMapIntensity: 0.8,
+      envMapIntensity: 0.9,
     });
     if (!TX.sandstone) stoneMat.color.set(0xc8a577);
 
@@ -325,9 +345,9 @@ function start() {
     /* gold string courses on the facade */
     const goldMat = new THREE.MeshStandardMaterial({
       color: 0xc9a45c,
-      roughness: 0.32,
+      roughness: 0.3,
       metalness: 1,
-      envMapIntensity: 1.6,
+      envMapIntensity: 1.5,
     });
 
     const addGoldBar = (w, h, d, x, y, z) => {
@@ -502,15 +522,79 @@ function start() {
     step.receiveShadow = true;
     scene.add(step);
 
+    /* ------------------------------------------- grounding + atmosphere */
+
+    /* contact shadows: the wall, the pilasters and the threshold all meet the
+       terrace, and without this the set floats */
+    const addContact = (w, d, x, y, z, opacity) => {
+      const contact = groundContact(w, d, { opacity });
+      contact.position.set(x, y, z);
+      scene.add(contact);
+    };
+    addContact(W + 6, 8, 0, 0.018, -16.2, 0.5);
+    addContact(6, 5, -(OW / 2 + 1.9), 0.02, -17.0, 0.42);
+    addContact(6, 5, OW / 2 + 1.9, 0.02, -17.0, 0.42);
+    addContact(11, 5, 0, 0.43, -17.4, 0.4);
+
+    /* a chandelier hanging inside the doorway — seen through the opening it
+       gives the interior a real depth cue instead of a flat plate */
+    const chandelier = new THREE.Group();
+    chandelier.position.set(0, 9.2, -29);
+    scene.add(chandelier);
+
+    const chandCandleMat = new THREE.MeshStandardMaterial({
+      color: 0xfff0d6, roughness: 0.55, metalness: 0.02, envMapIntensity: 1.0,
+    });
+
+    const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 3.4, 6), goldMat);
+    chain.position.y = 1.7;
+    chandelier.add(chain);
+
+    [1.15, 0.72].forEach((radius, ring) => {
+      const hoop = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.045, 8, 40), goldMat);
+      hoop.rotation.x = Math.PI / 2;
+      hoop.position.y = -ring * 0.5;
+      chandelier.add(hoop);
+
+      const count = ring ? 6 : 9;
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * Math.PI * 2;
+        const x = Math.cos(a) * radius;
+        const z = Math.sin(a) * radius;
+        const candle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 6), chandCandleMat);
+        candle.position.set(x, -ring * 0.5 + 0.2, z);
+        chandelier.add(candle);
+
+        const flame = glowSprite(0.3, 0xffc27a, 0.45);
+        flame.position.set(x, -ring * 0.5 + 0.42, z);
+        chandelier.add(flame);
+      }
+    });
+
+    const chandelierLight = new THREE.PointLight(0xffbe86, 30, 30, 2);
+    chandelierLight.position.set(0, 8.6, -29);
+    scene.add(chandelierLight);
+
+    /* low sun coming across the terrace, brushed into two soft shafts so the
+       air in the opening shot reads as air and not as empty gradient */
+    [
+      { x: 11, z: -14, w: 5.0, o: 0.055, ry: 0.5, rz: 0.22 },
+      { x: 5.5, z: -22, w: 3.4, o: 0.045, ry: 0.34, rz: 0.3 },
+    ].forEach((s) => {
+      const shaft = lightShaft(s.w, 26, { color: 0xffd7a0, opacity: LOW ? s.o * 0.6 : s.o });
+      shaft.position.set(s.x, 12, s.z);
+      shaft.rotation.set(-0.18, s.ry, s.rz);
+      scene.add(shaft);
+    });
+
     /* ------------------------------------------------------- the mandap */
 
     if (TX.mandapPlate) {
-      const plateMat = new THREE.MeshBasicMaterial({
-        map: TX.mandapPlate,
-        fog: false,
-        toneMapped: true,
+      /* feathered edge so the photograph dissolves into the haze instead of
+         showing its rectangle once the camera is inside the doorway */
+      const plate = softPlate(TX.mandapPlate, 52, 30, {
+        color: 0xfff1dc, feather: 0.34, blur: 2,
       });
-      const plate = new THREE.Mesh(new THREE.PlaneGeometry(48, 27), plateMat);
       plate.position.set(0, 7.2, -52);
       scene.add(plate);
       set.mandapPlate = plate;
@@ -578,7 +662,7 @@ function start() {
       metalness: 0,
       side: THREE.DoubleSide,
       transparent: true,
-      alphaTest: 0.32,
+      alphaTest: 0.42,
       envMapIntensity: 0.7,
     });
     const petalMatRose = new THREE.MeshStandardMaterial({
@@ -588,7 +672,7 @@ function start() {
       metalness: 0,
       side: THREE.DoubleSide,
       transparent: true,
-      alphaTest: 0.32,
+      alphaTest: 0.42,
       envMapIntensity: 0.7,
     });
     if (!TX.petalIvory) petalMatIvory.color.set(0xf4e4cf);
@@ -803,7 +887,7 @@ function start() {
         phase: rand(0, Math.PI * 2),
         spin: rand(-1.4, 1.4),
         tilt: rand(0, Math.PI),
-        size: rand(0.42, 0.95),
+        size: rand(0.14, 0.34),
       });
     }
     const m = new THREE.Matrix4();
@@ -929,6 +1013,8 @@ function start() {
       e.set(p.tilt + t * p.spin * 0.35, t * p.spin + p.phase, Math.sin(t + p.phase) * 0.9, "XYZ");
       q.setFromEuler(e);
       s.setScalar(p.size);
+      /* cull petals that drift onto the lens */
+      if (camera.position.distanceToSquared(v) < 7.2) s.setScalar(0);
       m.compose(v, q, s);
       mesh.setMatrixAt(i, m);
     }

@@ -136,7 +136,7 @@ export function buildPetalField(geo, mat, count, bounds) {
   return mesh;
 }
 
-export function animatePetalField(mesh, dt, t, bounds) {
+export function animatePetalField(mesh, dt, t, bounds, camera) {
   const data = mesh.userData.data;
   const { m, q, e, v, s } = mesh.userData;
   const drift = reduceMotion ? 0.2 : 1;
@@ -156,10 +156,60 @@ export function animatePetalField(mesh, dt, t, bounds) {
     e.set(p.tilt + t * p.spin * 0.35, t * p.spin + p.phase, Math.sin(t + p.phase) * 0.9, "XYZ");
     q.setFromEuler(e);
     s.setScalar(p.size * mesh.userData.sizeScale);
+    /* never let a petal drift onto the lens: a 1-unit petal half a metre
+       from the camera fills the frame and reads as a red sheet */
+    if (camera) {
+      const dx = v.x - camera.position.x;
+      const dy = v.y - camera.position.y;
+      const dz = v.z - camera.position.z;
+      if (dx * dx + dy * dy + dz * dz < 7.2) s.setScalar(0);
+    }
     m.compose(v, q, s);
     mesh.setMatrixAt(i, m);
   }
   mesh.instanceMatrix.needsUpdate = true;
+}
+
+/**
+ * A photographic backdrop with a feathered alpha edge and fog-matched tint.
+ * A hard-edged rectangle sitting in the haze is the clearest tell that a
+ * scene is a set; this dissolves it into the atmosphere.
+ */
+export function softPlate(texture, w, h, { color = 0xffffff, feather = 0.55, blur = 0 } = {}) {
+  const c = document.createElement("canvas");
+  c.width = 640;
+  c.height = Math.round((640 * h) / w);
+  const g = c.getContext("2d");
+  const img = texture.image;
+  if (blur) g.filter = `blur(${blur}px)`;
+  if (img) g.drawImage(img, 0, 0, c.width, c.height);
+  g.filter = "none";
+
+  g.globalCompositeOperation = "destination-in";
+  g.save();
+  g.translate(c.width / 2, c.height / 2);
+  g.scale(1, c.height / c.width);
+  const r = c.width * 0.62;
+  const grad = g.createRadialGradient(0, 0, r * feather, 0, 0, r);
+  grad.addColorStop(0, "rgba(255,255,255,1)");
+  grad.addColorStop(0.7, "rgba(255,255,255,0.92)");
+  grad.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = grad;
+  g.fillRect(-c.width, -c.width, c.width * 2, c.width * 2);
+  g.restore();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.Mesh(
+    new THREE.PlaneGeometry(w, h),
+    new THREE.MeshBasicMaterial({
+      map: tex,
+      color,
+      transparent: true,
+      depthWrite: false,
+      fog: true,
+    })
+  );
 }
 
 export function glowTexture(inner = "rgba(255,240,210,1)", mid = "rgba(255,206,150,0.5)") {
@@ -200,6 +250,144 @@ export function buildDust(count, bounds, size = 0.14, opacity = 0.5, color = 0xf
   const points = new THREE.Points(geo, mat);
   points.frustumCulled = false;
   return points;
+}
+
+/* ------------------------------------------------------- lighting helpers */
+
+/**
+ * A tiny procedural "studio" baked into a PMREM cube. The HDRI skies are the
+ * only environment the scenes had, and a night sky makes gold and brass read
+ * as black. This gives metal and polished stone something to reflect: a warm
+ * key panel, a cool fill, a bright horizon strip and a soft bounce.
+ *
+ * Returns a texture for scene.environment (the sky stays as the background).
+ */
+export function studioEnvironment(renderer, palette = {}) {
+  const {
+    key = 0xffe0b4,
+    fill = 0xc7d6e8,
+    bounce = 0xffcf9e,
+    horizon = 0xffd9b0,
+    sky = 0x8a9aae,
+    keyPower = 7.5,
+    fillPower = 2.4,
+  } = palette;
+
+  const env = new THREE.Scene();
+  const panel = (w, h, color, power, x, y, z, rx = 0, ry = 0) => {
+    const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(color), side: THREE.DoubleSide });
+    mat.color.multiplyScalar(power);
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    mesh.position.set(x, y, z);
+    mesh.rotation.set(rx, ry, 0);
+    env.add(mesh);
+  };
+
+  /* warm key high on one side, cool fill opposite */
+  panel(9, 9, key, keyPower, 8, 9.5, 3, 0, -Math.PI / 3.4);
+  panel(7, 11, fill, fillPower, -9, 6, -2, 0, Math.PI / 3.0);
+  /* bright horizon ring — the long soft highlight that sells polished stone */
+  panel(30, 2.6, horizon, 3.4, 0, 2.2, -11, 0, 0);
+  panel(24, 2.0, horizon, 2.2, 5, 2.0, 11, 0, Math.PI);
+  /* warm floor bounce and a dim ceiling */
+  panel(20, 20, bounce, 1.15, 0, -0.2, 0, -Math.PI / 2, 0);
+  panel(16, 16, sky, 0.5, 0, 13, 0, Math.PI / 2, 0);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
+  const target = pmrem.fromScene(env, 0.035);
+  pmrem.dispose();
+  env.traverse((o) => {
+    if (o.geometry) o.geometry.dispose();
+    if (o.material) o.material.dispose();
+  });
+  return target.texture;
+}
+
+/**
+ * Soft contact shadow decal. Real scenes darken where a wall meets the floor;
+ * without it everything floats. Cheap: one plane, one canvas gradient.
+ */
+export function groundContact(w, d, { opacity = 0.55, softness = 0.55, color = 0x000000 } = {}) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d");
+  const grad = g.createRadialGradient(64, 64, 4, 64, 64, 64);
+  grad.addColorStop(0, "rgba(255,255,255,1)");
+  grad.addColorStop(softness, "rgba(255,255,255,0.55)");
+  grad.addColorStop(0.82, "rgba(255,255,255,0.12)");
+  grad.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(c);
+  const mat = new THREE.MeshBasicMaterial({
+    map: tex,
+    color,
+    transparent: true,
+    opacity,
+    depthWrite: false,
+    fog: true,
+  });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat);
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.renderOrder = 1;
+  return mesh;
+}
+
+/** Vertical light shaft: additive gradient quad, drawn after the set. */
+export function lightShaft(w, h, { color = 0xffd9a0, opacity = 0.1 } = {}) {
+  const c = document.createElement("canvas");
+  c.width = 32;
+  c.height = 256;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, "rgba(255,255,255,0.95)");
+  grad.addColorStop(0.45, "rgba(255,255,255,0.42)");
+  grad.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 32, 256);
+  /* taper the sides so the shaft has no hard vertical edges */
+  g.globalCompositeOperation = "destination-in";
+  const side = g.createLinearGradient(0, 0, 32, 0);
+  side.addColorStop(0, "rgba(255,255,255,0)");
+  side.addColorStop(0.5, "rgba(255,255,255,1)");
+  side.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = side;
+  g.fillRect(0, 0, 32, 256);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(w, h),
+    new THREE.MeshBasicMaterial({
+      map: tex,
+      color,
+      transparent: true,
+      opacity,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      fog: false,
+      side: THREE.DoubleSide,
+    })
+  );
+  mesh.renderOrder = 2;
+  return mesh;
+}
+
+/** Additive billboard glow — candle flames, lanterns, chips of light. */
+export function glowSprite(size = 1, color = 0xffc07a, opacity = 0.9) {
+  const mat = new THREE.SpriteMaterial({
+    map: glowTexture(),
+    color,
+    transparent: true,
+    opacity,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    fog: false,
+  });
+  const sprite = new THREE.Sprite(mat);
+  sprite.scale.setScalar(size);
+  return sprite;
 }
 
 /* ------------------------------------------------------------------- boot */
@@ -467,7 +655,7 @@ export function boot(cfg) {
 
     applyCamera(elapsed);
 
-    if (petalField) animatePetalField(petalField.mesh, dt, elapsed, petalField.bounds);
+    if (petalField) animatePetalField(petalField.mesh, dt, elapsed, petalField.bounds, camera);
     if (ctx.actors.update) ctx.actors.update(dt, elapsed);
     if (ctx.actors.sky && !reduceMotion) ctx.actors.sky.rotation.y += dt * (cfg.skySpin ?? 0.004);
 
