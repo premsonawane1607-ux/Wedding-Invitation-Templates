@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0a0c0f">
-  <title>Ayesha &amp; Armaan &middot; Reflections at Dusk</title>
-  <meta name="description" content="A cinematic modern wedding invitation for Ayesha and Armaan — reflections at dusk, 20 December 2026.">
+  <meta name="theme-color" content="#08090c">
+  <title>Ayesha &amp; Armaan &middot; Nocturne at Dusk</title>
+  <meta name="description" content="A black-tie modern wedding invitation for Ayesha and Armaan — 20 December 2026 at The Glasshouse, Jaipur.">
   <link rel="icon" href="../assets/images/cinematic-luxury/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/experience.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/modern-film.css?v=nocturne-5">
 
   <script type="importmap">
     {
@@ -21,154 +21,342 @@
       }
     }
   </script>
+
+  <link rel="preload" as="image" href="../public/assets/images/city_dusk.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="../public/assets/images/glasshouse_nocturne.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="../public/assets/images/bouquet_dark.jpg" fetchpriority="high">
 </head>
-<body data-experience="modern">
+<body>
 
   <canvas id="film-canvas" aria-hidden="true"></canvas>
-  <div id="fallback" aria-hidden="true" style="background:#0a0c0f url('../public/assets/images/city_plate.jpg') center/cover no-repeat"></div>
+  <div id="fallback" aria-hidden="true" style="background:#08090c url('../public/assets/images/city_dusk.jpg') center/cover no-repeat"></div>
 
   <div class="grade grade--vignette" aria-hidden="true"></div>
   <div class="grade grade--grain" aria-hidden="true"></div>
 
+  <!-- ------------------------------------------------------------- loader -->
   <div id="loader" role="status" aria-live="polite">
     <div class="loader-inner">
-      <p class="loader-kicker">Ayesha &amp; Armaan</p>
-      <p class="loader-names">Reflections at Dusk</p>
+      <p class="loader-kicker">The wedding of</p>
+      <p class="loader-names">Ayesha <span>&amp;</span> Armaan</p>
       <div class="loader-bar"><i></i></div>
-      <p class="loader-status">Lighting the terrace</p>
+      <p class="loader-status">Setting the evening</p>
     </div>
   </div>
 
-  <div id="cover">
-    <div class="cover-frame">
-      <div class="cover-crest">A/A</div>
-      <p class="cover-kicker">You are invited &middot; 20.12.26</p>
-      <h1 class="cover-names">
-        Ayesha
-        <em>and</em>
-        Armaan
-      </h1>
-      <div class="cover-rule"><span>THE ROYAL PALACE</span></div>
-      <p class="cover-date">Sunday, 20 December 2026</p>
-      <p class="cover-venue">The Roof Terrace &middot; Jaipur</p>
+  <!-- ------------------------------------------------------- opening card -->
+  <section id="cover" aria-label="The wedding invitation">
+    <div class="cover-bg" aria-hidden="true">
+      <img
+        src="../public/assets/images/city_dusk.jpg"
+        alt=""
+        fetchpriority="high"
+      >
+    </div>
+    <div class="cover-wash" aria-hidden="true"></div>
+    <div class="cover-grid" aria-hidden="true"></div>
+
+    <header class="cover-top">
+      <a href="../index.html">&larr; The collection</a>
+      <span class="cover-top-mid">03 &middot; Modern Elegance</span>
+      <span>Jaipur &middot; 20.12.26</span>
+    </header>
+
+    <p class="cover-side" aria-hidden="true">Modern Elegance &middot; MMXXVI</p>
+
+    <div class="cover-layout">
+      <div class="cover-intro">
+        <p class="cover-kicker">A black-tie evening</p>
+        <h1 class="cover-title">
+          <span>Ayesha</span>
+          <em>and</em>
+          <span>Armaan</span>
+        </h1>
+        <p class="cover-sub">Nocturne at dusk</p>
+        <p class="cover-date">Sunday, 20 December 2026 &middot; Jaipur</p>
+      </div>
+
+      <div class="card-stage">
+        <article class="invitation-card" id="invitationCard">
+          <div class="invitation-card__float">
+            <div class="invitation-card__face">
+
+              <div class="card-photo">
+                <img
+                  src="../public/assets/images/bouquet_dark.jpg"
+                  alt="A deep red rose bouquet against a dark background"
+                  fetchpriority="high"
+                >
+              </div>
+
+              <div class="card-frame" aria-hidden="true"></div>
+
+              <div class="card-content">
+                <p class="card-eyebrow">A black-tie wedding</p>
+                <span class="card-monogram" aria-hidden="true">A/A</span>
+                <h2 class="card-names">
+                  <span>Ayesha</span>
+                  <em>and</em>
+                  <span>Armaan</span>
+                </h2>
+                <span class="card-rule" aria-hidden="true"></span>
+                <p class="card-date">20 &middot; 12 &middot; 2026</p>
+              </div>
+
+              <div class="card-seal" aria-hidden="true"><span>A/A</span></div>
+              <div class="card-sheen" aria-hidden="true"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
       <button class="enter-btn" id="enterBtn" type="button">
-        Enter
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
+        Enter the evening
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/>
+        </svg>
       </button>
-      <p class="cover-note">Scroll to unfold &middot; best full screen</p>
-    </div>
-  </div>
 
+      <p class="cover-note">Scroll to unfold &middot; best in full screen</p>
+    </div>
+
+    <p class="cover-footer">The Glasshouse &middot; The Roof Terrace &middot; Jaipur</p>
+  </section>
+
+  <!-- ---------------------------------------------------------- film chrome -->
   <header class="film-top">
-    <a class="back-link" href="../index.html">&larr; Index</a>
-    <span class="film-mark">20 / 12 / 26</span>
-    <button class="skip-btn" id="skipBtn" type="button">Skip</button>
+    <a class="back-link" href="../index.html">&larr; The collection</a>
+    <span class="film-mark">NOCTURNE &middot; 20.12.26</span>
+    <button class="skip-btn" id="skipBtn" type="button">Skip film</button>
   </header>
 
+  <div class="film-fx" aria-hidden="true">
+    <span class="fx-sweep"></span>
+    <span class="fx-flash"></span>
+  </div>
+
+  <div class="chapter-hud" aria-hidden="true">
+    <span class="chapter-index">01</span>
+    <span class="chapter-rule"><i></i></span>
+    <span class="chapter-name">The city</span>
+  </div>
+
   <div class="caption" data-caption="0">
-    <span class="line">Dusk &middot; above the city</span>
-    <p class="words">The water holds the last of the light.</p>
+    <span class="caption-index">01</span>
+    <div>
+      <span class="line">The city, after light</span>
+      <p class="words">The evening begins above the rooftops.</p>
+    </div>
   </div>
 
   <div class="caption" data-caption="1">
-    <span class="line">The terrace</span>
-    <p class="words">Two stones, and a way between them.</p>
+    <span class="caption-index">02</span>
+    <div>
+      <span class="line">The glasshouse</span>
+      <p class="words">A wall of glass, lit from within.</p>
+    </div>
   </div>
 
   <div class="caption" data-caption="2">
-    <span class="line">Reflections</span>
-    <p class="words">Ayesha &amp; Armaan</p>
+    <span class="caption-index">03</span>
+    <div>
+      <span class="line">Midnight roses</span>
+      <p class="words">Deep red, almost black, gathered by hand.</p>
+    </div>
   </div>
 
   <div class="caption" data-caption="3">
-    <span class="line">20 December 2026</span>
-    <p class="words">One evening, one horizon.</p>
+    <span class="caption-index">04</span>
+    <div>
+      <span class="line">After dark</span>
+      <p class="words">The city keeps its lights on for us.</p>
+    </div>
+  </div>
+
+  <div class="caption" data-caption="4">
+    <span class="caption-index">05</span>
+    <div>
+      <span class="line">The last light</span>
+      <p class="words">The skyline turns to gold, then to ink.</p>
+    </div>
+  </div>
+
+  <div class="caption" data-caption="5">
+    <span class="caption-index">06</span>
+    <div>
+      <span class="line">20 December 2026</span>
+      <p class="words">Ayesha &amp; Armaan request the pleasure of your company.</p>
+    </div>
   </div>
 
   <div class="names-reveal" aria-live="polite">
-    <div>
-      <h2>Ayesha<span>and</span>Armaan</h2>
-      <p class="date">20 &middot; 12 &middot; 2026 &nbsp;&mdash;&nbsp; The Roof Terrace</p>
+    <div class="names-inner">
+      <p class="names-kicker">The wedding of</p>
+      <h2>
+        <span>Ayesha</span>
+        <em>and</em>
+        <span>Armaan</span>
+      </h2>
+      <p class="date">20 &middot; 12 &middot; 2026 &nbsp;&mdash;&nbsp; The Glasshouse, Jaipur</p>
     </div>
   </div>
 
   <div class="endcard" id="endcard">
     <div>
-      <p>After the light goes</p>
-      <h2>Reflections at dusk</h2>
-      <p class="sub">Welcome drinks, ceremony, dinner, brunch</p>
+      <p class="end-kicker">The evening continues</p>
+      <h2>A night to remember</h2>
+      <p class="sub">Welcome drinks, vows, dinner and dancing</p>
+      <p class="mono">Ayesha &amp; Armaan</p>
       <button class="enter-btn" id="toDetails" type="button">
-        View the weekend
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10 4v11M5.5 11l4.5 4.5 4.5-4.5"/></svg>
+        View the celebration
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M10 4v11M5.5 11l4.5 4.5 4.5-4.5"/>
+        </svg>
       </button>
     </div>
   </div>
 
+  <!-- ------------------------------------------------------------- details -->
   <main id="details">
     <div class="details-inner">
-      <p class="eyebrow">The Weekend</p>
-      <h2 class="section-title">Four moments, <em>one skyline</em></h2>
-      <p class="lead">
-        A rooftop above the old city, a black pool that holds the evening, and the people
-        we love. Come for the ceremony and stay for the last drink.
-      </p>
 
-      <div class="ornament"><span>18 — 21 DECEMBER 2026</span></div>
+      <header class="details-hero">
+        <div class="hero-meta">
+          <span>03 &middot; Modern Elegance</span>
+          <span>20 December 2026</span>
+          <span>Jaipur</span>
+        </div>
+        <p class="eyebrow">A black-tie celebration</p>
+        <p class="details-couple">Ayesha &amp; Armaan</p>
+        <h2 class="section-title">Nocturne <em>at dusk</em></h2>
+        <p class="lead">
+          A rooftop above the old city, a glasshouse lit for dinner, and the people
+          we love. Come for the vows and stay for the last drink.
+        </p>
+        <p class="details-date">Sunday, 20 December 2026 &middot; Jaipur</p>
+      </header>
 
-      <section class="events" aria-label="Wedding events">
-        <article class="event">
-          <div class="event-day">18</div>
-          <span class="event-month">Friday &middot; December</span>
-          <h3>Welcome Drinks</h3>
-          <p>7:00 PM &middot; The Palace Lounge<br>An evening to meet and mingle.</p>
-        </article>
-        <article class="event">
-          <div class="event-day">20</div>
-          <span class="event-month">Sunday &middot; December</span>
-          <h3>The Ceremony</h3>
-          <p>5:30 PM &middot; The Roof Terrace<br>Seated by 5:15 PM.</p>
-        </article>
-        <article class="event">
-          <div class="event-day">20</div>
-          <span class="event-month">Sunday &middot; December</span>
-          <h3>Dinner &amp; Dancing</h3>
-          <p>8:00 PM &middot; The Glass Room<br>Black tie.</p>
-        </article>
-        <article class="event">
-          <div class="event-day">21</div>
-          <span class="event-month">Monday &middot; December</span>
-          <h3>Farewell Brunch</h3>
-          <p>11:00 AM &middot; The Courtyard<br>Come as you are.</p>
-        </article>
+      <figure class="details-banner reveal">
+        <img
+          src="../public/assets/images/glasshouse_nocturne.jpg"
+          alt="A modern glass pavilion lit at night behind palm trees"
+          loading="lazy"
+        >
+        <figcaption>
+          <span>The glasshouse</span>
+          <span>The Glasshouse &middot; Jaipur</span>
+        </figcaption>
+      </figure>
+
+      <section aria-label="Wedding events">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The weekend</p>
+            <h2 class="section-title">Four moments, <em>one skyline</em></h2>
+          </div>
+          <p class="section-note">One city, one evening, and everyone we love.</p>
+        </div>
+
+        <div class="events">
+          <article class="event">
+            <div class="event-day">18</div>
+            <span class="event-month">Friday &middot; December</span>
+            <h3>Welcome Drinks</h3>
+            <p>7:00 PM &middot; The Rooftop Lounge<br>Cocktails above the old city.</p>
+          </article>
+          <article class="event">
+            <div class="event-day">20</div>
+            <span class="event-month">Sunday &middot; December</span>
+            <h3>The Ceremony</h3>
+            <p>5:30 PM &middot; The Roof Terrace<br>Seated by 5:15 PM.</p>
+          </article>
+          <article class="event">
+            <div class="event-day">20</div>
+            <span class="event-month">Sunday &middot; December</span>
+            <h3>Dinner &amp; Dancing</h3>
+            <p>8:00 PM &middot; The Glasshouse<br>Black tie.</p>
+          </article>
+          <article class="event">
+            <div class="event-day">21</div>
+            <span class="event-month">Monday &middot; December</span>
+            <h3>Farewell Brunch</h3>
+            <p>11:00 AM &middot; The Courtyard<br>Coffee and goodbyes.</p>
+          </article>
+        </div>
       </section>
 
-      <section class="venue" aria-label="The venue">
+      <section class="gallery reveal" aria-label="Moments from the evening">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">After dark</p>
+            <h2 class="section-title">A few frames from <em>the evening</em></h2>
+          </div>
+          <p class="section-note">Real places, real light, and the details we chose.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <img
+              src="../public/assets/images/glasshouse_nocturne.jpg"
+              alt="A modern glass pavilion glowing at night behind palm trees"
+              loading="lazy"
+            >
+            <figcaption><span>01</span> The glasshouse</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img
+              src="../public/assets/images/bouquet_dark.jpg"
+              alt="A dark red rose bouquet wrapped in twine"
+              loading="lazy"
+            >
+            <figcaption><span>02</span> Midnight roses</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img
+              src="../public/assets/images/city_dusk.jpg"
+              alt="The city skyline at dusk seen from above"
+              loading="lazy"
+            >
+            <figcaption><span>03</span> The skyline</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="venue reveal" aria-label="The venue">
         <div class="venue-media">
-          <img src="../public/assets/images/city_plate.jpg"
-               alt="The city skyline at dusk below the rooftop terrace" loading="lazy">
+          <img
+            src="../public/assets/images/city_dusk.jpg"
+            alt="The city skyline at dusk below the rooftop terrace"
+            loading="lazy"
+          >
         </div>
         <div class="venue-copy">
-          <p class="eyebrow">The Venue</p>
-          <h3>The Roof Terrace</h3>
+          <p class="eyebrow">The venue</p>
+          <h3>The Glasshouse</h3>
           <p>
-            Twenty metres above the city, behind a wall of dark stone and glass.
-            Candles on the water, the skyline on three sides, and the ceremony at
-            the moment the light turns.
+            Twenty metres above the city, behind a wall of dark glass. Candlelight
+            on the terrace, the skyline on three sides, and dinner beneath the
+            chandeliers.
           </p>
-          <p class="meta">The Royal Palace &middot; Jaipur</p>
+          <p class="meta">The Glasshouse &middot; Jaipur</p>
           <p class="meta">Valet parking &middot; Lift access from the east court</p>
         </div>
       </section>
 
-      <section class="rsvp" aria-label="RSVP">
-        <p class="eyebrow">Kindly reply by 1 November 2026</p>
+      <section class="rsvp reveal" aria-label="RSVP">
+        <p class="eyebrow">Kindly reply by <span class="no-break">1 November 2026</span></p>
         <h3>Are you with us?</h3>
         <p>
-          Numbers matter more than ever on a rooftop. Tell us you are coming and
-          whether you are bringing someone.
+          Numbers matter on a rooftop. Tell us you are coming, and whether you are
+          bringing someone. We will send the directions and a place to stay.
         </p>
         <div class="rsvp-actions">
-          <a class="btn btn--solid" href="mailto:rsvp@ayeshaandarmaan.com?subject=RSVP%20%E2%80%94%20Ayesha%20%26%20Armaan">RSVP by email</a>
+          <a
+            class="btn btn--solid"
+            href="mailto:rsvp@ayeshaandarmaan.com?subject=RSVP%20%E2%80%94%20Ayesha%20%26%20Armaan"
+          >
+            RSVP by email
+          </a>
           <a class="btn" href="tel:+919829011420">+91 98290 11420</a>
         </div>
       </section>
@@ -178,10 +366,19 @@
         <p>20 December 2026 &middot; Jaipur</p>
         <p><button class="skip-btn" id="replayBtn" type="button">Replay the film</button></p>
       </footer>
+
     </div>
   </main>
 
+  <noscript>
+    <style>
+      #loader, #cover, #film-canvas, .grade, .film-top, .caption,
+      .names-reveal, .endcard, .chapter-hud, .film-fx { display: none !important; }
+      #details { margin-top: 0; }
+    </style>
+  </noscript>
+
   <script src="../js/vendor/gsap/gsap.min.js"></script>
-  <script type="module" src="../js/film-modern.js"></script>
+  <script type="module" src="../js/film-modern.js?v=nocturne-5"></script>
 </body>
 </html>

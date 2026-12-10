@@ -2,6 +2,7 @@
  * OpeningSequence — Cinematic opening choreography for luxury wedding invitation
  * Product shot → Hero angle → Cover macro → Foil detail → Emboss detail → Edge gild → Spread reveal
  * Each shot is a professional camera move with focus pulls, lens changes, and lighting cues
+ * Enhanced for photographic plates system with real photographic assets
  */
 
 import * as THREE from 'three';
@@ -18,6 +19,7 @@ export class OpeningSequence {
       focusPull: config.focusPull,
       lighting: config.lighting,
       environmentProbe: config.environmentProbe,
+      photographicPlates: config.photographicPlates,
       
       // Timing
       shotDurations: config.shotDurations || {},
@@ -55,11 +57,12 @@ export class OpeningSequence {
         id: 'establishing',
         name: 'Establishing Shot',
         cameraShot: 'establishing',
-        duration: 3.5,
-        transition: 1.0,
+        duration: 4.0,
+        transition: 1.2,
         focusPull: true,
         lightingCue: 'establishing',
         description: 'Full invitation in frame, closed, centered',
+        plates: ['palaceExterior'],
         onStart: () => this._onShotStart('establishing'),
         onComplete: () => this._onShotComplete('establishing')
       },
@@ -69,11 +72,12 @@ export class OpeningSequence {
         id: 'hero',
         name: 'Hero Angle',
         cameraShot: 'hero',
-        duration: 3.0,
+        duration: 3.5,
         transition: 1.5,
         focusPull: true,
         lightingCue: 'hero',
         description: 'Classic 45° beauty shot, foil catches key light',
+        plates: ['palaceGate', 'palaceArchitecture'],
         onStart: () => this._onShotStart('hero'),
         onComplete: () => this._onShotComplete('hero')
       },
@@ -83,11 +87,12 @@ export class OpeningSequence {
         id: 'coverTexture',
         name: 'Cover Texture',
         cameraShot: 'coverTexture',
-        duration: 2.5,
-        transition: 1.2,
+        duration: 3.0,
+        transition: 1.5,
         focusPull: true,
         lightingCue: 'macro',
         description: 'Paper linen weave, subtle foil shimmer',
+        plates: ['palaceArchitecture', 'palaceArchitectureDetail'],
         onStart: () => this._onShotStart('coverTexture'),
         onComplete: () => this._onShotComplete('coverTexture')
       },
@@ -97,11 +102,12 @@ export class OpeningSequence {
         id: 'foilDetail',
         name: 'Foil Detail',
         cameraShot: 'foilDetail',
-        duration: 3.0,
-        transition: 1.5,
+        duration: 3.5,
+        transition: 1.8,
         focusPull: true,
         lightingCue: 'foilMacro',
         description: 'Gold foil crystalline structure, micro-facets',
+        plates: ['palaceArchitectureDetail', 'goldFoil'],
         onStart: () => this._onShotStart('foilDetail'),
         onComplete: () => this._onShotComplete('foilDetail')
       },
@@ -111,11 +117,12 @@ export class OpeningSequence {
         id: 'embossDetail',
         name: 'Emboss Detail',
         cameraShot: 'embossDetail',
-        duration: 2.5,
-        transition: 1.2,
+        duration: 3.0,
+        transition: 1.5,
         focusPull: true,
         lightingCue: 'embossMacro',
         description: 'Embossed tool marks under raking accent light',
+        plates: ['palaceArchitectureDetail', 'embossDetail'],
         onStart: () => this._onShotStart('embossDetail'),
         onComplete: () => this._onShotComplete('embossDetail')
       },
@@ -125,11 +132,12 @@ export class OpeningSequence {
         id: 'edgeGild',
         name: 'Edge Gilding',
         cameraShot: 'edgeGild',
-        duration: 2.0,
-        transition: 1.0,
+        duration: 2.5,
+        transition: 1.2,
         focusPull: true,
         lightingCue: 'edgeMacro',
         description: 'Burnished gold edge facets, three exposed sides',
+        plates: ['edgeGild', 'goldFoil'],
         onStart: () => this._onShotStart('edgeGild'),
         onComplete: () => this._onShotComplete('edgeGild')
       },
@@ -139,40 +147,88 @@ export class OpeningSequence {
         id: 'opening',
         name: 'Opening',
         cameraShot: 'hero', // Return to hero angle
-        duration: 3.5,
-        transition: 0.8,
+        duration: 4.0,
+        transition: 1.0,
         focusPull: true,
         lightingCue: 'opening',
         description: 'Covers rotate on hinges, pages fan naturally',
+        plates: ['palaceGate', 'palaceGateClose', 'courtyardWide'],
         onStart: () => this._onOpeningStart(),
         onUpdate: (progress) => this._onOpeningUpdate(progress),
         onComplete: () => this._onOpeningComplete()
       },
       
-      // SHOT 8: Spread Reveal - Inner pages
+      // SHOT 8: Courtyard Reveal
+      {
+        id: 'courtyardReveal',
+        name: 'Courtyard Reveal',
+        cameraShot: 'hero',
+        duration: 3.0,
+        transition: 1.5,
+        focusPull: true,
+        lightingCue: 'courtyard',
+        description: 'Courtyard gardens and mandap view revealed',
+        plates: ['courtyardMandap', 'palaceGarden', 'courtyardWide'],
+        onStart: () => this._onShotStart('courtyardReveal'),
+        onComplete: () => this._onShotComplete('courtyardReveal')
+      },
+      
+      // SHOT 8b: Floral Details
+      {
+        id: 'floralDetails',
+        name: 'Floral Details',
+        cameraShot: 'coverTexture',
+        duration: 3.0,
+        transition: 1.5,
+        focusPull: true,
+        lightingCue: 'floral',
+        description: 'Floral arrangements and rose details',
+        plates: ['floralWide', 'floralPortrait', 'roseCloseup', 'rosePetalsScattered'],
+        onStart: () => this._onShotStart('floralDetails'),
+        onComplete: () => this._onShotComplete('floralDetails')
+      },
+      
+      // SHOT 8c: Mandap Reveal
+      {
+        id: 'mandapReveal',
+        name: 'Mandap Reveal',
+        cameraShot: 'hero',
+        duration: 3.0,
+        transition: 1.5,
+        focusPull: true,
+        lightingCue: 'mandap',
+        description: 'Wedding mandap with floral decoration',
+        plates: ['weddingMandap', 'mandapDetail'],
+        onStart: () => this._onShotStart('mandapReveal'),
+        onComplete: () => this._onShotComplete('mandapReveal')
+      },
+      
+      // SHOT 9: Spread Reveal - Inner pages
       {
         id: 'spreadReveal',
         name: 'Spread Reveal',
         cameraShot: 'spreadReveal',
-        duration: 3.0,
-        transition: 1.5,
+        duration: 3.5,
+        transition: 1.8,
         focusPull: true,
         lightingCue: 'spread',
         description: 'Opened invitation, inner pages, content visible',
+        plates: ['spreadReveal', 'finalInvitation'],
         onStart: () => this._onShotStart('spreadReveal'),
         onComplete: () => this._onShotComplete('spreadReveal')
       },
       
-      // SHOT 9: Final Hold - Elegant drift
+      // SHOT 10: Final Hold - Elegant drift
       {
         id: 'finalHold',
         name: 'Final Hold',
         cameraShot: 'finalHold',
         duration: 999, // Infinite hold
-        transition: 2.0,
+        transition: 2.5,
         focusPull: false,
         lightingCue: 'final',
         description: 'Subtle organic drift, breathing depth of field',
+        plates: ['finalInvitation', 'envelope', 'waxSeal'],
         onStart: () => this._onShotStart('finalHold'),
         onComplete: () => this._onSequenceComplete()
       }
@@ -249,8 +305,35 @@ export class OpeningSequence {
       this._applyLightingCue(shot.lightingCue, instant);
     }
     
+    // Handle photographic plates visibility
+    this._showPlates(shot.plates);
+    
     // Shot-specific callbacks
     if (shot.onStart) shot.onStart();
+  }
+  
+  _showPlates(plateIds) {
+    if (!this.config.photographicPlates || !plateIds) return;
+    
+    // Hide all plates first
+    Object.values(this.config.photographicPlates).forEach(plate => {
+      if (plate && plate.material) {
+        gsap.to(plate.material, { opacity: 0, duration: 0.8, ease: 'power2.out' });
+      }
+    });
+    
+    // Show requested plates with staggered entrance
+    plateIds.forEach((plateId, index) => {
+      const plate = this.config.photographicPlates[plateId];
+      if (plate && plate.material) {
+        gsap.to(plate.material, { 
+          opacity: 1, 
+          duration: 1.2, 
+          delay: index * 0.15,
+          ease: 'power2.out' 
+        });
+      }
+    });
   }
   
   _transitionToShot(shot) {
@@ -305,20 +388,33 @@ export class OpeningSequence {
           angle: Math.PI / 10
         });
       },
-      opening: () => {
-        // Warm, welcoming light as book opens
+      floral: () => {
+        this.config.lighting.setAccentLight(0, true, { intensity: 22, color: 0xfff5e6 });
+        this.config.lighting.setAccentLight(1, true, { intensity: 10, color: 0xffd4a0 });
+      },
+      courtyard: () => {
         this.config.lighting.setAccentLight(0, true, { intensity: 20 });
-        this.config.lighting.setAccentLight(1, true, { intensity: 15 });
+        this.config.lighting.setAccentLight(1, true, { intensity: 12 });
+      },
+      mandap: () => {
+        this.config.lighting.setAccentLight(0, true, { intensity: 24, color: 0xfff0dc });
+        this.config.lighting.setAccentLight(1, true, { intensity: 14, color: 0xffd9a0 });
+      },
+      floral: () => {
+        this.config.lighting.setAccentLight(0, true, { intensity: 22, color: 0xfff5e6 });
+        this.config.lighting.setAccentLight(1, true, { intensity: 12, color: 0xffe8c0 });
       },
       spread: () => {
-        // Even lighting across both pages
         this.config.lighting.setAccentLight(0, true, { intensity: 18, position: new THREE.Vector3(0.2, 0.3, 0.4) });
         this.config.lighting.setAccentLight(1, true, { intensity: 18, position: new THREE.Vector3(-0.2, 0.3, 0.4) });
       },
+      opening: () => {
+        this.config.lighting.setAccentLight(0, true, { intensity: 20 });
+        this.config.lighting.setAccentLight(1, true, { intensity: 15 });
+      },
       final: () => {
-        // Soft, subtle
-        this.config.lighting.setAccentLight(0, true, { intensity: 12 });
-        this.config.lighting.setAccentLight(1, true, { intensity: 8 });
+        this.config.lighting.setAccentLight(0, true, { intensity: 10 });
+        this.config.lighting.setAccentLight(1, true, { intensity: 6 });
         if (this.config.lighting.volumetricLights.length) {
           this.config.lighting.setVolumetricLights(false);
         }

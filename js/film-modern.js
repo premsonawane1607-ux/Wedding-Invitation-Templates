@@ -1,361 +1,400 @@
 /* =========================================================================
-   Modern Elegance — "Reflections at Dusk"
-   A dark stone terrace, a black reflecting pool, floating candles and two
-   monoliths that slide apart. No flowers, no gold arches: geometry, water
-   and light. Cool, architectural, editorial.
+   Ayesha & Armaan — Modern Elegance / "Nocturne at Dusk"
+   A black-tie city wedding told through three real photographs: the skyline
+   at dusk, a candlelit glasshouse, and a bouquet of midnight roses. The film
+   is deliberately editorial: hard light, smoked glass, fine gold rules and
+   long, quiet camera moves.
+
+   The shared film-core engine supplies loading, the scroll scrub, camera
+   rig, dust, captions and details reveals.
    ========================================================================= */
 
-import { Reflector } from "three/addons/objects/Reflector.js";
 import {
-  boot, THREE, LOW, rand, buildDust, makePetalGeometry,
-  studioEnvironment, groundContact, glowSprite, softPlate,
-} from "./film-core.js";
+  boot, THREE, LOW, buildDust, softPlate, glowSprite,
+} from "./film-core.js?v=photographic-film-3";
+
+const FOV = 40;
+const MAX_DISTANCE = 36;
+const MARGIN = 1.14;
+
+/* Three source photographs are shared across five chapters. The city appears
+   in three different crops, so the film has a full arc without repeating the
+   same composition. */
+const SCENES = [
+  {
+    key: "city",
+    texture: "city",
+    file: "city_dusk.jpg",
+    tint: 0xd9cde9,
+    pan: { x: -1.15, y: -0.32 },
+  },
+  {
+    key: "hall",
+    texture: "hall",
+    file: "glasshouse_nocturne.jpg",
+    tint: 0x98a2b4,
+    pan: { x: 0.75, y: -0.18 },
+  },
+  {
+    key: "roses",
+    texture: "roses",
+    file: "bouquet_dark.jpg",
+    tint: 0xddc7ce,
+    pan: { x: -0.48, y: 0.46 },
+  },
+  {
+    key: "afterdark",
+    texture: "city",
+    tint: 0x9f8cb3,
+    pan: { x: 3.8, y: 2.6 },
+  },
+  {
+    key: "skyline",
+    texture: "city",
+    tint: 0xcbbcdd,
+    pan: { x: 0.92, y: 0.38 },
+  },
+];
+
+const CHAPTERS = ["The city", "The glasshouse", "Midnight roses", "After dark", "The skyline"];
+
+function coverSize(texture, distance, aspect, fov) {
+  const viewH = 2 * distance * Math.tan((fov * Math.PI) / 360);
+  const viewW = viewH * aspect;
+  const image = texture.image || {};
+  const imageAspect = (image.width || 1600) / (image.height || 1067);
+
+  if (imageAspect > aspect) return { w: viewH * imageAspect, h: viewH };
+  return { w: viewW, h: viewW / imageAspect };
+}
+
+/* ------------------------------------------------------------- chrome state */
+
+const chapterIndex = document.querySelector(".chapter-index");
+const chapterName = document.querySelector(".chapter-name");
+const chapterFill = document.querySelector(".chapter-rule i");
+
+function setChapter(index) {
+  const safe = Math.max(0, Math.min(CHAPTERS.length - 1, index));
+  if (chapterIndex) chapterIndex.textContent = String(safe + 1).padStart(2, "0");
+  if (chapterName) chapterName.textContent = CHAPTERS[safe];
+  if (chapterFill) chapterFill.style.transform = `scaleX(${(safe + 1) / CHAPTERS.length})`;
+}
 
 boot({
   hdri: "dusk_sky_1k.hdr",
-  skyTint: 0xb9b0c8,
-  exposure: 0.8,
-  fog: { color: 0x0a0d14, density: 0.0068 },
-  bloom: { strength: 0.22, radius: 0.5, threshold: 1.0 },
-  shadows: !LOW,
-  sway: 0.07,
-  readyText: "The terrace is ready",
-  skyRotation: 1.4,
-  rig: { px: 0, py: 1.35, pz: 22, tx: 0, ty: 3.4, tz: -18, fov: 45 },
+  skyTint: 0xa9a0b8,
+  exposure: 0.86,
+  fog: { color: 0x08090c, density: 0.0024 },
+  bloom: { strength: 0.14, radius: 0.7, threshold: 1.05 },
+  shadows: false,
+  sway: 0.045,
+  skySpin: 0,
+  readyText: "The evening is set",
 
-  textures: [
-    { key: "stone", file: "dark_stone_diff.jpg", repeat: 6 },
-    { key: "stoneNor", file: "dark_stone_nor.jpg", srgb: false, repeat: 6 },
-    { key: "stoneRough", file: "dark_stone_rough.jpg", srgb: false, repeat: 6 },
-    { key: "marble", file: "marble_diff.jpg", repeat: 10 },
-    { key: "marbleRough", file: "marble_rough.jpg", srgb: false, repeat: 10 },
-    { key: "waterNor", file: "water_nor.jpg", srgb: false, repeat: 6 },
-    { key: "petalIvory", file: "petal_ivory.png" },
+  rig: {
+    px: 0,
+    py: 0.16,
+    pz: MAX_DISTANCE,
+    tx: 0,
+    ty: 0,
+    tz: 0,
+    fov: FOV,
+  },
+
+  textures: [],
+
+  plates: [
+    { key: "city", file: "city_dusk.jpg" },
+    { key: "hall", file: "glasshouse_nocturne.jpg" },
+    { key: "roses", file: "bouquet_dark.jpg" },
   ],
-  plates: [{ key: "city", file: "city_plate.jpg" }],
 
   build(ctx) {
-    const { scene, TX, renderer } = ctx;
+    const { scene, TX, camera, api } = ctx;
 
-    /* studio reflections: champagne key, cool dusk fill — without this the
-       brass was only ever lit by a darkening sky and read as flat brown */
-    scene.environment = studioEnvironment(renderer, {
-      key: 0xffdcb0,
-      fill: 0x9fb8dd,
-      bounce: 0x2a2f38,
-      horizon: 0xffc98e,
-      sky: 0x2b3546,
-      keyPower: 2.4,
-      fillPower: 1.2,
-    });
+    /* The photographs are the set; the sky is only there for the loader. */
+    scene.background = new THREE.Color(0x08090c);
+    if (ctx.actors.sky) ctx.actors.sky.visible = false;
 
-    scene.add(new THREE.HemisphereLight(0x9fb0c8, 0x090b10, 0.5));
-    const moon = new THREE.DirectionalLight(0xb9c8e6, 0.9);
-    moon.position.set(-18, 26, 16);
-    moon.castShadow = !LOW;
-    if (!LOW) {
-      moon.shadow.mapSize.set(2048, 2048);
-      moon.shadow.camera.left = -24;
-      moon.shadow.camera.right = 24;
-      moon.shadow.camera.top = 26;
-      moon.shadow.camera.bottom = -8;
-      moon.shadow.camera.far = 120;
-      moon.shadow.bias = -0.0005;
-      moon.shadow.radius = 2.2;
-    }
-    scene.add(moon);
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    const plates = [];
 
-    /* warm champagne rim from the pool side keeps the monoliths from
-       merging into the night */
-    const rim = new THREE.DirectionalLight(0xffcf9e, 0.55);
-    rim.position.set(10, 8, -30);
-    scene.add(rim);
+    SCENES.forEach((def, index) => {
+      const texture = TX[def.texture];
+      if (!texture) return;
 
-    /* stone terrace */
-    const stoneMat = new THREE.MeshStandardMaterial({
-      map: TX.stone || null,
-      normalMap: TX.stoneNor || null,
-      roughnessMap: TX.stoneRough || null,
-      normalScale: new THREE.Vector2(0.7, 0.7),
-      color: TX.stone ? 0xffffff : 0x3a3d42,
-      roughness: 0.58,
-      metalness: 0.16,
-      envMapIntensity: 0.7,
-    });
-    const terrace = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), stoneMat);
-    terrace.rotation.x = -Math.PI / 2;
-    terrace.receiveShadow = true;
-    scene.add(terrace);
-
-    /* the reflecting pool */
-    const poolGeo = new THREE.PlaneGeometry(30, 52);
-    let pool;
-    if (!LOW) {
-      pool = new Reflector(poolGeo, {
-        clipBias: 0.003,
-        textureWidth: 1024,
-        textureHeight: 1024,
-        color: 0x22282f,
+      const size = coverSize(texture, MAX_DISTANCE, aspect, FOV);
+      const material = new THREE.MeshBasicMaterial({
+        map: texture,
+        color: def.tint,
+        transparent: true,
+        opacity: index === 0 ? 1 : 0,
+        depthWrite: false,
+        depthTest: false,
+        fog: false,
+        toneMapped: false,
       });
-    } else {
-      pool = new THREE.Mesh(poolGeo, new THREE.MeshStandardMaterial({
-        color: 0x11151c, metalness: 0.9, roughness: 0.08, envMapIntensity: 1.6,
-      }));
-    }
-    pool.rotation.x = -Math.PI / 2;
-    pool.position.set(0, 0.04, -10);
-    scene.add(pool);
 
-    /* a thin shimmer plane over the mirror so the water is never a perfect
-       sheet of glass — this is what makes it read as water rather than chrome */
-    const shimmerMat = new THREE.MeshStandardMaterial({
-      normalMap: TX.waterNor || null,
-      normalScale: new THREE.Vector2(0.55, 0.55),
-      color: 0x0b1017,
-      metalness: 0.95,
-      roughness: 0.06,
-      transparent: true,
-      opacity: TX.waterNor ? 0.16 : 0,
-      envMapIntensity: 0.9,
-      depthWrite: false,
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
+      mesh.position.set(0, 0, -index * 0.02);
+      mesh.scale.set(size.w * MARGIN, size.h * MARGIN, 1);
+      mesh.renderOrder = 20 - index;
+      mesh.frustumCulled = false;
+      scene.add(mesh);
+      plates.push({ mesh, texture, def });
     });
-    const shimmer = new THREE.Mesh(poolGeo, shimmerMat);
-    shimmer.rotation.x = -Math.PI / 2;
-    shimmer.position.set(0, 0.055, -10);
-    scene.add(shimmer);
-    if (TX.waterNor) {
-      TX.waterNor.wrapS = TX.waterNor.wrapT = THREE.RepeatWrapping;
-      TX.waterNor.repeat.set(6, 10);
-    }
 
-    /* dark water body beneath, so edges never show sky */
-    const waterBody = new THREE.Mesh(
-      new THREE.PlaneGeometry(30, 52),
-      new THREE.MeshStandardMaterial({ color: 0x070a0e, roughness: 0.25, metalness: 0.5 })
-    );
-    waterBody.rotation.x = -Math.PI / 2;
-    waterBody.position.set(0, 0.02, -10);
-    scene.add(waterBody);
-
-    /* champagne coping around the pool */
-    const brass = new THREE.MeshStandardMaterial({
-      color: 0xc9b79a, metalness: 1, roughness: 0.36, envMapIntensity: 1.35,
-    });
-    const edge = (w, d, x, z) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, d), brass);
-      m.position.set(x, 0.06, z);
-      scene.add(m);
+    /* Foreground photographic bokeh: a real crop from each photograph, blurred
+       and feathered, so the frame has depth rather than a flat caption band. */
+    const bokeh = [];
+    const addBokeh = (texture, x, y, w, h, rotation, tint, opacity, blur = 18) => {
+      if (!texture) return;
+      const plate = softPlate(texture, w, h, { color: tint, feather: 0.52, blur });
+      plate.position.set(x, y, -3.4);
+      plate.rotation.z = rotation;
+      plate.material.opacity = opacity;
+      plate.material.depthTest = false;
+      plate.renderOrder = 40;
+      camera.add(plate);
+      bokeh.push({
+        plate,
+        baseRotation: rotation,
+        baseOpacity: opacity,
+        phase: Math.random() * Math.PI * 2,
+      });
     };
-    edge(30.5, 0.22, 0, 16.1);
-    edge(30.5, 0.22, 0, -36.1);
-    edge(0.22, 52.4, -15.2, -10);
-    edge(0.22, 52.4, 15.2, -10);
 
-    /* two monoliths that part */
-    const monolithMat = new THREE.MeshStandardMaterial({
-      map: TX.stone || null,
-      normalMap: TX.stoneNor || null,
-      roughnessMap: TX.stoneRough || null,
-      color: TX.stone ? 0x64676c : 0x4a4c51,
-      roughness: 0.5,
-      metalness: 0.22,
-      envMapIntensity: 0.55,
-    });
-    const slabs = [];
-    [-1, 1].forEach((side) => {
-      const slab = new THREE.Mesh(new THREE.BoxGeometry(2.9, 10.4, 1.35), monolithMat);
-      slab.position.set(side * 2.55, 5.2, -18);
-      slab.castShadow = !LOW;
-      slab.receiveShadow = !LOW;
-      scene.add(slab);
-      slabs.push(slab);
+    addBokeh(TX.roses, 2.85, 1.25, 3.9, 5.1, 0.24, 0xd099a0, 0.07, 18);
+    addBokeh(TX.city, 2.2, -1.55, 5.2, 3.1, 0.12, 0xb8a7cc, 0.05, 24);
+    scene.add(camera);
 
-      const inner = new THREE.Mesh(new THREE.BoxGeometry(0.08, 10.2, 1.4), brass);
-      inner.position.set(side * 1.12, 5.2, -18);
-      scene.add(inner);
-
-      const contact = groundContact(6, 4.2, { opacity: 0.7 });
-      contact.position.set(side * 2.55, 0.07, -18);
-      scene.add(contact);
-    });
-    const lintel = new THREE.Mesh(new THREE.BoxGeometry(8.4, 0.34, 1.5), brass);
-    lintel.position.set(0, 10.6, -18);
-    scene.add(lintel);
-
-    /* glass panels along the terrace, brass framed */
-    const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0xdfe8f2,
-      metalness: 0,
-      roughness: 0.05,
-      transparent: true,
-      opacity: 0.12,
-      envMapIntensity: 1.6,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-    });
-    const panelGeo = new THREE.PlaneGeometry(2.6, 5.2);
-    const panelData = [];
-    for (let i = 0; i < 8; i++) {
-      const side = i % 2 ? 1 : -1;
-      const z = 10 - Math.floor(i / 2) * 8;
-      const ry = side * 0.35;
-      const panel = new THREE.Mesh(panelGeo, glassMat);
-      panel.position.set(side * 9.4, 2.6, z);
-      panel.rotation.y = ry;
-      scene.add(panel);
-      panelData.push({ x: side * 9.4, z, ry });
-    }
-
-    /* mullions: one instanced unit box, scaled per bar */
-    const mullionGeo = new THREE.BoxGeometry(1, 1, 1);
-    const mullions = new THREE.InstancedMesh(mullionGeo, brass, panelData.length * 3);
-    const mm = new THREE.Matrix4();
-    const mq = new THREE.Quaternion();
-    const me = new THREE.Euler();
-    const mv = new THREE.Vector3();
-    const ms = new THREE.Vector3();
-    let mi = 0;
-    panelData.forEach((p) => {
-      me.set(0, p.ry, 0);
-      mq.setFromEuler(me);
-      [-1.3, 1.3].forEach((offset) => {
-        mv.set(p.x + Math.cos(p.ry) * offset, 2.6, p.z - Math.sin(p.ry) * offset);
-        ms.set(0.05, 5.2, 0.05);
-        mm.compose(mv, mq, ms);
-        mullions.setMatrixAt(mi++, mm);
-      });
-      mv.set(p.x, 5.2, p.z);
-      ms.set(2.6, 0.05, 0.05);
-      mm.compose(mv, mq, ms);
-      mullions.setMatrixAt(mi++, mm);
-    });
-    mullions.instanceMatrix.needsUpdate = true;
-    scene.add(mullions);
-
-    /* the city, far off in the mist */
-    if (TX.city) {
-      /* feathered top edge: a city cut off by a hard rectangle is the most
-         obvious "backdrop" tell at dusk */
-      const city = softPlate(TX.city, 118, 66, { color: 0x9aa3b5, feather: 0.62 });
-      city.position.set(0, 2, -95);
-      scene.add(city);
-    }
-
-    /* floating candles */
-    const candleMat = new THREE.MeshStandardMaterial({
-      color: 0xf6eddc, roughness: 0.55, metalness: 0.02, envMapIntensity: 1.1,
-    });
-    const flameMat = new THREE.MeshBasicMaterial({ color: 0xffc178, fog: false });
-    const flames = [];
+    /* Warm and cool edge glows keep the photographs from reading as flat
+       rectangles. They are soft enough to sit under the typography. */
     const glows = [];
-    const flicker = [];
-    for (let i = 0; i < 18; i++) {
-      const side = i % 2 ? 1 : -1;
-      const z = 12 - Math.floor(i / 2) * 5.4;
-      const x = side * (3.4 + rand(-0.5, 0.5));
+    const addGlow = (size, color, opacity, x, y, z = -5) => {
+      const sprite = glowSprite(size, color, opacity);
+      sprite.position.set(x, y, z);
+      sprite.material.depthTest = false;
+      sprite.renderOrder = 41;
+      camera.add(sprite);
+      glows.push({ sprite, baseOpacity: opacity, phase: Math.random() * Math.PI * 2 });
+    };
 
-      const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.34, 14), candleMat);
-      jar.position.set(x, 0.17, z);
-      scene.add(jar);
+    addGlow(8.4, 0xffd9b2, 0.075, -4.0, 2.4);
+    addGlow(6.6, 0xaa96ce, 0.06, 4.2, -2.0, -5.5);
 
-      const flame = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.2, 8), flameMat);
-      flame.position.set(x, 0.46, z);
-      scene.add(flame);
-      flames.push(flame);
-
-      const glow = glowSprite(0.62, 0xffb469, 0.75);
-      glow.position.set(x, 0.47, z);
-      scene.add(glow);
-      glows.push(glow);
-
-      flicker.push({ base: rand(0.85, 1.25), speed: rand(4, 9), phase: rand(0, 6.28) });
-    }
-
-    const poolLight = new THREE.PointLight(0xffb877, 7, 26, 2);
-    poolLight.position.set(0, 1.6, -4);
-    scene.add(poolLight);
-    const poolLight2 = new THREE.PointLight(0xffc98e, 8, 26, 2);
-    poolLight2.position.set(0, 1.4, -22);
-    scene.add(poolLight2);
-
-    /* thin light lines along the pool */
-    const lineMat = new THREE.MeshBasicMaterial({ color: 0xffd7a6, fog: false });
-    [-1, 1].forEach((side) => {
-      const line = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.02, 50), lineMat);
-      line.position.set(side * 15, 0.03, -10);
-      scene.add(line);
-    });
-
-    /* a few ivory petals on the water, the only soft thing here */
-    const petalGeo = makePetalGeometry();
-    const petalMat = new THREE.MeshStandardMaterial({
-      map: TX.petalIvory || null,
-      color: 0xfff3e6,
-      roughness: 0.6,
-      side: THREE.DoubleSide,
-      transparent: true,
-      alphaTest: 0.42,
-      envMapIntensity: 0.9,
-    });
-    ctx.api.addPetals(
-      petalGeo, petalMat, LOW ? 60 : 130,
-      { x0: -12, x1: 12, y0: 0.4, y1: 11, z0: -30, z1: 2 },
-      0.05,
-      0.3
+    const dust = buildDust(
+      LOW ? 44 : 110,
+      { x0: -9, x1: 9, y0: -1.5, y1: 8, z0: -4, z1: 8 },
+      0.075,
+      0.32,
+      0xded3ff
     );
+    dust.renderOrder = 30;
+    scene.add(dust);
 
-    scene.add(buildDust(LOW ? 60 : 130, { x0: -14, x1: 14, y0: 0.5, y1: 10, z0: -40, z1: 14 }, 0.1, 0.35, 0xcfe0ff));
+    const resize = () => {
+      const nextAspect = window.innerWidth / Math.max(1, window.innerHeight);
+      plates.forEach(({ mesh, texture }) => {
+        const size = coverSize(texture, MAX_DISTANCE, nextAspect, FOV);
+        mesh.scale.set(size.w * MARGIN, size.h * MARGIN, 1);
+      });
+    };
+    window.addEventListener("resize", resize);
+
+    setChapter(0);
 
     return {
-      slabs,
+      plates,
+      bokeh,
+      glows,
+      dust,
+      update(_dt, t) {
+        bokeh.forEach((item) => {
+          item.plate.rotation.z = item.baseRotation + Math.sin(t * 0.15 + item.phase) * 0.03;
+          item.plate.material.opacity = item.baseOpacity + Math.sin(t * 0.28 + item.phase) * 0.012;
+        });
+        glows.forEach((item) => {
+          item.sprite.material.opacity = item.baseOpacity + Math.sin(t * 0.22 + item.phase) * 0.01;
+        });
+        if (dust) dust.rotation.y = Math.sin(t * 0.03) * 0.04;
+      },
       finalState() {
-        slabs[0].position.x = -6.6;
-        slabs[1].position.x = 6.6;
+        plates.forEach((plate, index) => {
+          plate.mesh.material.opacity = index === 0 ? 1 : 0;
+          plate.mesh.position.set(0, 0, -index * 0.02);
+        });
+        setChapter(0);
       },
       reset() {
-        slabs[0].position.x = -2.55;
-        slabs[1].position.x = 2.55;
-      },
-      update(dt, t) {
-        flames.forEach((f, i) => {
-          const fl = flicker[i];
-          const s = 0.85 + Math.sin(t * fl.speed + fl.phase) * 0.12 + Math.sin(t * fl.speed * 2.3) * 0.05;
-          f.scale.set(1, s, 1);
-          f.position.y = 0.46 + Math.sin(t * 1.6 + fl.phase) * 0.008;
-          glows[i].material.opacity = 0.62 + Math.sin(t * fl.speed * 1.7 + fl.phase) * 0.12;
+        plates.forEach((plate, index) => {
+          plate.mesh.material.opacity = index === 0 ? 1 : 0;
+          plate.mesh.position.set(0, 0, -index * 0.02);
         });
-        if (TX.waterNor) {
-          TX.waterNor.offset.x += dt * 0.012;
-          TX.waterNor.offset.y += dt * 0.02;
-        }
-        poolLight.intensity = 7 + Math.sin(t * 2.1) * 1.2;
-        poolLight2.intensity = 8 + Math.sin(t * 1.7 + 1) * 1.2;
+        setChapter(0);
       },
     };
   },
 
   timeline(ctx, tl) {
     const { rig, api, actors } = ctx;
-    const [left, right] = actors.slabs;
+    const plates = actors.plates || [];
+    const sweep = document.querySelector(".fx-sweep");
+    const flash = document.querySelector(".fx-flash");
 
-    tl.call(() => api.caption(0), null, 0.5);
-    tl.to(rig, { py: 1.55, pz: 15, ty: 3.2, duration: 6.0 }, 0);
-    tl.to(rig, { py: 1.7, pz: 5, ty: 3.6, fov: 43, duration: 4.6 }, 6.0);
+    /* A narrow light band crosses the frame at each chapter change. It is a
+       lighting cue rather than a dissolve, so the photographs keep their
+       detail instead of ghosting into each other. */
+    const lightCue = (at) => {
+      if (sweep) {
+        tl.fromTo(
+          sweep,
+          { xPercent: -210, opacity: 0 },
+          { xPercent: 560, opacity: 0.52, duration: 1.75, ease: "power2.inOut" },
+          at
+        );
+        tl.to(sweep, { opacity: 0, duration: 0.45, ease: "sine.out" }, at + 1.35);
+      }
+      if (flash) {
+        tl.fromTo(
+          flash,
+          { opacity: 0 },
+          { opacity: 0.12, duration: 0.18, ease: "sine.out" },
+          at
+        );
+        tl.to(flash, { opacity: 0, duration: 0.72, ease: "sine.in" }, at + 0.18);
+      }
+    };
 
-    tl.call(() => api.caption(1), null, 8.0);
-    tl.to(left.position, { x: -6.6, duration: 4.2, ease: "power2.inOut" }, 9.4);
-    tl.to(right.position, { x: 6.6, duration: 4.2, ease: "power2.inOut" }, 9.4);
+    const crossfade = (index, at, duration = 1.35) => {
+      if (index > 0 && plates[index - 1]) {
+        tl.to(plates[index - 1].mesh.material, {
+          opacity: 0,
+          duration: duration * 0.42,
+          ease: "sine.in",
+        }, at);
+      }
+      if (plates[index]) {
+        tl.to(plates[index].mesh.material, {
+          opacity: 1,
+          duration: duration * 0.88,
+          ease: "sine.out",
+        }, at + duration * 0.42);
+      }
+    };
 
-    tl.call(() => api.caption(2), null, 12.2);
-    tl.to(rig, { py: 2.05, pz: -6, ty: 3.4, duration: 5.8 }, 12.6);
+    const pan = (index, at, duration) => {
+      const plate = plates[index];
+      if (!plate) return;
+      tl.to(plate.mesh.position, {
+        x: plate.def.pan.x,
+        y: plate.def.pan.y,
+        duration,
+        ease: "sine.inOut",
+      }, at);
+    };
 
-    /* through the gap and out over the city */
-    tl.to(rig, { px: 0.4, py: 2.35, pz: -27, ty: 4.2, tz: -62, duration: 6.4 }, 18.4);
-    tl.call(() => { api.captionsOff(); api.names(true); }, null, 22.4);
+    const chapter = (index, at) => {
+      tl.call(() => setChapter(index), null, at);
+    };
 
-    tl.to(rig, { px: -1.6, pz: -21, py: 2.6, ty: 5.0, duration: 9.0 }, 27.0);
-    tl.call(() => api.names(false), null, 28.6);
-    tl.call(() => api.caption(3), null, 29.0);
-    tl.to({}, { duration: 3.6 }, 29.0);
+    /* 1 — the city, after the last light */
+    chapter(0, 0);
+    tl.call(() => api.caption(0), null, 0.35);
+    tl.to(rig, { pz: 31.4, px: 0.24, py: 0.18, ty: 0.06, duration: 6.4, ease: "sine.inOut" }, 0);
+    pan(0, 0, 6.4);
+
+    /* 2 — the glasshouse */
+    lightCue(6.2);
+    crossfade(1, 6.2);
+    chapter(1, 6.7);
+    tl.call(() => api.caption(1), null, 7.0);
+    tl.to(rig, { pz: 27.2, px: -0.18, py: 0.22, ty: 0.04, duration: 6.4, ease: "sine.inOut" }, 6.4);
+    pan(1, 6.4, 6.4);
+
+    /* 3 — the roses */
+    lightCue(12.7);
+    crossfade(2, 12.7);
+    chapter(2, 13.2);
+    tl.call(() => api.caption(2), null, 13.5);
+    tl.to(rig, { pz: 24.2, px: 0.12, py: 0.26, ty: 0.02, duration: 6.3, ease: "sine.inOut" }, 12.9);
+    pan(2, 12.9, 6.3);
+
+    /* 4 — the city, closer, after the room has gone quiet */
+    lightCue(19.1);
+    crossfade(3, 19.1);
+    chapter(3, 19.6);
+    tl.call(() => api.caption(3), null, 19.9);
+    tl.to(rig, { pz: 18.6, px: -0.24, py: 0.28, ty: 0.05, duration: 6.2, ease: "sine.inOut" }, 19.3);
+    pan(3, 19.3, 6.2);
+
+    /* 5 — back to the skyline for the names */
+    lightCue(25.4);
+    crossfade(4, 25.4);
+    chapter(4, 25.9);
+    tl.call(() => api.caption(4), null, 26.2);
+    tl.to(rig, { pz: 23.2, px: 0.08, py: 0.3, ty: 0.05, duration: 5.8, ease: "sine.inOut" }, 25.6);
+    pan(4, 25.6, 5.8);
+
+    /* The skyline holds, the names arrive, then the final date line. */
+    tl.to(rig, { pz: 21.4, px: 0, py: 0.32, ty: 0.06, duration: 6.4, ease: "sine.inOut" }, 28.8);
+    tl.call(() => { api.captionsOff(); api.names(true); }, null, 29.0);
+    tl.call(() => { api.names(false); api.caption(5); }, null, 32.0);
+    tl.to({}, { duration: 3.4 }, 32.0);
+  },
+
+  onEnd() {
+    document.getElementById("endcard")?.classList.add("is-on");
+  },
+
+  finalState(ctx) {
+    (ctx.actors.plates || []).forEach((plate, index) => {
+      plate.mesh.material.opacity = index === 0 ? 1 : 0;
+    });
   },
 });
+
+/* ------------------------------------------------------------------ cover */
+/* The invitation is DOM, not WebGL, so it can tilt on pointer and open on
+   click without adding another 3D scene. */
+
+const cover = document.getElementById("cover");
+const card = document.getElementById("invitationCard");
+
+if (cover && card && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (canHover) {
+    cover.addEventListener("pointermove", (event) => {
+      const rect = cover.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+      card.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
+      card.style.setProperty("--rx", `${(-y * 7).toFixed(2)}deg`);
+      card.style.setProperty("--glow-x", `${((x + 0.5) * 100).toFixed(1)}%`);
+      card.style.setProperty("--glow-y", `${((y + 0.5) * 100).toFixed(1)}%`);
+    });
+
+    cover.addEventListener("pointerleave", () => {
+      card.style.setProperty("--ry", "0deg");
+      card.style.setProperty("--rx", "0deg");
+    });
+  }
+
+  document.getElementById("enterBtn")?.addEventListener("click", () => {
+    cover.classList.add("is-opening");
+  });
+}
+
+/* Put the end card away when the visitor scrolls back up into the film. */
+const endcard = document.getElementById("endcard");
+if (endcard) {
+  window.addEventListener("scroll", () => {
+    const spacer = document.getElementById("film-scroll");
+    if (!spacer) return;
+    const distance = Math.max(1, spacer.offsetHeight - window.innerHeight);
+    if (window.scrollY < distance * 0.965) endcard.classList.remove("is-on");
+  }, { passive: true });
+}

@@ -555,7 +555,8 @@ export function boot(cfg) {
     ended = true;
     ctx.api.captionsOff();
     filmTop.classList.remove("is-on");
-    endcard.classList.remove("is-on");
+    if (typeof cfg.onEnd === "function") cfg.onEnd(ctx);
+    else endcard.classList.remove("is-on");
   }
 
   /* the timeline is built paused; scroll position is its playhead */
@@ -617,15 +618,17 @@ export function boot(cfg) {
     if (cfg.reset) cfg.reset(ctx);
     if (ctx.actors.reset) ctx.actors.reset();
     ended = false;
-    ctx.api.names(false);
-    ctx.api.captionsOff();
     endcard.classList.remove("is-on");
     cover.classList.add("is-hidden");
     filmTop.classList.add("is-on");
     scrub.started = true;
     scrub.target = 0;
     scrub.shown = 0;
+    /* Seeking back to zero fires the timeline's calls in reverse; clear the
+       overlay state afterwards so captions and names do not stay on screen. */
     if (timeline) timeline.progress(0);
+    ctx.api.names(false);
+    ctx.api.captionsOff();
     window.scrollTo({ top: 0, behavior: "auto" });
   });
 

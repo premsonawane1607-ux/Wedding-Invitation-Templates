@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fbf4e8">
+  <meta name="theme-color" content="#f8f1e5">
   <title>Ahmed &amp; Sara &middot; 14 March 2027 &middot; The Garden</title>
-  <meta name="description" content="A cinematic garden wedding invitation for Ahmed and Sara — 14 March 2027, The Garden Pavilion.">
+  <meta name="description" content="A fine-art garden wedding invitation for Ahmed and Sara — 14 March 2027 at The Garden Pavilion, Jaipur.">
+
   <link rel="icon" href="../assets/images/cinematic-luxury/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/experience.css">
+  <link rel="stylesheet" href="../css/floral-film.css?v=floral-film-5">
 
   <script type="importmap">
     {
@@ -21,44 +22,98 @@
       }
     }
   </script>
+
+  <link rel="preload" as="image" href="../public/assets/images/garden_ceremony.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="../public/assets/images/floral_plate.jpg" fetchpriority="high">
 </head>
-<body data-experience="floral">
+<body>
 
   <canvas id="film-canvas" aria-hidden="true"></canvas>
-  <div id="fallback" aria-hidden="true" style="background:#f4e8d6 url('../public/assets/images/floral_plate.jpg') center/cover no-repeat"></div>
+  <div id="fallback" aria-hidden="true" style="background:#f4e8d6 url('../public/assets/images/garden_ceremony.jpg') center/cover no-repeat"></div>
 
   <div class="grade grade--vignette" aria-hidden="true"></div>
   <div class="grade grade--grain" aria-hidden="true"></div>
 
+  <!-- ------------------------------------------------------------- loader -->
   <div id="loader" role="status" aria-live="polite">
     <div class="loader-inner">
-      <p class="loader-kicker">The Wedding of</p>
+      <p class="loader-kicker">The wedding of</p>
       <p class="loader-names">Ahmed <span>&amp;</span> Sara</p>
       <div class="loader-bar"><i></i></div>
       <p class="loader-status">Growing the garden</p>
     </div>
   </div>
 
-  <div id="cover">
-    <div class="cover-frame">
-      <div class="cover-crest">A&amp;S</div>
+  <!-- ------------------------------------------------------- opening card -->
+  <section id="cover" aria-label="The wedding invitation">
+    <div class="cover-bg" aria-hidden="true">
+      <img
+        src="../public/assets/images/garden_ceremony.jpg"
+        alt=""
+        fetchpriority="high"
+      >
+    </div>
+    <div class="cover-wash" aria-hidden="true"></div>
+
+    <header class="cover-top">
+      <a href="../index.html">&larr; The wedding collection</a>
+      <span>Jaipur &middot; 14 March 2027</span>
+    </header>
+
+    <div class="cover-shell">
       <p class="cover-kicker">Together with their families</p>
-      <h1 class="cover-names">
-        Ahmed
-        <em>and</em>
-        Sara
-      </h1>
-      <div class="cover-rule"><span>14 . 03 . 2027</span></div>
-      <p class="cover-date">Sunday, the fourteenth of March</p>
-      <p class="cover-venue">The Garden Pavilion &middot; Jaipur</p>
+
+      <div class="card-stage">
+        <article class="invitation-card" id="invitationCard">
+          <div class="invitation-card__float">
+            <div class="invitation-card__face">
+
+              <div class="card-photo">
+                <img
+                  src="../public/assets/images/floral_plate.jpg"
+                  alt="A floral wedding pavilion with an ivory aisle and a chandelier"
+                  fetchpriority="high"
+                >
+              </div>
+
+              <div class="card-photo-fade" aria-hidden="true"></div>
+              <div class="card-border" aria-hidden="true"></div>
+
+              <span class="card-monogram" aria-hidden="true">A &amp; S</span>
+
+              <div class="card-content">
+                <p class="card-eyebrow">A garden wedding</p>
+                <h1 class="card-names">
+                  <span>Ahmed</span>
+                  <em>&amp;</em>
+                  <span>Sara</span>
+                </h1>
+                <span class="card-rule" aria-hidden="true"></span>
+                <p class="card-date">14 &middot; 03 &middot; 2027</p>
+                <p class="card-venue">The Garden Pavilion &middot; Jaipur</p>
+              </div>
+
+              <div class="card-seal" aria-hidden="true"><span>A&amp;S</span></div>
+              <div class="card-sheen" aria-hidden="true"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
       <button class="enter-btn" id="enterBtn" type="button">
         Enter the garden
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/>
+        </svg>
       </button>
-      <p class="cover-note">Scroll to unfold &middot; best full screen</p>
-    </div>
-  </div>
 
+      <p class="cover-note">Scroll to unfold &middot; best in full screen</p>
+    </div>
+
+    <p class="cover-footer">An afternoon in bloom</p>
+  </section>
+
+  <!-- ---------------------------------------------------------- film chrome -->
   <header class="film-top">
     <a class="back-link" href="../index.html">&larr; The collection</a>
     <span class="film-mark">A &amp; S</span>
@@ -66,23 +121,33 @@
   </header>
 
   <div class="caption" data-caption="0">
-    <span class="line">The garden &middot; first light</span>
-    <p class="words">The lawn wakes, and the roses are already waiting.</p>
+    <span class="line">The garden gate</span>
+    <p class="words">Morning light on the lawn, and the roses already waiting.</p>
   </div>
 
   <div class="caption" data-caption="1">
-    <span class="line">The arch of roses</span>
-    <p class="words">Now the linen curtains part on the garden.</p>
+    <span class="line">The flower aisle</span>
+    <p class="words">White roses and the hush before vows.</p>
   </div>
 
   <div class="caption" data-caption="2">
-    <span class="line">An afternoon in bloom</span>
-    <p class="words">Ahmed &amp; Sara &mdash; a garden wedding.</p>
+    <span class="line">Garden roses</span>
+    <p class="words">Every petal chosen for the day.</p>
   </div>
 
   <div class="caption" data-caption="3">
+    <span class="line">The bride</span>
+    <p class="words">Henna, silk, and a bouquet of garden roses.</p>
+  </div>
+
+  <div class="caption" data-caption="4">
+    <span class="line">Golden hour</span>
+    <p class="words">The garden turns to gold, and the evening begins.</p>
+  </div>
+
+  <div class="caption" data-caption="5">
     <span class="line">14 March 2027</span>
-    <p class="words">We would love you beside us.</p>
+    <p class="words">Ahmed &amp; Sara request the pleasure of your company.</p>
   </div>
 
   <div class="names-reveal" aria-live="polite">
@@ -97,77 +162,165 @@
       <p>The garden gate is open</p>
       <h2>An afternoon in bloom</h2>
       <p class="sub">Ceremony, golden hour, dinner and dancing</p>
+      <p class="mono">Ahmed &amp; Sara</p>
       <button class="enter-btn" id="toDetails" type="button">
         View the celebration
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10 4v11M5.5 11l4.5 4.5 4.5-4.5"/></svg>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M10 4v11M5.5 11l4.5 4.5 4.5-4.5"/>
+        </svg>
       </button>
     </div>
   </div>
 
+  <!-- ------------------------------------------------------------- details -->
   <main id="details">
     <div class="details-inner">
-      <p class="eyebrow">The Celebration</p>
-      <h2 class="section-title">An afternoon in <em>the garden</em></h2>
-      <p class="lead">
-        Roses over the arch, linen down the aisle, and the last of the light on the lawn.
-        Join us beneath the flowers as we begin our life together.
-      </p>
 
-      <div class="ornament"><span>FOURTEEN MARCH MMXXVII</span></div>
+      <header class="details-hero">
+        <p class="eyebrow">The Wedding Celebration</p>
+        <p class="details-couple">Ahmed &amp; Sara</p>
+        <h2 class="section-title">An afternoon in <em>the garden</em></h2>
+        <p class="lead">
+          Roses over the arch, linen down the aisle, and the last of the light on
+          the lawn. Join us beneath the flowers as we begin our life together.
+        </p>
+        <p class="details-date">Sunday, 14 March 2027 &middot; Jaipur</p>
+      </header>
 
-      <section class="events" aria-label="Wedding events">
-        <article class="event">
-          <div class="event-day">14</div>
-          <span class="event-month">March 2027</span>
-          <h3>Ceremony</h3>
-          <p>5:00 in the evening<br>The Garden Pavilion</p>
-        </article>
-        <article class="event">
-          <div class="event-day">14</div>
-          <span class="event-month">March 2027</span>
-          <h3>Golden Hour</h3>
-          <p>6:15 in the evening<br>The Rose Terrace</p>
-        </article>
-        <article class="event">
-          <div class="event-day">14</div>
-          <span class="event-month">March 2027</span>
-          <h3>Dinner</h3>
-          <p>7:00 in the evening<br>Under the Pergola</p>
-        </article>
-        <article class="event">
-          <div class="event-day">14</div>
-          <span class="event-month">March 2027</span>
-          <h3>Dancing</h3>
-          <p>9:00 in the evening<br>The Lawn</p>
-        </article>
+      <div class="botanical-divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M12 21c0-5.2 0-9.1 0-18M12 17c-2.1-1.4-4.8-1.8-6.5-.7 1.8 1.8 4.2 2.1 6.5.7ZM12 12.5c2-1.4 4.5-1.7 6.2-.5-1.7 1.8-4 2-6.2.5ZM12 8c-1.8-1.2-4-1.5-5.6-.4 1.5 1.6 3.6 1.8 5.6.4ZM12 4.8c1.7-1.2 3.8-1.4 5.3-.3-1.4 1.5-3.4 1.7-5.3.3Z"/>
+        </svg>
+      </div>
+
+      <figure class="details-banner reveal">
+        <img
+          src="../public/assets/images/garden_ceremony.jpg"
+          alt="A garden wedding ceremony aisle under tall trees, with flowers in the foreground"
+          loading="lazy"
+        >
+        <figcaption>
+          <span>The garden gate</span>
+          <span>The Garden Pavilion &middot; Jaipur</span>
+        </figcaption>
+      </figure>
+
+      <section aria-label="Wedding events">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The Day</p>
+            <h2 class="section-title">From vows to <em>the last dance</em></h2>
+          </div>
+          <p class="section-note">One garden, one afternoon, and everyone we love.</p>
+        </div>
+
+        <div class="events">
+          <article class="event">
+            <div class="event-day">14</div>
+            <span class="event-month">March 2027</span>
+            <h3>Ceremony</h3>
+            <p>5:00 in the evening<br>The Garden Pavilion</p>
+          </article>
+          <article class="event">
+            <div class="event-day">14</div>
+            <span class="event-month">March 2027</span>
+            <h3>Golden Hour</h3>
+            <p>6:15 in the evening<br>The Rose Terrace</p>
+          </article>
+          <article class="event">
+            <div class="event-day">14</div>
+            <span class="event-month">March 2027</span>
+            <h3>Dinner</h3>
+            <p>7:00 in the evening<br>Under the Pergola</p>
+          </article>
+          <article class="event">
+            <div class="event-day">14</div>
+            <span class="event-month">March 2027</span>
+            <h3>Dancing</h3>
+            <p>9:00 in the evening<br>The Lawn</p>
+          </article>
+        </div>
       </section>
 
-      <section class="venue" aria-label="The venue">
+      <section class="gallery reveal" aria-label="Palace garden moments">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">In Bloom</p>
+            <h2 class="section-title">A few frames from <em>the garden</em></h2>
+          </div>
+          <p class="section-note">Real flowers, real light, and the people we love.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <img
+              src="../public/assets/images/floral_plate.jpg"
+              alt="A warmly lit floral pavilion with an ivory aisle and a chandelier"
+              loading="lazy"
+            >
+            <figcaption>The flower aisle</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img
+              src="../public/assets/images/roses.jpg"
+              alt="A close-up of red, pink and ivory garden roses"
+              loading="lazy"
+            >
+            <figcaption>Garden roses</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img
+              src="../public/assets/images/bride_bouquet.jpg"
+              alt="A bride's hennaed hand resting on a bouquet of red roses"
+              loading="lazy"
+            >
+            <figcaption>The bride</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img
+              src="../public/assets/images/rose_petals.jpg"
+              alt="Layers of soft red rose petals"
+              loading="lazy"
+            >
+            <figcaption>Petals for the aisle</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="venue reveal" aria-label="The venue">
         <div class="venue-media">
-          <img src="../public/assets/images/floral_plate.jpg"
-               alt="A flower-covered aisle and ivory floral arch inside the garden pavilion" loading="lazy">
+          <img
+            src="../public/assets/images/garden_ceremony.jpg"
+            alt="The garden ceremony lawn and aisle framed by tall old trees"
+            loading="lazy"
+          >
         </div>
         <div class="venue-copy">
           <p class="eyebrow">The Venue</p>
           <h3>The Garden Pavilion</h3>
           <p>
-            A walled garden of old trees and clipped hedges, with an aisle of ivory linen
-            and an arch of cream and blush roses. Please be seated by four forty-five.
+            A garden pavilion of ivory linen, with old trees overhead and an aisle of
+            cream and blush roses. Please be seated by 4:45.
           </p>
           <p class="meta">Jaipur &middot; Rajasthan &middot; India</p>
           <p class="meta">Garden attire &middot; Flat shoes recommended</p>
         </div>
       </section>
 
-      <section class="rsvp" aria-label="RSVP">
+      <section class="rsvp reveal" aria-label="RSVP">
         <p class="eyebrow">Kindly reply by 14 February 2027</p>
         <h3>Will you join us?</h3>
         <p>
           We would be so happy to have you in the garden. Write to us and we will
-          send the directions and a room for the night.
+          send the directions and a place to stay.
         </p>
         <div class="rsvp-actions">
-          <a class="btn btn--solid" href="mailto:rsvp@ahmedandsara.com?subject=RSVP%20%E2%80%94%20Ahmed%20%26%20Sara">RSVP by email</a>
+          <a
+            class="btn btn--solid"
+            href="mailto:rsvp@ahmedandsara.com?subject=RSVP%20%E2%80%94%20Ahmed%20%26%20Sara"
+          >
+            RSVP by email
+          </a>
           <a class="btn" href="tel:+919829011421">+91 98290 11421</a>
         </div>
       </section>
@@ -177,10 +330,19 @@
         <p>14 March 2027 &middot; Jaipur</p>
         <p><button class="skip-btn" id="replayBtn" type="button">Replay the film</button></p>
       </footer>
+
     </div>
   </main>
 
+  <noscript>
+    <style>
+      #loader, #cover, #film-canvas, .grade, .film-top, .caption,
+      .names-reveal, .endcard { display: none !important; }
+      #details { margin-top: 0; }
+    </style>
+  </noscript>
+
   <script src="../js/vendor/gsap/gsap.min.js"></script>
-  <script type="module" src="../js/film-floral.js"></script>
+  <script type="module" src="../js/film-floral.js?v=floral-film-5"></script>
 </body>
 </html>
