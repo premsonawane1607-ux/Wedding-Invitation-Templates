@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#04160f">
+  <meta name="theme-color" content="#03110c">
   <title>Ayesha &amp; Armaan &middot; The Emerald Court</title>
-  <meta name="description" content="A cinematic Mughal wedding invitation for Ayesha and Armaan — the emerald court at night, 20 December 2026.">
+  <meta name="description" content="A royal Mughal wedding invitation for Ayesha and Armaan — four nights of mehndi, baraat, nikah and walima at The Mughal Courtyard, Jaipur, 18–21 December 2026.">
   <link rel="icon" href="../assets/images/cinematic-luxury/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Italiana&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/experience.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/mughal-film.css?v=emerald-5">
 
   <script type="importmap">
     {
@@ -21,153 +21,362 @@
       }
     }
   </script>
+
+  <link rel="preload" as="image" href="../public/assets/images/mughal/courtyard.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="../public/assets/images/mughal/mandap-card.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="../public/assets/images/mughal/jali.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="../public/assets/images/mughal/mehndi.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="../public/assets/images/mughal/mandap.jpg" fetchpriority="high">
 </head>
-<body data-experience="mughal">
+<body>
 
   <canvas id="film-canvas" aria-hidden="true"></canvas>
-  <div id="fallback" aria-hidden="true" style="background:#04160f url('../public/assets/images/palace_courtyard.jpg') center/cover no-repeat"></div>
+  <div id="fallback" aria-hidden="true" style="background:#03110c url('../public/assets/images/mughal/courtyard.jpg') center/cover no-repeat"></div>
 
   <div class="grade grade--vignette" aria-hidden="true"></div>
   <div class="grade grade--grain" aria-hidden="true"></div>
 
+  <!-- ------------------------------------------------------------- loader -->
   <div id="loader" role="status" aria-live="polite">
     <div class="loader-inner">
-      <p class="loader-kicker">The Wedding of</p>
+      <span class="loader-arch" aria-hidden="true"></span>
+      <p class="loader-kicker">By the grace of the Almighty</p>
       <p class="loader-names">Ayesha <span>&amp;</span> Armaan</p>
       <div class="loader-bar"><i></i></div>
       <p class="loader-status">Lighting the lanterns</p>
     </div>
   </div>
 
-  <div id="cover">
-    <div class="cover-frame">
-      <div class="cover-crest">A&amp;A</div>
-      <p class="cover-kicker">By the grace of the almighty</p>
-      <h1 class="cover-names">
-        Ayesha
-        <em>and</em>
-        Armaan
-      </h1>
-      <div class="cover-rule"><span>20 . 12 . 2026</span></div>
-      <p class="cover-date">Sunday, the twentieth of December</p>
-      <p class="cover-venue">The Mughal Courtyard &middot; Jaipur</p>
+  <!-- ------------------------------------------------------- opening card -->
+  <section id="cover" aria-label="The wedding invitation">
+    <div class="cover-bg" aria-hidden="true">
+      <img
+        src="../public/assets/images/mughal/courtyard.jpg"
+        alt=""
+        fetchpriority="high"
+      >
+    </div>
+    <div class="cover-wash" aria-hidden="true"></div>
+    <div class="cover-jali" aria-hidden="true"></div>
+    <div class="cover-arch" aria-hidden="true"></div>
+
+    <header class="cover-top">
+      <a href="../index.html">&larr; The collection</a>
+      <span class="cover-top-mid">04 &middot; Royal Mughal</span>
+      <span>Jaipur &middot; 20.12.26</span>
+    </header>
+
+    <p class="cover-side" aria-hidden="true">The Emerald Court &middot; MMXXVI</p>
+
+    <div class="cover-layout">
+
+      <div class="cover-intro">
+        <p class="cover-kicker">By the grace of the Almighty</p>
+        <h1 class="cover-title">
+          <span>Ayesha</span>
+          <em>and</em>
+          <span>Armaan</span>
+        </h1>
+        <p class="cover-sub">The emerald court</p>
+        <p class="cover-date">Sunday, 20 December 2026 &middot; Jaipur</p>
+        <p class="cover-verse">
+          Under the lanterns of an old sandstone court,
+          two families become one.
+        </p>
+      </div>
+
+      <div class="card-stage">
+        <article class="invitation-card" id="invitationCard">
+          <div class="invitation-card__float">
+            <div class="invitation-card__face">
+              <div class="card-jali" aria-hidden="true"></div>
+
+              <div class="card-top">
+                <span class="card-topline">The wedding of</span>
+                <span class="card-crest" aria-hidden="true">A&amp;A</span>
+              </div>
+
+              <figure class="card-photo">
+                <img
+                  src="../public/assets/images/mughal/mandap-card.jpg"
+                  alt="An ivory-and-blush rose mandap with a floral canopy before carved marble jali at a Rajasthan palace"
+                  fetchpriority="high"
+                >
+              </figure>
+
+              <div class="card-content">
+                <p class="card-eyebrow">The Emerald Court</p>
+                <h2 class="card-names">
+                  <span>Ayesha</span>
+                  <em>and</em>
+                  <span>Armaan</span>
+                </h2>
+                <span class="card-rule" aria-hidden="true"></span>
+                <p class="card-date">20 &middot; 12 &middot; 2026</p>
+                <p class="card-venue">The Mughal Courtyard &middot; Jaipur</p>
+              </div>
+
+              <span class="card-frame" aria-hidden="true"></span>
+              <div class="card-seal" aria-hidden="true"><span>A&amp;A</span></div>
+              <div class="card-sheen" aria-hidden="true"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
       <button class="enter-btn" id="enterBtn" type="button">
         Enter the court
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/></svg>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5"/>
+        </svg>
       </button>
-      <p class="cover-note">Scroll to unfold &middot; best full screen</p>
-    </div>
-  </div>
 
+      <p class="cover-note">Scroll to unfold &middot; best in full screen</p>
+    </div>
+
+    <p class="cover-footer">Mehndi &middot; Baraat &middot; Nikah &middot; Walima &middot; Jaipur</p>
+  </section>
+
+  <!-- ---------------------------------------------------------- film chrome -->
   <header class="film-top">
     <a class="back-link" href="../index.html">&larr; The collection</a>
-    <span class="film-mark">A &amp; A</span>
+    <span class="film-mark">THE EMERALD COURT &middot; 20.12.26</span>
     <button class="skip-btn" id="skipBtn" type="button">Skip film</button>
   </header>
 
+  <div class="film-fx" aria-hidden="true">
+    <span class="fx-sweep"></span>
+    <span class="fx-flash"></span>
+  </div>
+
+  <div class="chapter-hud" aria-hidden="true">
+    <span class="chapter-index">01</span>
+    <span class="chapter-rule"><i></i></span>
+    <span class="chapter-name">The court</span>
+  </div>
+
   <div class="caption" data-caption="0">
-    <span class="line">Nightfall &middot; the court</span>
-    <p class="words">Lanterns wake one by one along the water.</p>
+    <span class="caption-index">01</span>
+    <div>
+      <span class="line">The court</span>
+      <p class="words">Lanterns wake along the sandstone arcades.</p>
+    </div>
   </div>
 
   <div class="caption" data-caption="1">
-    <span class="line">Jali and marble</span>
-    <p class="words">The old court keeps its perfect symmetry.</p>
+    <span class="caption-index">02</span>
+    <div>
+      <span class="line">The jali</span>
+      <p class="words">A thousand small windows hold the last of the light.</p>
+    </div>
   </div>
 
   <div class="caption" data-caption="2">
-    <span class="line">The pavilion</span>
-    <p class="words">Ayesha &amp; Armaan &mdash; beneath the gold dome.</p>
+    <span class="caption-index">03</span>
+    <div>
+      <span class="line">The rose pavilion</span>
+      <p class="words">Roses, carved marble, and the vows beneath them.</p>
+    </div>
   </div>
 
   <div class="caption" data-caption="3">
-    <span class="line">20 December 2026</span>
-    <p class="words">Nikah and Walima, with all our love.</p>
+    <span class="caption-index">04</span>
+    <div>
+      <span class="line">The henna</span>
+      <p class="words">Every line is a blessing, drawn by hand.</p>
+    </div>
+  </div>
+
+  <div class="caption" data-caption="4">
+    <span class="caption-index">05</span>
+    <div>
+      <span class="line">The blessing</span>
+      <p class="words">The old court opens its gates for Ayesha &amp; Armaan.</p>
+    </div>
+  </div>
+
+  <div class="caption" data-caption="5">
+    <span class="caption-index">06</span>
+    <div>
+      <span class="line">20 December 2026</span>
+      <p class="words">Nikah at dusk, walima beneath the stars.</p>
+    </div>
   </div>
 
   <div class="names-reveal" aria-live="polite">
-    <div>
-      <h2>Ayesha<span>and</span>Armaan</h2>
-      <p class="date">20 &middot; 12 &middot; 2026 &nbsp;&mdash;&nbsp; The Mughal Courtyard</p>
+    <div class="names-inner">
+      <p class="names-kicker">The wedding of</p>
+      <h2>
+        <span>Ayesha</span>
+        <em>and</em>
+        <span>Armaan</span>
+      </h2>
+      <p class="date">20 &middot; 12 &middot; 2026 &nbsp;&mdash;&nbsp; The Mughal Courtyard, Jaipur</p>
     </div>
   </div>
 
   <div class="endcard" id="endcard">
     <div>
-      <p>The lanterns are lit</p>
-      <h2>The royal celebrations</h2>
+      <p class="end-kicker">The lanterns are lit</p>
+      <h2>The emerald court</h2>
       <p class="sub">Mehndi, baraat, nikah and walima</p>
+      <p class="mono">Ayesha &amp; Armaan</p>
       <button class="enter-btn" id="toDetails" type="button">
         View the ceremonies
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10 4v11M5.5 11l4.5 4.5 4.5-4.5"/></svg>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M10 4v11M5.5 11l4.5 4.5 4.5-4.5"/>
+        </svg>
       </button>
     </div>
   </div>
 
+  <!-- ------------------------------------------------------------- details -->
   <main id="details">
     <div class="details-inner">
-      <p class="eyebrow">The Ceremonies</p>
-      <h2 class="section-title">Four nights of <em>gold</em></h2>
-      <p class="lead">
-        Henna in the courtyard, the baraat at the gates, the nikah beneath the dome.
-        We ask for your prayers and your presence as two families become one.
-      </p>
 
-      <div class="ornament"><span>18 — 21 DECEMBER MMXXVI</span></div>
+      <header class="details-hero">
+        <span class="hero-arch" aria-hidden="true"></span>
+        <div class="hero-meta">
+          <span>04 &middot; Royal Mughal</span>
+          <span>18–21 December 2026</span>
+          <span>Jaipur</span>
+        </div>
+        <p class="eyebrow">A royal celebration</p>
+        <p class="details-couple">Ayesha &amp; Armaan</p>
+        <h2 class="section-title">The emerald <em>court</em></h2>
+        <p class="lead">
+          Four evenings in a sandstone palace: henna in the courtyard, the baraat
+          at the gates, the nikah beneath a canopy of roses, and a walima under
+          the lanterns. We would be honoured by your presence.
+        </p>
+        <p class="details-date">Sunday, 20 December 2026 &middot; Jaipur</p>
+      </header>
 
-      <section class="events" aria-label="Wedding ceremonies">
-        <article class="event">
-          <div class="event-day">18</div>
-          <span class="event-month">December 2026</span>
-          <h3>Mehndi</h3>
-          <p>5:00 in the evening<br>The Mughal Courtyard</p>
-        </article>
-        <article class="event">
-          <div class="event-day">19</div>
-          <span class="event-month">December 2026</span>
-          <h3>Baraat</h3>
-          <p>6:00 in the evening<br>The Palace Gates</p>
-        </article>
-        <article class="event">
-          <div class="event-day">20</div>
-          <span class="event-month">December 2026</span>
-          <h3>Nikah</h3>
-          <p>6:30 in the evening<br>The Rose Pavilion</p>
-        </article>
-        <article class="event">
-          <div class="event-day">21</div>
-          <span class="event-month">December 2026</span>
-          <h3>Walima</h3>
-          <p>8:00 in the evening<br>The Durbar Hall</p>
-        </article>
+      <figure class="details-banner reveal">
+        <img
+          src="../public/assets/images/mughal/courtyard.jpg"
+          alt="The lantern-lit sandstone courtyard of a royal palace in Rajasthan at night"
+          loading="lazy"
+        >
+        <figcaption>
+          <span>The court at night</span>
+          <span>The Mughal Courtyard &middot; Jaipur</span>
+        </figcaption>
+      </figure>
+
+      <section aria-label="Wedding ceremonies">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The ceremonies</p>
+            <h2 class="section-title">Four nights, <em>one promise</em></h2>
+          </div>
+          <p class="section-note">From the first henna line to the last lantern.</p>
+        </div>
+
+        <div class="events">
+          <article class="event">
+            <span class="event-diamond" aria-hidden="true"></span>
+            <div class="event-day">18</div>
+            <span class="event-month">Friday &middot; December</span>
+            <h3>Mehndi</h3>
+            <p>5:00 PM &middot; The Courtyard<br>Henna, marigolds and music.</p>
+          </article>
+          <article class="event">
+            <span class="event-diamond" aria-hidden="true"></span>
+            <div class="event-day">19</div>
+            <span class="event-month">Saturday &middot; December</span>
+            <h3>Baraat</h3>
+            <p>6:00 PM &middot; The Palace Gates<br>The groom&rsquo;s procession arrives.</p>
+          </article>
+          <article class="event">
+            <span class="event-diamond" aria-hidden="true"></span>
+            <div class="event-day">20</div>
+            <span class="event-month">Sunday &middot; December</span>
+            <h3>Nikah</h3>
+            <p>6:30 PM &middot; The Rose Pavilion<br>The ceremony, beneath a canopy of roses.</p>
+          </article>
+          <article class="event">
+            <span class="event-diamond" aria-hidden="true"></span>
+            <div class="event-day">21</div>
+            <span class="event-month">Monday &middot; December</span>
+            <h3>Walima</h3>
+            <p>8:00 PM &middot; The Durbar Hall<br>Dinner and celebration.</p>
+          </article>
+        </div>
       </section>
 
-      <section class="venue" aria-label="The venue">
+      <section class="gallery reveal" aria-label="Moments from the celebrations">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The details</p>
+            <h2 class="section-title">A few frames from <em>the court</em></h2>
+          </div>
+          <p class="section-note">Real places, real light, and the details we chose.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <img
+              src="../public/assets/images/mughal/mandap-close.jpg"
+              alt="An ivory-and-blush rose mandap with a floral canopy before carved marble jali"
+              loading="lazy"
+            >
+            <figcaption><span>01</span> The rose pavilion</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img
+              src="../public/assets/images/mughal/mehndi.jpg"
+              alt="Intricate henna and gold bangles on a bride's hands and red wedding attire"
+              loading="lazy"
+            >
+            <figcaption><span>02</span> The bride&rsquo;s hands</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img
+              src="../public/assets/images/mughal/jali.jpg"
+              alt="The illuminated pink sandstone facade and lattice windows of Hawa Mahal at night"
+              loading="lazy"
+            >
+            <figcaption><span>03</span> The jali facade</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="venue reveal" aria-label="The venue">
         <div class="venue-media">
-          <img src="../public/assets/images/palace_courtyard.jpg"
-               alt="The sandstone arches and courtyard of the palace in Jaipur" loading="lazy">
+          <img
+            src="../public/assets/images/mughal/courtyard-arches.jpg"
+            alt="Carved sandstone arches and a lantern-lit courtyard in a Rajasthan palace"
+            loading="lazy"
+          >
         </div>
         <div class="venue-copy">
-          <p class="eyebrow">The Venue</p>
+          <p class="eyebrow">The venue</p>
           <h3>The Mughal Courtyard</h3>
           <p>
-            Sandstone arches, a channel of still water and a hall of brass lanterns.
-            Enter through the eastern gate; the courtyard is lit from sunset.
+            A sandstone courtyard of cusped arches, jali screens and a channel of
+            still water. Brass lanterns are lit at sunset, and the old court keeps
+            its perfect symmetry for the ceremonies.
           </p>
           <p class="meta">Jaipur &middot; Rajasthan &middot; India</p>
           <p class="meta">Traditional attire &middot; Valet at the east gate</p>
         </div>
       </section>
 
-      <section class="rsvp" aria-label="RSVP">
-        <p class="eyebrow">Kindly reply by 1 November 2026</p>
-        <h3>With all our love</h3>
+      <section class="rsvp reveal" aria-label="RSVP">
+        <p class="eyebrow">Kindly reply by <span class="no-break">1 November 2026</span></p>
+        <h3>Will you join us?</h3>
         <p>
           Your presence is our blessing. Write to us with the names of those
           joining, and we will arrange your seat beneath the dome.
         </p>
         <div class="rsvp-actions">
-          <a class="btn btn--solid" href="mailto:rsvp@ayeshaandarmaan.com?subject=RSVP%20%E2%80%94%20Nikah%20%26%20Walima">RSVP by email</a>
+          <a
+            class="btn btn--solid"
+            href="mailto:rsvp@ayeshaandarmaan.com?subject=RSVP%20%E2%80%94%20The%20Emerald%20Court"
+          >
+            RSVP by email
+          </a>
           <a class="btn" href="tel:+919829011420">+91 98290 11420</a>
         </div>
       </section>
@@ -177,10 +386,19 @@
         <p>20 December 2026 &middot; Jaipur</p>
         <p><button class="skip-btn" id="replayBtn" type="button">Replay the film</button></p>
       </footer>
+
     </div>
   </main>
 
+  <noscript>
+    <style>
+      #loader, #cover, #film-canvas, .grade, .film-top, .caption,
+      .names-reveal, .endcard, .chapter-hud, .film-fx { display: none !important; }
+      #details { margin-top: 0; }
+    </style>
+  </noscript>
+
   <script src="../js/vendor/gsap/gsap.min.js"></script>
-  <script type="module" src="../js/film-mughal.js"></script>
+  <script type="module" src="../js/film-mughal.js?v=emerald-5"></script>
 </body>
 </html>

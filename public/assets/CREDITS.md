@@ -61,6 +61,22 @@ the two photographs above, made for this project.
 The four collection thumbnails in `images/cards/` are 16:10 crops of the
 photographs in this file (`palace_facade.jpg`, `garden_ceremony.jpg`,
 `city_dusk.jpg`, `palace_courtyard.jpg`), resized to 1200x750 for the gallery.
+The rebuilt Royal Mughal thumbnail, `royal-mughal-nocturne.jpg`, is a 16:10
+crop of the Pexels courtyard photograph listed below.
+
+## Royal Mughal photographic rebuild (December 2026)
+
+Used by `templates/royal-mughal.html`. The source photographs are Pexels stock
+under the Pexels License (free for commercial use, no attribution required).
+The files below are colour-graded, cropped and resized derivatives made for
+this project.
+
+| File | Source | Licence |
+| --- | --- | --- |
+| `images/mughal/courtyard.jpg`, `images/mughal/courtyard-arches.jpg`, `images/cards/royal-mughal-nocturne.jpg` | Pexels photo 33726142 — lantern-lit Rajasthan palace courtyard — https://www.pexels.com/photo/33726142/ | Pexels License |
+| `images/mughal/jali.jpg` | Pexels photo 19521546 — Hawa Mahal facade at night — https://www.pexels.com/photo/19521546/ | Pexels License |
+| `images/mughal/mandap.jpg`, `images/mughal/mandap-card.jpg`, `images/mughal/mandap-close.jpg` | Pexels photo 33485973 — “Elegant Outdoor Wedding Ceremony with Floral Decor”, an ivory-and-blush mandap at Udaipur Palace, by The Visionary Vows — https://www.pexels.com/photo/33485973/ | Pexels License |
+| `images/mughal/mehndi.jpg` | Pexels photo 13042447 — bridal henna and gold bangles — https://www.pexels.com/photo/13042447/ | Pexels License |
 
 ## Code libraries (vendored locally)
 

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0d1016">
-  <title>Wedding Invitation Collection · 3D Animated Invitations</title>
-  <meta name="description" content="Four 3D animated wedding invitation experiences: Cinematic Luxury, Floral Romance, Modern Elegance and Royal Mughal.">
+  <title>Wedding Invitation Collection · Cinematic Invitations</title>
+  <meta name="description" content="Four cinematic wedding invitation experiences: Cinematic Luxury, Floral Romance, Modern Elegance and Royal Mughal.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -305,7 +305,7 @@
     .tile--cinematic { --tile-glow: rgba(120, 200, 214, 0.25); }
     .tile--floral { --tile-glow: rgba(255, 236, 200, 0.35); }
     .tile--modern { --tile-glow: rgba(232, 185, 166, 0.35); }
-    .tile--mughal { --tile-glow: rgba(120, 210, 165, 0.25); }
+    .tile--mughal { --tile-glow: rgba(222, 185, 112, 0.32); }
 
     .tile-media {
       position: relative;
@@ -331,7 +331,15 @@
 
     .tile--floral .tile-media img { transform: scale(1.2); }
     .tile--modern .tile-media img { transform: scale(1.15); }
-    .tile--mughal .tile-media img { transform: scale(1.25); }
+    .tile--mughal .tile-media img { transform: scale(1.14); }
+
+    .tile--mughal .tile-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    .tile--mughal .cta { margin-top: auto; }
 
     .tile:hover .tile-media img {
       transform: scale(1.05);
@@ -532,10 +540,10 @@
     <header>
       <div class="crest">A&amp;A</div>
       <p class="eyebrow">The Wedding Collection</p>
-      <h1>3D Animated <em>Invitations</em></h1>
+      <h1>Cinematic <em>Invitations</em></h1>
       <p class="subtitle">
-        A cinematic palace film, and three interactive card designs.
-        Click a design, open the card and step inside.
+        A palace film, a photographic Mughal nocturne, and two interactive
+        card designs. Click a design, open the card and step inside.
       </p>
     </header>
 
@@ -594,14 +602,14 @@
 
       <a class="tile tile--mughal" href="templates/royal-mughal.html">
         <span class="tile-media">
-          <img src="public/assets/images/cards/royal-mughal.jpg"
-               alt="Sandstone arches around a palace courtyard in Jaipur"
+          <img src="public/assets/images/cards/royal-mughal-nocturne.jpg"
+               alt="A lantern-lit sandstone palace courtyard in Rajasthan at night"
                decoding="async" loading="lazy">
         </span>
         <span class="tile-body">
           <span class="num">04</span>
           <h2>Royal Mughal</h2>
-          <p class="tag">Emerald court at night · Lanterns</p>
+          <p class="tag">Emerald court · Jali &amp; lanterns</p>
           <span class="cta">
             View Invitation
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M12 8l6 6-6 6"/></svg>
